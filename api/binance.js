@@ -3,7 +3,7 @@
    GET  /api/binance?action=status|site|bootstrap|markets|orderbook|klines|recentTrades|orders|trades|wallet|transactions|watchlist|alerts|news|
                        extras|futures|earn|p2p|convertQuote|convertHistory|nfts|launchpad|copyTrading|bots|referral|fearGreed|
                        options|margin|loans|pay|web3|academy|vip|apiKeys|subAccounts|taxReport|
-                       advBots|futuresGrid|dual|sharkFin|mining|otc|giftCards|redPackets|square|announcements
+                       advBots|futuresGrid|dual|sharkFin|mining|otc|giftCards|redPackets|square|announcements|airdrops|support|addressBook|marketOverview|riskCalc
    POST /api/binance  {action: createOrder|cancelOrder|updateOrder|deleteOrder|deposit|withdraw|
                        addWatchlist|removeWatchlist|toggleWatchlist|createAlert|updateAlert|deleteAlert|
                        updateSite|adminCheck|apiLogs|resetSeed|
@@ -15,7 +15,7 @@
                        createSubAccount|transferSubAccount|createAdvBot|stopAdvBot|backtestBot|createFuturesGrid|
                        stopFuturesGrid|subscribeDual|settleDual|subscribeSharkFin|settleSharkFin|addMiner|
                        claimMining|requestOtcQuote|acceptOtcQuote|buyGiftCard|redeemGiftCard|createRedPacket|
-                       claimRedPacket|createSquarePost|likeSquarePost|followSquareUser|markAnnouncementRead}
+                       claimRedPacket|createSquarePost|likeSquarePost|followSquareUser|markAnnouncementRead|claimAirdrop|createSupportTicket|updateSupportTicket|addAddress|removeAddress}
    Market data: Binance public data mirror data-api.binance.vision primary
    (Singapore route, public data only, read-only) -> api.binance.com ->
    CoinGecko -> seed. No VPN/proxy evasion, no keys/orders.
@@ -46,7 +46,8 @@ const WRITE_ACTIONS = new Set([
   'createAdvBot', 'stopAdvBot', 'backtestBot', 'createFuturesGrid', 'stopFuturesGrid',
   'subscribeDual', 'settleDual', 'subscribeSharkFin', 'settleSharkFin', 'addMiner', 'claimMining',
   'requestOtcQuote', 'acceptOtcQuote', 'buyGiftCard', 'redeemGiftCard', 'createRedPacket',
-  'claimRedPacket', 'createSquarePost', 'likeSquarePost', 'followSquareUser', 'markAnnouncementRead'
+  'claimRedPacket', 'createSquarePost', 'likeSquarePost', 'followSquareUser', 'markAnnouncementRead',
+  'claimAirdrop', 'createSupportTicket', 'updateSupportTicket', 'addAddress', 'removeAddress'
 ]);
 module.exports = async (req, res) => {
   const url = new URL(req.url, 'http://x');
@@ -509,6 +510,9 @@ module.exports = async (req, res) => {
       case 'setReferralCode':
         out = await extrasWrite(await B.setReferralCode(db, input));
         break;
+      case 'airdrops':
+      case 'support':
+      case 'addressBook':
       case 'advBots':
       case 'futuresGrid':
       case 'dual':
@@ -612,6 +616,30 @@ module.exports = async (req, res) => {
       case 'markAnnouncementRead':
         out = await extrasWrite(await B.markAnnouncementRead(db, input));
         break;
+      case 'claimAirdrop':
+        out = await extrasWrite(await B.claimAirdrop(db, input.id != null ? input.id : input.code));
+        break;
+      case 'createSupportTicket':
+        out = await extrasWrite(await B.createSupportTicket(db, input));
+        break;
+      case 'updateSupportTicket':
+        out = await extrasWrite(await B.updateSupportTicket(db, input));
+        break;
+      case 'addAddress':
+        out = await extrasWrite(await B.addAddress(db, input));
+        break;
+      case 'removeAddress':
+        out = await extrasWrite(await B.removeAddress(db, input.id != null ? input.id : input.code));
+        break;
+      case 'riskCalc':
+        out = { ok: true, demo: true, disclaimer: B.DISCLAIMER, risk: B.calculateRisk(input) };
+        break;
+      case 'marketOverview': {
+        const data = await marketsData();
+        out = { ok: true, demo: true, disclaimer: B.DISCLAIMER,
+          marketOverview: B.marketOverview(data.markets), source: data.source };
+        break;
+      }
       default:
         throw Object.assign(new Error('Unknown action: ' + act), { status: 400 });
     }

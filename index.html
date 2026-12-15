@@ -51,6 +51,7 @@
       <button type="button" data-nav="redpackets" data-i18n="navRedpackets">Red Packets</button>
       <button type="button" data-nav="square" data-i18n="navSquare">Square</button>
       <button type="button" data-nav="announcements"><span data-i18n="navAnnouncements">Announcements</span><span id="annUnreadBadge" class="nav-badge hidden">0</span></button>
+      <button type="button" data-nav="toolsplus" data-i18n="navToolsPlus">Tools+</button>
       <button type="button" data-nav="admin" data-i18n="navAdmin">Admin</button>
     </nav>
     <div class="header-actions">
@@ -1016,6 +1017,63 @@
         </select></label>
     </div>
     <div id="annList"></div>
+  </section>
+
+
+  <section id="view-toolsplus" class="view">
+    <div class="section-head"><h2 data-i18n="toolsPlusTitle">Tools+ (DEMO)</h2><span class="demo-badge" data-i18n="demoBadge">DEMO · FICTIONAL</span></div>
+    <p class="muted small" data-i18n="demoOnlyNote">DEMO only</p>
+    <div class="panel"><h3 data-i18n="marketOverview">Market overview / heatmap</h3>
+      <div id="overviewStats" class="mini-list"></div><div id="overviewHeatmap" class="mini-list"></div></div>
+    <div class="two-grid">
+      <form class="panel" id="riskForm"><h3 data-i18n="riskCalc">Risk / position-size calculator</h3>
+        <label class="field"><span data-i18n="side">Side</span>
+          <select id="riskSide"><option value="long">Long</option><option value="short">Short</option></select></label>
+        <label class="field"><span data-i18n="entryPrice">Entry price (USDT)</span>
+          <input id="riskEntry" type="number" min="0" step="any" required placeholder="97000"></label>
+        <label class="field"><span data-i18n="stopPrice">Stop price (USDT)</span>
+          <input id="riskStop" type="number" min="0" step="any" required placeholder="95000"></label>
+        <label class="field"><span data-i18n="targetPriceCalc">Target price (USDT, optional)</span>
+          <input id="riskTarget" type="number" min="0" step="any" placeholder="103000"></label>
+        <label class="field"><span data-i18n="accountSize">Account size (USDT)</span>
+          <input id="riskAccount" type="number" min="0" step="any" value="10000"></label>
+        <label class="field"><span data-i18n="riskPct">Risk %</span>
+          <input id="riskPct" type="number" min="0" step="any" value="1"></label>
+        <label class="field"><span data-i18n="leverage">Leverage</span>
+          <input id="riskLeverage" type="number" min="1" step="any" value="1"></label>
+        <button class="yellow-btn wide" type="submit" data-i18n="calculate">Calculate (DEMO)</button>
+        <div id="riskResult" class="mini-list"></div>
+      </form>
+      <div class="panel"><h3 data-i18n="airdropsTitle">Airdrops (DEMO)</h3><div id="airdropList" class="mini-list"></div></div>
+    </div>
+    <div class="two-grid">
+      <form class="panel" id="supportForm"><h3 data-i18n="supportTitle">Support center (DEMO)</h3>
+        <label class="field"><span data-i18n="annCategory">Category</span>
+          <select id="supportCategory">
+            <option value="account">Account</option><option value="trading">Trading</option>
+            <option value="wallet">Wallet</option><option value="security">Security</option>
+            <option value="other">Other</option>
+          </select></label>
+        <label class="field"><span data-i18n="ticketSubject">Subject</span>
+          <input id="supportSubject" type="text" required maxlength="160"></label>
+        <label class="field"><span data-i18n="ticketMessage">Message</span>
+          <input id="supportMessage" type="text" required maxlength="2000"></label>
+        <button class="yellow-btn wide" type="submit" data-i18n="createTicket">Create ticket (DEMO)</button>
+        <div id="supportList" class="mini-list"></div>
+      </form>
+      <form class="panel" id="addressForm"><h3 data-i18n="addressBookTitle">Address book / whitelist (DEMO)</h3>
+        <label class="field"><span data-i18n="addressLabel">Label</span>
+          <input id="addrLabel" type="text" required maxlength="80"></label>
+        <label class="field"><span data-i18n="asset">Asset</span>
+          <select id="addrAsset"><option>USDT</option><option>BTC</option><option>ETH</option><option>BNB</option><option>SOL</option></select></label>
+        <label class="field"><span data-i18n="network">Network</span>
+          <input id="addrNetwork" type="text" value="DEMO" maxlength="40"></label>
+        <label class="field"><span data-i18n="demoAddress">Demo address</span>
+          <input id="addrAddress" type="text" required maxlength="200" placeholder="DEMO-0x..."></label>
+        <button class="yellow-btn wide" type="submit" data-i18n="addAddress">Add address (DEMO)</button>
+        <div id="addressList" class="mini-list"></div>
+      </form>
+    </div>
   </section>
 
   <section id="view-admin" class="view">

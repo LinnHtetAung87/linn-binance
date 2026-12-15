@@ -96,7 +96,17 @@ const TOOLS = [
   { name: 'like_square_post', description: '(admin) Like/unlike (toggle) a DEMO Square post by id or code', inputSchema: { type: 'object', properties: { id: { type: 'number' }, code: { type: 'string' } } } },
   { name: 'follow_square_user', description: '(admin) Follow a DEMO Square author (author); unfollow/toggle supported; returns following list', inputSchema: { type: 'object', properties: { author: { type: 'string' }, unfollow: { type: 'boolean' }, toggle: { type: 'boolean' } }, required: ['author'] } },
   { name: 'get_announcements', description: 'DEMO announcements center: seeded notices by category, read state and unread count', inputSchema: { type: 'object', properties: {} } },
-  { name: 'mark_announcement_read', description: '(admin) Mark a DEMO announcement read by id or code, or all=true for all; returns unread count', inputSchema: { type: 'object', properties: { id: { type: 'number' }, code: { type: 'string' }, all: { type: 'boolean' } } } }
+  { name: 'mark_announcement_read', description: '(admin) Mark a DEMO announcement read by id or code, or all=true for all; returns unread count', inputSchema: { type: 'object', properties: { id: { type: 'number' }, code: { type: 'string' }, all: { type: 'boolean' } } } },
+  { name: 'get_airdrops', description: 'DEMO airdrop campaigns (asset, reward, task, expiry, claimable/claimed state) and stats; fictional rewards', inputSchema: { type: 'object', properties: {} } },
+  { name: 'claim_airdrop', description: '(admin) Claim a DEMO airdrop by id or code once; fictional reward credited to the demo wallet', inputSchema: { type: 'object', properties: { id: { type: 'number' }, code: { type: 'string' } } } },
+  { name: 'get_support_tickets', description: 'DEMO support center tickets (category, subject, status, reply) and stats; fictional, no real support team', inputSchema: { type: 'object', properties: {} } },
+  { name: 'create_support_ticket', description: '(admin) Create a DEMO support ticket: category account/trading/wallet/security/other, subject, message', inputSchema: { type: 'object', properties: { category: { type: 'string' }, subject: { type: 'string' }, message: { type: 'string' } }, required: ['subject', 'message'] } },
+  { name: 'update_support_ticket', description: '(admin) Reply to and/or set status (open/answered/closed) of a DEMO support ticket by id or code', inputSchema: { type: 'object', properties: { id: { type: 'number' }, code: { type: 'string' }, reply: { type: 'string' }, status: { type: 'string', enum: ['open', 'answered', 'closed'] } } } },
+  { name: 'get_address_book', description: 'DEMO address book / withdrawal whitelist (label, asset, network, fictional address)', inputSchema: { type: 'object', properties: {} } },
+  { name: 'add_address', description: '(admin) Whitelist a DEMO address: label, asset, network, address (fictional; never send real crypto)', inputSchema: { type: 'object', properties: { label: { type: 'string' }, asset: { type: 'string' }, network: { type: 'string' }, address: { type: 'string' } }, required: ['label', 'address'] } },
+  { name: 'remove_address', description: '(admin) Remove a DEMO whitelisted address by id or code', inputSchema: { type: 'object', properties: { id: { type: 'number' }, code: { type: 'string' } } } },
+  { name: 'calculate_risk', description: 'DEMO position-size/risk calculator: entryPrice, stopPrice, optional targetPrice, accountSize, riskPct, leverage, side long/short; returns quantity, notional, margin, liquidation price, R:R, fee estimate. Educational only.', inputSchema: { type: 'object', properties: { entryPrice: { type: 'number' }, stopPrice: { type: 'number' }, targetPrice: { type: 'number' }, accountSize: { type: 'number' }, riskPct: { type: 'number' }, leverage: { type: 'number' }, feePct: { type: 'number' }, side: { type: 'string', enum: ['long', 'short'] } }, required: ['entryPrice', 'stopPrice'] } },
+  { name: 'get_market_overview', description: 'Market overview/heatmap from the same public/seed prices as Markets: gainers/losers breadth, average 24h change, total volume, top movers, per-pair volume share (not market-cap dominance). Trading is DEMO.', inputSchema: { type: 'object', properties: {} } }
 ];
 const ADMIN_TOOLS = new Set(['create_order', 'cancel_order', 'deposit_demo', 'withdraw_demo', 'update_site_content',
   'open_futures_position', 'close_futures_position', 'stake_earn', 'unstake_earn', 'place_p2p_order',
@@ -108,7 +118,8 @@ const ADMIN_TOOLS = new Set(['create_order', 'cancel_order', 'deposit_demo', 'wi
   'subscribe_dual', 'settle_dual', 'subscribe_shark_fin', 'settle_shark_fin', 'add_miner',
   'claim_mining', 'request_otc_quote', 'accept_otc_quote', 'buy_gift_card', 'redeem_gift_card',
   'create_red_packet', 'claim_red_packet', 'create_square_post', 'like_square_post',
-  'follow_square_user', 'mark_announcement_read']);
+  'follow_square_user', 'mark_announcement_read', 'claim_airdrop', 'create_support_ticket',
+  'update_support_ticket', 'add_address', 'remove_address']);
 function send(res, obj) { res.statusCode = 200; res.setHeader('Content-Type', 'application/json'); res.end(JSON.stringify(obj)); }
 function rpcError(id, code, message) { return { jsonrpc: '2.0', id: id ?? null, error: { code, message } }; }
 function ok(res, id, result) {
@@ -648,6 +659,41 @@ module.exports = async (req, res) => {
       case 'mark_announcement_read':
         result = await withExtras(await B.markAnnouncementRead(db, args));
         break;
+      case 'get_airdrops':
+        result = { demo: true, disclaimer: B.DISCLAIMER, airdrops: await B.listAirdrops(db) };
+        break;
+      case 'claim_airdrop':
+        result = await withExtras(await B.claimAirdrop(db, idOrCode()));
+        break;
+      case 'get_support_tickets':
+        result = { demo: true, disclaimer: B.DISCLAIMER, support: await B.listSupportTickets(db) };
+        break;
+      case 'create_support_ticket':
+        reqArg('subject'); reqArg('message');
+        result = await withExtras(await B.createSupportTicket(db, args));
+        break;
+      case 'update_support_ticket':
+        result = await withExtras(await B.updateSupportTicket(db, args));
+        break;
+      case 'get_address_book':
+        result = { demo: true, disclaimer: B.DISCLAIMER, addressBook: await B.listAddressBook(db) };
+        break;
+      case 'add_address':
+        reqArg('label'); reqArg('address');
+        result = await withExtras(await B.addAddress(db, args));
+        break;
+      case 'remove_address':
+        result = await withExtras(await B.removeAddress(db, idOrCode()));
+        break;
+      case 'calculate_risk':
+        reqArg('entryPrice'); reqArg('stopPrice');
+        result = { demo: true, disclaimer: B.DISCLAIMER, risk: B.calculateRisk(args) };
+        break;
+      case 'get_market_overview': {
+        const data = await B.getMarkets();
+        result = { demo: true, disclaimer: B.DISCLAIMER, marketOverview: B.marketOverview(data.markets), source: data.source };
+        break;
+      }
     }
     await B.logApi(db, 'POST', '/api/mcp', name, 200, '');
     return ok(res, id, result);

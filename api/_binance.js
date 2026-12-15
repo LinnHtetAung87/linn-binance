@@ -163,7 +163,7 @@ function seedState() {
     ],
     logs: [],
     ...seedExtrasState(now),
-    seq: { order: 4, trade: 2, transaction: 2, alert: 3, news: 7, log: 1, futures: 2, earn: 2, p2pOffer: 7, p2pOrder: 3, conversion: 2, nft: 10, launchpadProject: 5, launchpadSubscription: 2, copyTrader: 7, copyFollow: 1, bot: 2, referral: 4, option: 3, margin: 2, loan: 2, payCard: 2, payTx: 3, web3Wallet: 4, web3Tx: 3, academyLesson: 4, academyProgress: 2, apiKey: 3, subAccount: 3, advBot: 2, futuresGridBot: 2, dualProduct: 5, dualSubscription: 2, sharkFinProduct: 4, sharkFinSubscription: 2, miningWorker: 3, miningClaim: 2, otcQuote: 2, giftCard: 2, redPacket: 2, squarePost: 5, squareFollow: 2, announcement: 6 }
+    seq: { order: 4, trade: 2, transaction: 2, alert: 3, news: 7, log: 1, futures: 2, earn: 2, p2pOffer: 7, p2pOrder: 3, conversion: 2, nft: 10, launchpadProject: 5, launchpadSubscription: 2, copyTrader: 7, copyFollow: 1, bot: 2, referral: 4, option: 3, margin: 2, loan: 2, payCard: 2, payTx: 3, web3Wallet: 4, web3Tx: 3, academyLesson: 4, academyProgress: 2, apiKey: 3, subAccount: 3, advBot: 2, futuresGridBot: 2, dualProduct: 5, dualSubscription: 2, sharkFinProduct: 4, sharkFinSubscription: 2, miningWorker: 3, miningClaim: 2, otcQuote: 2, giftCard: 2, redPacket: 2, squarePost: 5, squareFollow: 2, announcement: 6, airdrop: 5, supportTicket: 3, addressBook: 3 }
   };
 }
 let mem = seedState();
@@ -996,7 +996,14 @@ const EXTRA_ENTITIES = {
     cols: { code: 'code', author: 'author', status: 'status', created_at: 'created_at' } },
   announcements: { table: 'bin_announcements', seq: 'announcement', order: 'desc',
     cols: { code: 'code', category: 'category', title: 'title', body: 'body', isRead: 'is_read', pinned: 'pinned', published_at: 'published_at', created_at: 'created_at' },
-    boolean: ['isRead', 'pinned'] }
+    boolean: ['isRead', 'pinned'] },
+  airdrops: { table: 'bin_airdrops', seq: 'airdrop', order: 'asc',
+    cols: { code: 'code', name: 'name', asset: 'asset', rewardAmount: 'reward_amount', task: 'task', description: 'description', status: 'status', endsAt: 'ends_at', claimed_at: 'claimed_at', created_at: 'created_at' },
+    numeric: ['rewardAmount'] },
+  supportTickets: { table: 'bin_support_tickets', seq: 'supportTicket', order: 'desc',
+    cols: { code: 'code', category: 'category', subject: 'subject', message: 'message', status: 'status', reply: 'reply', created_at: 'created_at', updated_at: 'updated_at' } },
+  addressBook: { table: 'bin_address_book', seq: 'addressBook', order: 'desc',
+    cols: { code: 'code', label: 'label', asset: 'asset', network: 'network', address: 'address', status: 'status', created_at: 'created_at' } }
 };
 const EXTRA_TABLES = Object.values(EXTRA_ENTITIES).map(e => e.table)
   .concat(['bin_earn_products', 'bin_referral_profile']);
@@ -1338,6 +1345,35 @@ function seedExtrasState(now) {
       { id: 5, code: 'ANN-SEED0005', category: 'promotion', title: 'DEMO: Gift cards and red packets now available',
         body: 'Fictional demo announcement: buy a demo gift card or send a demo red packet with fictional USDT.',
         isRead: true, pinned: false, published_at: iso(now - 5 * 864e5), created_at: iso(now - 5 * 864e5) }
+    ],
+    airdrops: [
+      { id: 1, code: 'AIR-SEED0001', name: 'DEMO Welcome Airdrop', asset: 'USDT', rewardAmount: 25,
+        task: 'Open the demo exchange (done)', description: 'Fictional airdrop: claim 25 demo USDT. No real tokens.',
+        status: 'available', endsAt: iso(now + 14 * 864e5), claimed_at: null, created_at: iso(now - 864e5) },
+      { id: 2, code: 'AIR-SEED0002', name: 'DEMO Learn & Earn Bonus', asset: 'BNB', rewardAmount: 0.05,
+        task: 'Finish one Academy lesson (demo)', description: 'Fictional airdrop: claim 0.05 demo BNB.',
+        status: 'available', endsAt: iso(now + 21 * 864e5), claimed_at: null, created_at: iso(now - 2 * 864e5) },
+      { id: 3, code: 'AIR-SEED0003', name: 'DEMO Grid Bot Challenge', asset: 'USDT', rewardAmount: 50,
+        task: 'Run a demo grid bot backtest', description: 'Fictional airdrop: claim 50 demo USDT.',
+        status: 'available', endsAt: iso(now + 7 * 864e5), claimed_at: null, created_at: iso(now - 3 * 864e5) },
+      { id: 4, code: 'AIR-SEED0004', name: 'DEMO Early Tester Reward', asset: 'ETH', rewardAmount: 0.02,
+        task: 'Already claimed in this demo seed', description: 'Fictional airdrop shown as claimed.',
+        status: 'claimed', endsAt: iso(now + 30 * 864e5), claimed_at: iso(now - 864e5), created_at: iso(now - 5 * 864e5) }
+    ],
+    supportTickets: [
+      { id: 1, code: 'SUP-SEED0001', category: 'account', subject: 'DEMO: How do I reset my demo wallet?',
+        message: 'Fictional support ticket: asking how the demo reset works.',
+        status: 'answered', reply: 'DEMO support reply: use Admin > Reset demo seed data. Fictional funds only.',
+        created_at: iso(now - 2 * 864e5), updated_at: iso(now - 864e5) },
+      { id: 2, code: 'SUP-SEED0002', category: 'trading', subject: 'DEMO: Why is my limit order still open?',
+        message: 'Fictional support ticket: limit price has not been reached yet.',
+        status: 'open', reply: null, created_at: iso(now - 36e5), updated_at: iso(now - 36e5) }
+    ],
+    addressBook: [
+      { id: 1, code: 'ADDR-SEED0001', label: 'My demo wallet', asset: 'USDT', network: 'DEMO',
+        address: 'DEMO-0x7a9f3c1e5b8d2046f1a9c3e5b7d902468ace1357', status: 'whitelisted', created_at: iso(now - 4 * 864e5) },
+      { id: 2, code: 'ADDR-SEED0002', label: 'Demo savings', asset: 'BTC', network: 'DEMO',
+        address: 'DEMO-bc1q7a9f3c1e5b8d2046f1a9c3e5b7d902468ace', status: 'whitelisted', created_at: iso(now - 3 * 864e5) }
     ],
     referralProfile: { code: 'LINNDEMO2026', commissionRate: 20 }
   };
@@ -3413,6 +3449,160 @@ async function markAnnouncementRead(db, input) {
     demo: true, note: 'DEMO announcement marked read.' };
 }
 
+// ---- Tools+: airdrops, support tickets, address book, risk calc, market overview (all DEMO) ----
+async function listAirdrops(db) {
+  if (db) await ensureDb(db);
+  const now = Date.now();
+  const items = (await listEntity(db, 'airdrops')).map(a => ({
+    ...a, demo: true,
+    expired: a.status === 'available' && a.endsAt && new Date(a.endsAt).getTime() < now,
+    claimable: a.status === 'available' && !(a.endsAt && new Date(a.endsAt).getTime() < now)
+  }));
+  return { items, airdrops: items,
+    stats: { total: items.length, claimable: items.filter(a => a.claimable).length,
+      claimed: items.filter(a => a.status === 'claimed').length },
+    demo: true, note: 'DEMO airdrops — fictional rewards credited to the demo wallet only.' };
+}
+async function claimAirdrop(db, idOrCode) {
+  if (db) await ensureDb(db);
+  const item = await findEntity(db, 'airdrops', idOrCode);
+  if (!item) throw httpError('Airdrop not found', 404);
+  if (item.status === 'claimed') throw httpError('DEMO airdrop already claimed', 409);
+  if (item.endsAt && new Date(item.endsAt).getTime() < Date.now()) throw httpError('DEMO airdrop has expired', 409);
+  const asset = validAsset(item.asset);
+  const amount = posAmount(item.rewardAmount, 'rewardAmount');
+  await creditAvailable(db, asset, amount);
+  item.status = 'claimed'; item.claimed_at = new Date().toISOString();
+  const saved = await saveEntity(db, 'airdrops', item);
+  await addTransaction(db, { kind: 'airdrop', asset, amount, address: 'DEMO airdrop ' + saved.code,
+    network: 'DEMO', status: 'completed (demo)' });
+  return { airdrop: { ...saved, demo: true, claimable: false }, credited: { asset, amount },
+    demo: true, note: 'DEMO airdrop claimed: ' + amount + ' fictional ' + asset + ' credited.' };
+}
+async function listSupportTickets(db) {
+  if (db) await ensureDb(db);
+  const tickets = (await listEntity(db, 'supportTickets')).map(x => ({ ...x, demo: true }));
+  return { tickets, items: tickets,
+    stats: { total: tickets.length, open: tickets.filter(x => x.status === 'open').length,
+      answered: tickets.filter(x => x.status === 'answered').length,
+      closed: tickets.filter(x => x.status === 'closed').length },
+    demo: true, note: 'DEMO support center — fictional tickets, no real support team.' };
+}
+async function createSupportTicket(db, input) {
+  if (db) await ensureDb(db);
+  input = input || {};
+  const subject = cleanText(input.subject, '', 160);
+  const message = cleanText(input.message, '', 2000);
+  if (!subject || !message) throw httpError('subject and message are required');
+  const category = ['account', 'trading', 'wallet', 'security', 'other'].includes(String(input.category || '').toLowerCase())
+    ? String(input.category).toLowerCase() : 'other';
+  const nowIso = new Date().toISOString();
+  const ticket = await saveEntity(db, 'supportTickets', { code: newCode('SUP'), category, subject, message,
+    status: 'open', reply: null, created_at: nowIso, updated_at: nowIso });
+  return { ticket: { ...ticket, demo: true }, demo: true, note: 'DEMO support ticket created (fictional).' };
+}
+async function updateSupportTicket(db, input) {
+  if (db) await ensureDb(db);
+  input = input || {};
+  const ticket = await findEntity(db, 'supportTickets', input.id != null ? input.id : input.code);
+  if (!ticket) throw httpError('Support ticket not found', 404);
+  if (input.reply != null && String(input.reply).trim()) {
+    ticket.reply = cleanText(input.reply, '', 2000);
+    if (ticket.status === 'open') ticket.status = 'answered';
+  }
+  if (input.status != null) {
+    const st = String(input.status).toLowerCase();
+    if (!['open', 'answered', 'closed'].includes(st)) throw httpError('status must be open, answered or closed');
+    ticket.status = st;
+  }
+  ticket.updated_at = new Date().toISOString();
+  const saved = await saveEntity(db, 'supportTickets', ticket);
+  return { ticket: { ...saved, demo: true }, demo: true, note: 'DEMO support ticket updated (fictional).' };
+}
+async function listAddressBook(db) {
+  if (db) await ensureDb(db);
+  const addresses = (await listEntity(db, 'addressBook'))
+    .filter(a => a.status !== 'removed').map(a => ({ ...a, demo: true }));
+  return { addresses, items: addresses, stats: { total: addresses.length },
+    demo: true, note: 'DEMO address book / withdrawal whitelist — fictional addresses, never send real crypto.' };
+}
+async function addAddress(db, input) {
+  if (db) await ensureDb(db);
+  input = input || {};
+  const label = cleanText(input.label, '', 80);
+  const address = cleanText(input.address, '', 200);
+  if (!label || !address) throw httpError('label and address are required');
+  const asset = validAsset(input.asset || 'USDT');
+  const network = cleanText(input.network, 'DEMO', 40) || 'DEMO';
+  const existing = (await listEntity(db, 'addressBook'))
+    .find(a => a.status !== 'removed' && a.address === address && a.asset === asset);
+  if (existing) throw httpError('That DEMO address is already in the address book', 409);
+  const saved = await saveEntity(db, 'addressBook', { code: newCode('ADDR'), label, asset, network,
+    address, status: 'whitelisted', created_at: new Date().toISOString() });
+  return { address: { ...saved, demo: true }, demo: true, note: 'DEMO address whitelisted (fictional).' };
+}
+async function removeAddress(db, idOrCode) {
+  if (db) await ensureDb(db);
+  const item = await findEntity(db, 'addressBook', idOrCode);
+  if (!item || item.status === 'removed') throw httpError('Address not found', 404);
+  item.status = 'removed';
+  const saved = await saveEntity(db, 'addressBook', item);
+  return { address: { ...saved, demo: true }, removed: saved.code,
+    demo: true, note: 'DEMO address removed from whitelist (fictional).' };
+}
+function calculateRisk(input) {
+  input = input || {};
+  const entry = Number(input.entryPrice != null ? input.entryPrice : input.entry);
+  const stop = Number(input.stopPrice != null ? input.stopPrice : input.stop);
+  const target = input.targetPrice != null || input.target != null
+    ? Number(input.targetPrice != null ? input.targetPrice : input.target) : null;
+  const accountSize = Number(input.accountSize) || 10000;
+  const riskPct = Number(input.riskPct) || 1;
+  const leverage = Math.min(125, Math.max(1, Number(input.leverage) || 1));
+  const feePct = input.feePct != null ? Number(input.feePct) : 0.1;
+  const side = String(input.side || 'long').toLowerCase() === 'short' ? 'short' : 'long';
+  if (!(entry > 0) || !(stop > 0)) throw httpError('entryPrice and stopPrice must be positive');
+  if (entry === stop) throw httpError('stopPrice must differ from entryPrice');
+  if (side === 'long' && stop > entry) throw httpError('For a long, stopPrice should be below entryPrice');
+  if (side === 'short' && stop < entry) throw httpError('For a short, stopPrice should be above entryPrice');
+  if (!(accountSize > 0) || !(riskPct > 0) || riskPct > 100) throw httpError('accountSize and riskPct (0-100) are required');
+  const riskAmount = accountSize * riskPct / 100;
+  const perUnitRisk = Math.abs(entry - stop);
+  const quantity = riskAmount / perUnitRisk;
+  const notional = quantity * entry;
+  const marginRequired = notional / leverage;
+  const liquidationPrice = side === 'long' ? entry * (1 - 0.9 / leverage) : entry * (1 + 0.9 / leverage);
+  const rewardAmount = target > 0 ? quantity * Math.abs(target - entry) : null;
+  return { demo: true, note: 'DEMO calculator — approximate, educational only, not financial advice.',
+    side, entryPrice: entry, stopPrice: stop, targetPrice: target > 0 ? target : null,
+    accountSize, riskPct, riskAmount: round(riskAmount, 2), quantity: round(quantity, 8),
+    notionalUsdt: round(notional, 2), leverage, marginRequired: round(marginRequired, 2),
+    liquidationPrice: round(liquidationPrice, 6),
+    stopDistancePct: round(perUnitRisk / entry * 100, 3),
+    rewardAmount: rewardAmount == null ? null : round(rewardAmount, 2),
+    riskRewardRatio: rewardAmount == null ? null : round(rewardAmount / riskAmount, 3),
+    estimatedFeeUsdt: round(notional * feePct / 100, 2), feePct };
+}
+function marketOverview(markets) {
+  const list = (markets || []).filter(m => m && isFinite(Number(m.price)));
+  const totalVolume = list.reduce((a, m) => a + (Number(m.volume24h) || 0), 0);
+  const sorted = [...list].sort((a, b) => (Number(b.change24h) || 0) - (Number(a.change24h) || 0));
+  const slim = m => ({ symbol: m.symbol, base: m.base, name: m.name, price: m.price,
+    change24h: m.change24h, volume24h: m.volume24h,
+    volumeSharePct: totalVolume ? round((Number(m.volume24h) || 0) / totalVolume * 100, 2) : 0 });
+  return { demo: true,
+    note: 'Market overview from the same public/seed prices as Markets; volume share is share of listed 24h volume, not market-cap dominance. Trading is DEMO.',
+    pairs: list.length,
+    gainers: list.filter(m => Number(m.change24h) > 0).length,
+    losers: list.filter(m => Number(m.change24h) < 0).length,
+    flat: list.filter(m => Number(m.change24h) === 0).length,
+    avgChange24h: list.length ? round(list.reduce((a, m) => a + (Number(m.change24h) || 0), 0) / list.length, 3) : 0,
+    totalVolume24h: round(totalVolume, 2),
+    topGainers: sorted.slice(0, 5).map(slim),
+    topLosers: sorted.slice(-5).reverse().map(slim),
+    heatmap: [...list].sort((a, b) => (Number(b.volume24h) || 0) - (Number(a.volume24h) || 0)).map(slim) };
+}
+
 // ---- Combined extras ----
 async function getExtras(db, markets) {
   if (db) await ensureDb(db);
@@ -3428,14 +3618,17 @@ async function getExtras(db, markets) {
     listLoans(db, markets), listPay(db), listWeb3(db, markets), listAcademy(db),
     getVip(db), listApiKeys(db), listSubAccounts(db, markets), getTaxReport(db, markets)
   ]);
-  const [advBots, futuresGrid, dual, sharkFin, mining, otc, giftCards, redPackets, square, announcements] =
+  const [advBots, futuresGrid, dual, sharkFin, mining, otc, giftCards, redPackets, square, announcements,
+    airdrops, support, addressBook] =
     await Promise.all([
       listAdvBots(db, markets), listFuturesGrid(db, markets), listDual(db),
       listSharkFin(db, markets), listMining(db, markets), listOtc(db),
-      listGiftCards(db), listRedPackets(db), listSquare(db), listAnnouncements(db)
+      listGiftCards(db), listRedPackets(db), listSquare(db), listAnnouncements(db),
+      listAirdrops(db), listSupportTickets(db), listAddressBook(db)
     ]);
   return {
     advBots, futuresGrid, dual, sharkFin, mining, otc, giftCards, redPackets, square, announcements,
+    airdrops, support, addressBook, marketOverview: marketOverview(markets),
     futures: { positions: futures.positions, stats: futures.stats },
     earn: { products: earn.products, positions: earn.positions },
     p2p: { offers: p2p.offers, orders: p2p.orders },
@@ -3496,5 +3689,7 @@ module.exports = {
   listGiftCards, buyGiftCard, redeemGiftCard,
   listRedPackets, createRedPacket, claimRedPacket,
   listSquare, createSquarePost, likeSquarePost, followSquareUser,
-  listAnnouncements, markAnnouncementRead
+  listAnnouncements, markAnnouncementRead,
+  listAirdrops, claimAirdrop, listSupportTickets, createSupportTicket, updateSupportTicket,
+  listAddressBook, addAddress, removeAddress, calculateRisk, marketOverview
 };
