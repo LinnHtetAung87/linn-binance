@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Linn Binance — DEMO Crypto Exchange</title>
+<meta name="description" content="DEMO fictional crypto exchange. No real money, no real trading.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header id="siteHeader">
+  <div class="header-inner">
+    <button class="brand" id="brandBtn" type="button" aria-label="Home">
+      <span class="logo-mark" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+      <span class="brand-text"><strong id="siteName">Linn Binance</strong><small id="logoText">DEMO EXCHANGE</small></span>
+    </button>
+    <nav id="mainNav" aria-label="Main">
+      <button type="button" data-nav="markets" class="active" data-i18n="navMarkets">Markets</button>
+      <button type="button" data-nav="trade" data-i18n="navTrade">Trade</button>
+      <button type="button" data-nav="portfolio" data-i18n="navPortfolio">Portfolio</button>
+      <button type="button" data-nav="history" data-i18n="navHistory">History</button>
+      <button type="button" data-nav="watchlist" data-i18n="navWatchlist">Watchlist</button>
+      <button type="button" data-nav="alerts" data-i18n="navAlerts">Alerts</button>
+      <button type="button" data-nav="news" data-i18n="navNews">News</button>
+      <button type="button" data-nav="admin" data-i18n="navAdmin">Admin</button>
+    </nav>
+    <div class="header-actions">
+      <span class="demo-badge" data-i18n="demoBadge">DEMO · FICTIONAL</span>
+      <button type="button" id="langToggle" class="ghost-btn" title="Language">EN / မြန်မာ</button>
+      <button type="button" id="themeToggle" class="ghost-btn" title="Dark / light">☀️</button>
+      <button type="button" id="walletBtn" class="yellow-btn" data-i18n="wallet">Wallet</button>
+    </div>
+  </div>
+  <div id="announcement" class="announcement"></div>
+</header>
+
+<main>
+  <section id="heroSection" class="hero">
+    <div>
+      <p class="eyebrow" data-i18n="heroEyebrow">⚠️ DEMO ONLY — fictional exchange, no real money, no real orders</p>
+      <h1 id="heroTitle">Trade crypto, demo style.</h1>
+      <p id="heroSubtitle" class="muted">Live-ish market prices, candlestick charts, order book and a paper-trading wallet — practice with 10,000 demo USDT.</p>
+      <div class="hero-cta">
+        <button type="button" class="yellow-btn big" data-goto="trade" data-i18n="startTrading">Start demo trading</button>
+        <button type="button" class="ghost-btn big" data-goto="markets" data-i18n="viewMarkets">View markets</button>
+      </div>
+    </div>
+    <div class="hero-stats">
+      <div class="stat"><span data-i18n="statPairs">Trading pairs</span><strong id="statPairs">—</strong></div>
+      <div class="stat"><span data-i18n="statVolume">24h volume (demo)</span><strong id="statVolume">—</strong></div>
+      <div class="stat"><span data-i18n="statBalance">Your demo balance</span><strong id="statBalance">—</strong></div>
+      <div class="stat"><span data-i18n="statSource">Price source</span><strong id="statSource">—</strong></div>
+    </div>
+  </section>
+
+  <section id="view-markets" class="view active">
+    <div class="section-head">
+      <h2 data-i18n="marketsTitle">Markets</h2>
+      <div class="head-tools">
+        <input id="marketSearch" type="search" data-i18n-ph="searchPair" placeholder="Search pair, e.g. BTC">
+        <div class="chip-row" id="marketFilters">
+          <button type="button" data-filter="all" class="chip active" data-i18n="all">All</button>
+          <button type="button" data-filter="watch" class="chip" data-i18n="navWatchlist">Watchlist</button>
+          <button type="button" data-filter="gainers" class="chip" data-i18n="gainers">Gainers</button>
+          <button type="button" data-filter="losers" class="chip" data-i18n="losers">Losers</button>
+        </div>
+        <button type="button" id="refreshMarkets" class="ghost-btn">↻ <span data-i18n="refresh">Refresh</span></button>
+      </div>
+    </div>
+    <p class="muted small" id="marketsNote"></p>
+    <div class="panel table-wrap">
+      <table class="data-table" id="marketsTable">
+        <thead><tr>
+          <th></th><th data-i18n="pair">Pair</th><th class="num" data-i18n="price">Price (USDT)</th>
+          <th class="num" data-i18n="change24">24h change</th><th class="num" data-i18n="high24">24h high</th>
+          <th class="num" data-i18n="low24">24h low</th><th class="num" data-i18n="volume24">24h volume</th>
+          <th data-i18n="trend">Trend</th><th></th>
+        </tr></thead>
+        <tbody id="marketsBody"></tbody>
+      </table>
+      <p id="marketsEmpty" class="empty hidden" data-i18n="noMarkets">No pairs match.</p>
+    </div>
+  </section>
+
+  <section id="view-trade" class="view">
+    <div class="trade-top panel">
+      <div class="trade-pair">
+        <select id="symbolSelect" aria-label="Symbol"></select>
+        <div>
+          <div class="trade-price" id="tradePrice">—</div>
+          <div class="small muted" id="tradePriceUsd"></div>
+        </div>
+      </div>
+      <div class="trade-stats">
+        <div><span data-i18n="change24">24h change</span><strong id="tChange">—</strong></div>
+        <div><span data-i18n="high24">24h high</span><strong id="tHigh">—</strong></div>
+        <div><span data-i18n="low24">24h low</span><strong id="tLow">—</strong></div>
+        <div><span data-i18n="volume24">24h volume</span><strong id="tVolume">—</strong></div>
+      </div>
+      <button type="button" id="tradeWatchBtn" class="ghost-btn">☆</button>
+      <button type="button" id="tradeAlertBtn" class="ghost-btn">🔔 <span data-i18n="setAlert">Set alert</span></button>
+    </div>
+
+    <div class="trade-grid">
+      <div class="panel chart-panel">
+        <div class="chart-head">
+          <strong id="chartTitle">BTC/USDT</strong>
+          <div class="chip-row" id="intervalRow">
+            <button type="button" data-interval="15m" class="chip">15m</button>
+            <button type="button" data-interval="1h" class="chip active">1h</button>
+            <button type="button" data-interval="4h" class="chip">4h</button>
+            <button type="button" data-interval="1d" class="chip">1d</button>
+          </div>
+          <span class="small muted" id="chartSource"></span>
+        </div>
+        <div class="chart-wrap">
+          <canvas id="chartCanvas" height="380" aria-label="Candlestick chart"></canvas>
+          <div id="chartTip" class="chart-tip hidden"></div>
+        </div>
+        <p class="small muted" data-i18n="chartHint">Hover / touch the chart for OHLC. Candles + volume + MA7, drawn on canvas.</p>
+        <h3 data-i18n="openOrders">Open orders</h3>
+        <div id="openOrders" class="mini-list"></div>
+      </div>
+
+      <div class="panel book-panel">
+        <h3 data-i18n="orderBook">Order book</h3>
+        <div class="book-head"><span data-i18n="price">Price</span><span data-i18n="amount">Amount</span><span data-i18n="total">Total</span></div>
+        <div id="asksList" class="book-list asks"></div>
+        <div class="book-mid" id="bookMid">—</div>
+        <div id="bidsList" class="book-list bids"></div>
+        <h3 data-i18n="recentTrades">Recent trades (demo)</h3>
+        <div id="recentTrades" class="mini-list"></div>
+      </div>
+
+      <div class="panel order-panel">
+        <div class="side-tabs">
+          <button type="button" id="buyTab" class="side-tab buy active" data-i18n="buy">Buy</button>
+          <button type="button" id="sellTab" class="side-tab sell" data-i18n="sell">Sell</button>
+        </div>
+        <div class="chip-row" id="orderTypeRow">
+          <button type="button" data-otype="market" class="chip active" data-i18n="marketOrder">Market</button>
+          <button type="button" data-otype="limit" class="chip" data-i18n="limitOrder">Limit</button>
+        </div>
+        <label class="field"><span data-i18n="available">Available</span><strong id="availableBal">—</strong></label>
+        <label class="field" id="limitPriceField">
+          <span data-i18n="limitPrice">Price (USDT)</span>
+          <input id="orderPrice" type="number" min="0" step="any" inputmode="decimal">
+        </label>
+        <label class="field">
+          <span><span data-i18n="amount">Amount</span> (<span id="amountAsset">BTC</span>)</span>
+          <input id="orderAmount" type="number" min="0" step="any" inputmode="decimal" placeholder="0.00">
+        </label>
+        <div class="pct-row" id="pctRow">
+          <button type="button" data-pct="25">25%</button>
+          <button type="button" data-pct="50">50%</button>
+          <button type="button" data-pct="75">75%</button>
+          <button type="button" data-pct="100">100%</button>
+        </div>
+        <label class="field">
+          <span data-i18n="totalUsdt">Total (USDT)</span>
+          <input id="orderTotal" type="number" min="0" step="any" inputmode="decimal" placeholder="0.00">
+        </label>
+        <p class="small muted" id="feeNote"></p>
+        <button type="button" id="placeOrderBtn" class="place-btn buy">Buy BTC (DEMO)</button>
+        <p class="small muted" data-i18n="demoOrderNote">Demo order only. Nothing is sent to a real exchange and no real money moves.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="view-portfolio" class="view">
+    <div class="section-head"><h2 data-i18n="portfolioTitle">Portfolio / Wallet</h2>
+      <button type="button" id="resetWallet" class="ghost-btn" data-i18n="resetDemo">Reset demo wallet</button></div>
+    <div class="portfolio-grid">
+      <div class="panel">
+        <p class="muted" data-i18n="estValue">Estimated total value</p>
+        <div class="big-value" id="portfolioValue">—</div>
+        <canvas id="allocCanvas" width="220" height="220" aria-label="Allocation chart"></canvas>
+        <div id="allocLegend" class="alloc-legend"></div>
+      </div>
+      <div class="panel table-wrap">
+        <table class="data-table">
+          <thead><tr><th data-i18n="asset">Asset</th><th class="num" data-i18n="balance">Balance</th>
+          <th class="num" data-i18n="price">Price</th><th class="num" data-i18n="valueUsdt">Value (USDT)</th><th class="num">%</th><th></th></tr></thead>
+          <tbody id="balancesBody"></tbody>
+        </table>
+      </div>
+    </div>
+    <div class="two-grid">
+      <form class="panel" id="depositForm">
+        <h3>⬇ <span data-i18n="deposit">Deposit (demo)</span></h3>
+        <label class="field"><span data-i18n="asset">Asset</span><select id="depositAsset"></select></label>
+        <label class="field"><span data-i18n="amount">Amount</span><input id="depositAmount" type="number" min="0" step="any" required placeholder="1000"></label>
+        <p class="small muted" data-i18n="depositNote">Demo deposit: instantly credits your paper wallet. Never send real crypto to a demo address.</p>
+        <div class="demo-address"><span data-i18n="demoAddress">Demo address</span><code id="demoAddress">DEMO-…</code>
+          <button type="button" id="copyAddress" class="ghost-btn small-btn" data-i18n="copy">Copy</button></div>
+        <button class="yellow-btn wide" type="submit" data-i18n="depositBtn">Deposit demo funds</button>
+      </form>
+      <form class="panel" id="withdrawForm">
+        <h3>⬆ <span data-i18n="withdraw">Withdraw (demo)</span></h3>
+        <label class="field"><span data-i18n="asset">Asset</span><select id="withdrawAsset"></select></label>
+        <label class="field"><span data-i18n="amount">Amount</span><input id="withdrawAmount" type="number" min="0" step="any" required placeholder="100"></label>
+        <label class="field"><span data-i18n="withdrawAddress">Destination address (demo)</span>
+          <input id="withdrawAddress" type="text" placeholder="DEMO-address-…"></label>
+        <p class="small muted" id="withdrawAvail"></p>
+        <button class="ghost-btn wide" type="submit" data-i18n="withdrawBtn">Withdraw demo funds</button>
+      </form>
+    </div>
+    <div class="panel">
+      <h3 data-i18n="walletTx">Deposits and withdrawals</h3>
+      <div id="txList" class="mini-list"></div>
+    </div>
+  </section>
+
+  <section id="view-history" class="view">
+    <div class="section-head"><h2 data-i18n="historyTitle">Trade history</h2>
+      <div class="head-tools">
+        <select id="historyFilter" aria-label="Filter">
+          <option value="all" data-i18n="all">All</option><option value="buy" data-i18n="buy">Buy</option>
+          <option value="sell" data-i18n="sell">Sell</option><option value="open" data-i18n="openOrders">Open orders</option>
+        </select>
+        <button type="button" id="exportCsv" class="ghost-btn">⬇ CSV</button>
+      </div></div>
+    <div class="panel table-wrap">
+      <table class="data-table">
+        <thead><tr><th data-i18n="time">Time</th><th data-i18n="pair">Pair</th><th data-i18n="side">Side</th>
+        <th data-i18n="type">Type</th><th class="num" data-i18n="price">Price</th><th class="num" data-i18n="amount">Amount</th>
+        <th class="num" data-i18n="total">Total</th><th data-i18n="status">Status</th><th data-i18n="source">Source</th></tr></thead>
+        <tbody id="historyBody"></tbody>
+      </table>
+      <p id="historyEmpty" class="empty hidden" data-i18n="noTrades">No demo trades yet. Place one in Trade.</p>
+    </div>
+  </section>
+
+  <section id="view-watchlist" class="view">
+    <div class="section-head"><h2 data-i18n="watchlistTitle">Watchlist</h2></div>
+    <div id="watchlistGrid" class="card-grid"></div>
+    <p id="watchlistEmpty" class="empty hidden" data-i18n="noWatch">Nothing watched yet — tap ☆ on any market.</p>
+  </section>
+
+  <section id="view-alerts" class="view">
+    <div class="section-head"><h2 data-i18n="alertsTitle">Price alerts</h2></div>
+    <div class="two-grid">
+      <form class="panel" id="alertForm">
+        <h3 data-i18n="newAlert">New alert</h3>
+        <label class="field"><span data-i18n="pair">Pair</span><select id="alertSymbol"></select></label>
+        <label class="field"><span data-i18n="condition">Condition</span>
+          <select id="alertCondition"><option value="above" data-i18n="above">Price goes above</option>
+          <option value="below" data-i18n="below">Price goes below</option></select></label>
+        <label class="field"><span data-i18n="targetPrice">Target price (USDT)</span>
+          <input id="alertPrice" type="number" min="0" step="any" required></label>
+        <button class="yellow-btn wide" type="submit" data-i18n="createAlert">Create alert</button>
+        <p class="small muted" data-i18n="alertNote">Alerts are checked whenever prices refresh in this browser.</p>
+      </form>
+      <div class="panel"><h3 data-i18n="yourAlerts">Your alerts</h3><div id="alertsList" class="mini-list"></div></div>
+    </div>
+  </section>
+
+  <section id="view-news" class="view">
+    <div class="section-head"><h2 data-i18n="newsTitle">Crypto news</h2>
+      <button type="button" id="refreshNews" class="ghost-btn">↻ <span data-i18n="refresh">Refresh</span></button></div>
+    <p class="muted small" data-i18n="newsNote">Demo headlines unless the API returns live news. Not financial advice.</p>
+    <div id="newsGrid" class="card-grid"></div>
+  </section>
+
+  <section id="view-admin" class="view">
+    <div class="section-head"><h2 data-i18n="adminTitle">Admin panel</h2><span id="adminStatus" class="muted small"></span></div>
+    <div class="panel" id="adminLoginBox">
+      <h3 data-i18n="adminLogin">Admin login</h3>
+      <form id="adminLoginForm" class="inline-form">
+        <input id="adminPassword" type="password" autocomplete="current-password" data-i18n-ph="adminPassword" placeholder="Admin password">
+        <button class="yellow-btn" type="submit" data-i18n="unlock">Unlock</button>
+        <button class="ghost-btn hidden" type="button" id="adminLogout" data-i18n="logout">Log out</button>
+      </form>
+      <p class="small muted" data-i18n="adminNote">The password is kept in sessionStorage for this tab only and sent as the x-admin-password header on writes. Demo trading works without it.</p>
+    </div>
+    <form class="panel hidden" id="adminForm">
+      <h3 data-i18n="siteSettings">Site settings</h3>
+      <div class="two-grid">
+        <label class="field"><span data-i18n="siteName">Site name</span><input id="admSiteName" type="text"></label>
+        <label class="field"><span data-i18n="logoText">Logo text</span><input id="admLogoText" type="text"></label>
+        <label class="field"><span data-i18n="heroTitleLabel">Hero title</span><input id="admHeroTitle" type="text"></label>
+        <label class="field"><span data-i18n="announcementLabel">Announcement bar</span><input id="admAnnouncement" type="text"></label>
+      </div>
+      <label class="field"><span data-i18n="heroSubtitleLabel">Hero subtitle</span><textarea id="admHeroSubtitle" rows="2"></textarea></label>
+      <h4 data-i18n="colors">Colors</h4>
+      <div class="color-grid">
+        <label class="field"><span data-i18n="colorAccent">Accent (yellow)</span><input id="admColorAccent" type="color"></label>
+        <label class="field"><span data-i18n="colorHeader">Header</span><input id="admColorHeader" type="color"></label>
+        <label class="field"><span data-i18n="colorButton">Button</span><input id="admColorButton" type="color"></label>
+        <label class="field"><span data-i18n="colorBg">Background (dark mode)</span><input id="admColorBg" type="color"></label>
+      </div>
+      <h4 data-i18n="sections">Sections shown</h4>
+      <div class="check-grid" id="admSections"></div>
+      <div class="inline-form">
+        <button class="yellow-btn" type="submit" data-i18n="saveSite">Save site settings</button>
+        <button class="ghost-btn" type="button" id="admReset" data-i18n="resetDefaults">Reset to defaults</button>
+      </div>
+      <p class="small muted" data-i18n="saveNote">Saves via the API (action=updateSite) with your admin password; if the API is unavailable the settings are kept in this browser.</p>
+    </form>
+  </section>
+
+  <section class="panel api-panel">
+    <div class="section-head">
+      <h2 data-i18n="apiLog">API JSON log</h2>
+      <div class="head-tools">
+        <button type="button" id="toggleApiLog" class="ghost-btn" data-i18n="showHide">Show / hide</button>
+        <button type="button" id="clearApiLog" class="ghost-btn" data-i18n="clear">Clear</button>
+      </div>
+    </div>
+    <div id="apiLogBody" class="hidden">
+      <p class="small muted" data-i18n="apiLogNote">Every request this browser makes to /api/binance, with passwords redacted.</p>
+      <div id="apiLogList"></div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <p id="footerText">© Linn Binance — DEMO fictional exchange for learning. Not affiliated with Binance. No real money, no real crypto, not financial advice.</p>
+</footer>
+<div id="toast" class="toast hidden" role="status"></div>
+<script src="app.js"></script>
+</body>
+</html>
