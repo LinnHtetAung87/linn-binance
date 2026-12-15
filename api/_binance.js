@@ -2,7 +2,8 @@
 /* Linn Binance (DEMO) — shared DB / seed / market-data / trading helpers.
    DEMO crypto exchange: fictional balances, simulated orders, NO real trading,
    NO real deposits/withdrawals, NO real money ever moves. Market prices come
-   from the free CoinGecko public API when reachable, else labelled seed prices.
+   from the Binance public API (primary, read-only), then CoinGecko, else labelled
+   seed prices. Trading is always simulated; nothing is ever sent to Binance.
    Persistence: Neon Postgres via `pg` when DATABASE_URL is set (tables bin_*,
    auto-created + seeded), otherwise an in-memory seed fallback (ephemeral). */
 const crypto = require('crypto');
@@ -29,7 +30,7 @@ function integrationsStatus() {
     database: !!process.env.DATABASE_URL,
     persistence: process.env.DATABASE_URL ? 'Neon Postgres (bin_* tables)' : 'in-memory seed fallback (ephemeral)',
     adminPasswordSet: !!process.env.ADMIN_PASSWORD,
-    marketData: 'CoinGecko free public API (server-side, 60s cache, seed-price fallback)',
+    marketData: 'Binance public API primary (server-side, 30s cache) -> CoinGecko -> seed-price fallback; Fear & Greed via alternative.me (1h cache)',
     coingeckoKeySet: !!process.env.COINGECKO_API_KEY,
     trading: 'DEMO only — simulated fills, fictional balances, no real trading',
     demo: true
@@ -91,7 +92,7 @@ const DEFAULT_SITE = {
   font: 'system-ui',
   footerText: '© Linn Binance (DEMO) — fictional exchange software. ' + DISCLAIMER,
   disclaimer: DISCLAIMER,
-  sections: { hero: true, ticker: true, markets: true, trade: true, orderbook: true, chart: true, wallet: true, watchlist: true, alerts: true, news: true, footer: true },
+  sections: { hero: true, ticker: true, markets: true, trade: true, orderbook: true, chart: true, wallet: true, watchlist: true, alerts: true, news: true, futures: true, earn: true, p2p: true, convert: true, nft: true, launchpad: true, copy: true, bots: true, referral: true, footer: true },
   featuredSymbols: ['BTCUSDT', 'ETHUSDT', 'BNBUSDT', 'SOLUSDT'],
   defaultSymbol: 'BTCUSDT',
   feeRate: 0.001, // 0.10% simulated fee
@@ -119,7 +120,7 @@ function seedState() {
   return {
     site: mergeSite(null),
     wallet: [
-      { asset: 'USDT', available: 98598.6, locked: 1401.4 }, // 1,401.40 locked by seed open ETH limit buy below
+      { asset: 'USDT', available: 90598.6, locked: 9401.4 }, // locked: 1,401.40 seed ETH limit buy + 1,000 futures margin + 5,000 earn stake + 2,000 bot (seed extras)
       { asset: 'BTC', available: 0.5, locked: 0 },
       { asset: 'ETH', available: 5, locked: 0 },
       { asset: 'BNB', available: 20, locked: 0 },
@@ -153,7 +154,8 @@ function seedState() {
       { id: 6, title: 'DEMO: Weekly market wrap — majors mixed in fictional recap', source: 'LinnEx Demo News (fictional)', summary: 'Fictional demo recap. This exchange never executes real trades.', url: '', tag: 'Markets', published_at: iso(now - 74 * 36e5) }
     ],
     logs: [],
-    seq: { order: 4, trade: 2, transaction: 2, alert: 3, news: 7, log: 1 }
+    ...seedExtrasState(now),
+    seq: { order: 4, trade: 2, transaction: 2, alert: 3, news: 7, log: 1, futures: 2, earn: 2, p2pOffer: 7, p2pOrder: 3, conversion: 2, nft: 10, launchpadProject: 5, launchpadSubscription: 2, copyTrader: 7, copyFollow: 1, bot: 2, referral: 4 }
   };
 }
 let mem = seedState();
@@ -173,6 +175,7 @@ async function ensureDb(db) {
       await db.query(`CREATE TABLE IF NOT EXISTS bin_alerts(id SERIAL PRIMARY KEY,symbol TEXT,condition TEXT,target_price NUMERIC,active BOOLEAN DEFAULT true,note TEXT,created_at TIMESTAMPTZ DEFAULT now())`);
       await db.query(`CREATE TABLE IF NOT EXISTS bin_news(id SERIAL PRIMARY KEY,title TEXT,source TEXT,summary TEXT,url TEXT,tag TEXT,published_at TIMESTAMPTZ DEFAULT now())`);
       await db.query(`CREATE TABLE IF NOT EXISTS bin_api_logs(id SERIAL PRIMARY KEY,method TEXT,path TEXT,action TEXT,status INT,detail TEXT,created_at TIMESTAMPTZ DEFAULT now())`);
+      for (const ddl of extraTableDdl()) await db.query(ddl);
       await seedDb(db);
     })().catch(e => { ensurePromise = null; throw e; });
   }
@@ -181,7 +184,8 @@ async function ensureDb(db) {
 async function seedDb(db) {
   const s = seedState();
   const c = await db.query('SELECT count(*)::int AS n FROM bin_wallet');
-  if (c.rows[0].n === 0) {
+  const walletEmpty = c.rows[0].n === 0;
+  if (walletEmpty) {
     for (const w of s.wallet) await db.query('INSERT INTO bin_wallet(asset,available,locked) VALUES($1,$2,$3)', [w.asset, w.available, w.locked]);
     for (const o of s.orders) await db.query('INSERT INTO bin_orders(code,symbol,base_asset,quote_asset,side,type,price,amount,filled,total,fee,status,created_at,updated_at) VALUES($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,$14)',
       [o.code, o.symbol, o.base_asset, o.quote_asset, o.side, o.type, o.price, o.amount, o.filled, o.total, o.fee, o.status, o.created_at, o.updated_at]);
@@ -197,11 +201,15 @@ async function seedDb(db) {
   }
   const sc = await db.query('SELECT content FROM bin_site_content WHERE id=1');
   if (!sc.rows.length) await db.query('INSERT INTO bin_site_content(id,content) VALUES(1,$1)', [JSON.stringify(DEFAULT_SITE)]);
+  // Extras seed independently of the core wallet seed: an already-deployed DB
+  // gets the new tables seeded (locking backing funds); a fresh seed already
+  // includes those locks in the seeded wallet, so it must not lock again.
+  await seedExtrasDb(db, { lockFunds: !walletEmpty });
 }
 async function resetSeed(db) {
   if (!db) { mem = seedState(); return { persistence: 'memory' }; }
   await ensureDb(db);
-  await db.query('TRUNCATE bin_trades,bin_orders,bin_transactions,bin_alerts,bin_watchlist,bin_wallet,bin_news,bin_site_content,bin_api_logs RESTART IDENTITY CASCADE');
+  await db.query('TRUNCATE bin_trades,bin_orders,bin_transactions,bin_alerts,bin_watchlist,bin_wallet,bin_news,bin_site_content,bin_api_logs,' + EXTRA_TABLES.join(',') + ' RESTART IDENTITY CASCADE');
   await seedDb(db);
   return { persistence: 'database' };
 }
@@ -246,48 +254,93 @@ function seedMarkets() {
   }));
 }
 let marketsCache = null; // {at, data}
+/* Market data fallback chain: Binance public API (primary, no key, read-only
+   public prices — trading here is always DEMO/simulated, nothing is ever sent
+   to Binance) -> CoinGecko free public API -> labelled seed prices. Binance
+   geo-blocks (403/451) and outages fall through gracefully with a note. */
+async function fetchJson(fetchImpl, url, headers, timeoutMs) {
+  const r = await fetchImpl(url, { headers, signal: AbortSignal.timeout(timeoutMs || 8000) });
+  if (!r.ok) throw new Error('HTTP ' + r.status);
+  return r.json();
+}
+const BINANCE_PUBLIC = 'https://api.binance.com';
+async function fetchBinanceTickers(fetchImpl) {
+  const symbols = COINS.map(c => symbolOf(c));
+  const url = BINANCE_PUBLIC + '/api/v3/ticker/24hr?symbols=' + encodeURIComponent(JSON.stringify(symbols));
+  const j = await fetchJson(fetchImpl, url, { accept: 'application/json', 'user-agent': 'LinnBinanceDemo/1.0 (demo exchange)' }, 8000);
+  if (!Array.isArray(j) || !j.length) throw new Error('Binance returned no tickers');
+  const bySymbol = {}; j.forEach(row => { bySymbol[row.symbol] = row; });
+  return bySymbol;
+}
+async function fetchCoinGeckoMarkets(fetchImpl) {
+  const ids = COINS.map(c => c.cgId).join(',');
+  const url = 'https://api.coingecko.com/api/v3/coins/markets?vs_currency=usd&ids=' + encodeURIComponent(ids) +
+    '&order=market_cap_desc&per_page=50&page=1&sparkline=true&price_change_percentage=1h,24h,7d';
+  const headers = { accept: 'application/json', 'user-agent': 'LinnBinanceDemo/1.0 (demo exchange)' };
+  if (process.env.COINGECKO_API_KEY) headers['x-cg-demo-api-key'] = process.env.COINGECKO_API_KEY;
+  const j = await fetchJson(fetchImpl, url, headers, 10000);
+  if (!Array.isArray(j) || !j.length) throw new Error('CoinGecko returned no markets');
+  const byId = {}; j.forEach(row => { byId[row.id] = row; });
+  return byId;
+}
 async function getMarkets(opts) {
   opts = opts || {};
-  if (!opts.force && marketsCache && Date.now() - marketsCache.at < 60 * 1000)
+  if (!opts.force && marketsCache && Date.now() - marketsCache.at < 30 * 1000)
     return { ...marketsCache.data, cached: true };
-  try {
-    const ids = COINS.map(c => c.cgId).join(',');
-    const url = 'https://api.coingecko.com/api/v3/coins/markets?vs_currency=usd&ids=' + encodeURIComponent(ids) +
-      '&order=market_cap_desc&per_page=50&page=1&sparkline=true&price_change_percentage=1h,24h,7d';
-    const headers = { accept: 'application/json', 'user-agent': 'LinnBinanceDemo/1.0 (demo exchange)' };
-    if (process.env.COINGECKO_API_KEY) headers['x-cg-demo-api-key'] = process.env.COINGECKO_API_KEY;
-    const fetchImpl = opts.fetchImpl || fetch;
-    const r = await fetchImpl(url, { headers, signal: AbortSignal.timeout(10000) });
-    if (!r.ok) throw new Error('CoinGecko HTTP ' + r.status);
-    const j = await r.json();
-    if (!Array.isArray(j) || !j.length) throw new Error('CoinGecko returned no markets');
-    const byId = {}; j.forEach(row => { byId[row.id] = row; });
+  const fetchImpl = opts.fetchImpl || fetch;
+  const [binanceRes, cgRes] = await Promise.allSettled([
+    fetchBinanceTickers(fetchImpl), fetchCoinGeckoMarkets(fetchImpl)
+  ]);
+  const binance = binanceRes.status === 'fulfilled' ? binanceRes.value : null;
+  const binanceErr = binanceRes.status === 'rejected' ? binanceRes.reason.message : null;
+  const cg = cgRes.status === 'fulfilled' ? cgRes.value : null;
+  const cgErr = cgRes.status === 'rejected' ? cgRes.reason.message : null;
+  if (binance || cg) {
     const markets = COINS.map((c, i) => {
-      const row = byId[c.cgId];
-      if (!row || !(Number(row.current_price) > 0)) return seedMarkets()[i];
-      const spark = row.sparkline_in_7d && Array.isArray(row.sparkline_in_7d.price)
+      const b = binance && binance[symbolOf(c)];
+      const row = cg && cg[c.cgId];
+      const cgPrice = row && Number(row.current_price) > 0 ? Number(row.current_price) : null;
+      const bPrice = b && Number(b.lastPrice) > 0 ? Number(b.lastPrice) : null;
+      if (!bPrice && !cgPrice) return seedMarkets()[i];
+      const price = bPrice || cgPrice;
+      const change24h = bPrice ? round(b.priceChangePercent, 2)
+        : round(row.price_change_percentage_24h_in_currency != null ? row.price_change_percentage_24h_in_currency : row.price_change_percentage_24h, 2);
+      const spark = row && row.sparkline_in_7d && Array.isArray(row.sparkline_in_7d.price)
         ? row.sparkline_in_7d.price.filter((_, k) => k % 7 === 0).slice(-25).map(p => round(p, 6)) : seedSparkline(c);
       return {
-        symbol: symbolOf(c), pair: c.base + '/USDT', base: c.base, quote: 'USDT', name: row.name || c.name,
-        price: Number(row.current_price),
-        change1h: round(row.price_change_percentage_1h_in_currency, 2),
-        change24h: round(row.price_change_percentage_24h_in_currency != null ? row.price_change_percentage_24h_in_currency : row.price_change_percentage_24h, 2),
-        change7d: round(row.price_change_percentage_7d_in_currency, 2),
-        high24h: Number(row.high_24h) || round(Number(row.current_price) * 1.03, 6),
-        low24h: Number(row.low_24h) || round(Number(row.current_price) * 0.97, 6),
-        volume24h: Number(row.total_volume) || c.volume24h,
-        marketCap: Number(row.market_cap) || c.marketCap,
-        rank: row.market_cap_rank || i + 1, color: c.color, image: row.image || null,
-        sparkline: spark, source: 'CoinGecko (live public prices)'
+        symbol: symbolOf(c), pair: c.base + '/USDT', base: c.base, quote: 'USDT',
+        name: (row && row.name) || c.name,
+        price,
+        change1h: row && row.price_change_percentage_1h_in_currency != null ? round(row.price_change_percentage_1h_in_currency, 2) : round(change24h / 6, 2),
+        change24h,
+        change7d: row && row.price_change_percentage_7d_in_currency != null ? round(row.price_change_percentage_7d_in_currency, 2) : round(change24h * 1.8, 2),
+        high24h: bPrice ? Number(b.highPrice) : (Number(row.high_24h) || round(price * 1.03, 6)),
+        low24h: bPrice ? Number(b.lowPrice) : (Number(row.low_24h) || round(price * 0.97, 6)),
+        volume24h: bPrice ? Number(b.quoteVolume) : (Number(row.total_volume) || c.volume24h),
+        weightedAvgPrice: bPrice ? Number(b.weightedAvgPrice) : null,
+        marketCap: row && Number(row.market_cap) ? Number(row.market_cap) : c.marketCap,
+        rank: (row && row.market_cap_rank) || i + 1, color: c.color,
+        image: (row && row.image) || null, sparkline: spark,
+        source: bPrice ? 'Binance public API (live)' : 'CoinGecko (live public prices)'
       };
     });
-    const data = { markets, source: 'CoinGecko free public API (live prices; trading is DEMO)', fetchedAt: new Date().toISOString(), cached: false, demo: true, disclaimer: DISCLAIMER };
+    let source, note = null;
+    if (binance) {
+      source = 'Binance public API (live prices; trading is DEMO)';
+      if (!cg) note = 'CoinGecko enrichment (1h/7d change, market cap, sparkline) unavailable (' + cgErr + ') — core prices are live from Binance public API.';
+    } else {
+      source = 'CoinGecko free public API (live prices; trading is DEMO)';
+      note = 'Binance public API unreachable (' + binanceErr + ') — fell back to CoinGecko live prices.';
+    }
+    const data = { markets, source, note, fetchedAt: new Date().toISOString(), cached: false, demo: true, disclaimer: DISCLAIMER };
     marketsCache = { at: Date.now(), data };
     return data;
-  } catch (e) {
-    if (marketsCache) return { ...marketsCache.data, cached: true, stale: true, note: 'CoinGecko unreachable (' + e.message + ') — serving last cached prices.' };
-    return { markets: seedMarkets(), source: 'Seed prices (demo fallback — CoinGecko unreachable: ' + e.message + ')', fetchedAt: new Date().toISOString(), cached: false, demo: true, disclaimer: DISCLAIMER };
   }
+  const bothErr = 'Binance: ' + binanceErr + '; CoinGecko: ' + cgErr;
+  if (marketsCache) return { ...marketsCache.data, cached: true, stale: true, note: 'Live market APIs unreachable (' + bothErr + ') — serving last cached prices.' };
+  return { markets: seedMarkets(), source: 'Seed prices (demo fallback — live APIs unreachable: ' + bothErr + ')',
+    note: 'Binance public API and CoinGecko unreachable (' + bothErr + ') — showing labelled demo seed prices.',
+    fetchedAt: new Date().toISOString(), cached: false, demo: true, disclaimer: DISCLAIMER };
 }
 function priceOf(markets, base) {
   if (base === 'USDT') return 1;
@@ -296,7 +349,65 @@ function priceOf(markets, base) {
   const c = COINS.find(x => x.base === base);
   return c ? c.seedPrice : 0;
 }
-function getOrderbook(symbol, markets, depth) {
+const depthCache = new Map();
+async function getOrderbook(symbol, markets, depth, opts) {
+  opts = opts || {};
+  const coin0 = coinBySymbol(symbol || 'BTCUSDT');
+  if (!coin0) throw httpError('Unknown symbol: ' + symbol, 404);
+  const n0 = Math.min(50, Math.max(5, parseInt(depth, 10) || 20));
+  const cacheKey = coin0.base + ':' + n0;
+  const hitDepth = depthCache.get(cacheKey);
+  if (!opts.force && hitDepth && Date.now() - hitDepth.at < 8000) return { ...hitDepth.data, cached: true };
+  try {
+    const fetchImpl = opts.fetchImpl || fetch;
+    const j = await fetchJson(fetchImpl, BINANCE_PUBLIC + '/api/v3/depth?symbol=' + symbolOf(coin0) + '&limit=' + n0,
+      { accept: 'application/json', 'user-agent': 'LinnBinanceDemo/1.0 (demo exchange)' }, 6000);
+    if (!j || !Array.isArray(j.bids) || !Array.isArray(j.asks) || !j.bids.length || !j.asks.length)
+      throw new Error('Binance returned no depth');
+    const mapSide = rows => { let cum = 0; return rows.slice(0, n0).map(([price, amount]) => {
+      cum = round(cum + Number(amount), 6);
+      return { price: Number(price), amount: Number(amount), total: round(Number(price) * Number(amount), 2), cumulative: cum };
+    }); };
+    const bids = mapSide(j.bids), asks = mapSide(j.asks);
+    const midPrice = round((bids[0].price + asks[0].price) / 2, 6);
+    const data = {
+      symbol: symbolOf(coin0), pair: coin0.base + '/USDT', midPrice, demo: true, cached: false,
+      source: 'Binance public API depth (real public order book; trading is DEMO)',
+      note: 'Real Binance public order book (read-only). Orders placed here are DEMO/simulated and never sent to Binance.',
+      spread: round(asks[0].price - bids[0].price, 6),
+      spreadPercent: midPrice ? round((asks[0].price - bids[0].price) / midPrice * 100, 4) : 0,
+      bids, asks, updatedAt: new Date().toISOString()
+    };
+    depthCache.set(cacheKey, { at: Date.now(), data });
+    return data;
+  } catch (e) {
+    const simulated = simulatedOrderbook(symbol, markets, depth);
+    simulated.source = 'Simulated demo order book (Binance depth unreachable: ' + e.message + ')';
+    simulated.note = 'DEMO order book — Binance public depth unreachable (' + e.message + '), showing simulated depth around the market price.';
+    return simulated;
+  }
+}
+async function getRecentTrades(symbol, limit, opts) {
+  opts = opts || {};
+  const coin = coinBySymbol(symbol || 'BTCUSDT');
+  if (!coin) throw httpError('Unknown symbol: ' + symbol, 404);
+  const n = Math.min(100, Math.max(1, parseInt(limit, 10) || 20));
+  try {
+    const fetchImpl = opts.fetchImpl || fetch;
+    const j = await fetchJson(fetchImpl, BINANCE_PUBLIC + '/api/v3/trades?symbol=' + symbolOf(coin) + '&limit=' + n,
+      { accept: 'application/json', 'user-agent': 'LinnBinanceDemo/1.0 (demo exchange)' }, 6000);
+    if (!Array.isArray(j)) throw new Error('Binance returned no trades');
+    return { symbol: symbolOf(coin), pair: coin.base + '/USDT', demo: true,
+      source: 'Binance public API recent trades (real public trades; trading is DEMO)',
+      trades: j.slice().reverse().map(t => ({ id: t.id, price: Number(t.price), qty: Number(t.qty),
+        quoteQty: Number(t.quoteQty), time: new Date(t.time).toISOString(), isBuyerMaker: !!t.isBuyerMaker })) };
+  } catch (e) {
+    return { symbol: symbolOf(coin), pair: coin.base + '/USDT', demo: true, trades: [],
+      source: 'Unavailable (Binance public API unreachable: ' + e.message + ')',
+      note: 'Recent public trades unavailable right now; no fabricated trades shown.' };
+  }
+}
+function simulatedOrderbook(symbol, markets, depth) {
   const coin = coinBySymbol(symbol || 'BTCUSDT');
   if (!coin) throw httpError('Unknown symbol: ' + symbol, 404);
   const mid = priceOf(markets, coin.base);
@@ -332,8 +443,21 @@ async function getKlines(symbol, interval, limit, markets, opts) {
   const n = Math.min(500, Math.max(10, parseInt(limit, 10) || 100));
   const key = coin.base + ':' + interval + ':' + n;
   const hit = klinesCache.get(key);
-  if (!opts.force && hit && Date.now() - hit.at < 60 * 1000) return { ...hit.data, cached: true };
+  if (!opts.force && hit && Date.now() - hit.at < 45 * 1000) return { ...hit.data, cached: true };
   const days = interval === '1d' || interval === '1w' ? 365 : (interval === '4h' ? 30 : (interval === '1h' ? 14 : 1));
+  let binanceKlinesErr = null;
+  try {
+    const fetchImplB = opts.fetchImpl || fetch;
+    const jb = await fetchJson(fetchImplB, BINANCE_PUBLIC + '/api/v3/klines?symbol=' + symbolOf(coin) + '&interval=' + interval + '&limit=' + n,
+      { accept: 'application/json', 'user-agent': 'LinnBinanceDemo/1.0 (demo exchange)' }, 8000);
+    if (!Array.isArray(jb) || jb.length < 5) throw new Error('Binance returned no candles');
+    const candlesB = jb.map(k => ({ time: Math.floor(k[0] / 1000), open: Number(k[1]), high: Number(k[2]),
+      low: Number(k[3]), close: Number(k[4]), volume: Number(k[5]) }));
+    const dataB = { symbol: symbolOf(coin), pair: coin.base + '/USDT', interval, candles: candlesB,
+      source: 'Binance public API klines (real public candles + volume; trading is DEMO)', cached: false, demo: true };
+    klinesCache.set(key, { at: Date.now(), data: dataB });
+    return dataB;
+  } catch (e) { binanceKlinesErr = e.message; }
   try {
     const headers = { accept: 'application/json', 'user-agent': 'LinnBinanceDemo/1.0 (demo exchange)' };
     if (process.env.COINGECKO_API_KEY) headers['x-cg-demo-api-key'] = process.env.COINGECKO_API_KEY;
@@ -347,7 +471,7 @@ async function getKlines(symbol, interval, limit, markets, opts) {
       time: Math.floor(k[0] / 1000), open: Number(k[1]), high: Number(k[2]), low: Number(k[3]), close: Number(k[4]),
       volume: null
     }));
-    const data = { symbol: symbolOf(coin), pair: coin.base + '/USDT', interval, candles, source: 'CoinGecko OHLC (live public prices; trading is DEMO)', cached: false, demo: true };
+    const data = { symbol: symbolOf(coin), pair: coin.base + '/USDT', interval, candles, source: 'CoinGecko OHLC (live public prices; trading is DEMO)', note: 'Binance public klines unreachable (' + binanceKlinesErr + ') — fell back to CoinGecko OHLC.', cached: false, demo: true };
     klinesCache.set(key, { at: Date.now(), data });
     return data;
   } catch (e) {
@@ -367,7 +491,7 @@ async function getKlines(symbol, interval, limit, markets, opts) {
       candles.push({ time: Math.floor((start + i * stepMs) / 1000), open: round(open, 6), high: round(high, 6), low: round(low, 6), close: round(close, 6), volume: round(100 + r() * 900, 2) });
       p = close;
     }
-    return { symbol: symbolOf(coin), pair: coin.base + '/USDT', interval, candles, source: 'Synthetic demo candles (CoinGecko unreachable: ' + e.message + ')', cached: false, demo: true };
+    return { symbol: symbolOf(coin), pair: coin.base + '/USDT', interval, candles, source: 'Synthetic demo candles (Binance klines unreachable: ' + binanceKlinesErr + '; CoinGecko unreachable: ' + e.message + ')', cached: false, demo: true };
   }
 }
 
@@ -694,15 +818,17 @@ async function bootstrap(db) {
     listTransactions(db, 50), listWatchlist(db), listAlerts(db, markets), listNews(db, 20)
   ]);
   const defaultSymbol = site.defaultSymbol || 'BTCUSDT';
-  const [orderbook, klines] = await Promise.all([
-    Promise.resolve(getOrderbook(defaultSymbol, markets, 20)),
-    getKlines(defaultSymbol, '1h', 100, markets)
+  const [orderbook, klines, extras] = await Promise.all([
+    getOrderbook(defaultSymbol, markets, 20),
+    getKlines(defaultSymbol, '1h', 100, markets),
+    getExtras(db, markets)
   ]);
   const openOrders = orders.filter(o => o.status === 'open');
   return {
     ok: true, demo: true, disclaimer: DISCLAIMER, site, integrations: integrationsStatus(),
     markets, marketsSource: marketData.source, marketsCached: !!marketData.cached, marketsFetchedAt: marketData.fetchedAt,
     wallet, orders, openOrders, trades, transactions, watchlist, alerts, news, orderbook, klines,
+    extras, fearGreed: extras.fearGreed, fearGreedNote: extras.fearGreedNote, marketsNote: marketData.note || null,
     stats: {
       totalBalanceUsd: wallet.totalUsd, availableUsd: wallet.availableUsd, lockedUsd: wallet.lockedUsd,
       openOrderCount: openOrders.length, tradeCount: trades.length,
@@ -713,11 +839,772 @@ async function bootstrap(db) {
   };
 }
 
+
+// ---- Extras: futures / earn / P2P / convert / NFT / launchpad / copy / bots / referral (all DEMO) ----
+const EARN_PRODUCTS = [
+  { asset: 'USDT', apy: 8.5, minAmount: 10, termDays: 0 },
+  { asset: 'BNB', apy: 12, minAmount: 0.1, termDays: 30 },
+  { asset: 'ETH', apy: 5.2, minAmount: 0.01, termDays: 0 },
+  { asset: 'BTC', apy: 3.1, minAmount: 0.001, termDays: 0 },
+  { asset: 'SOL', apy: 9.4, minAmount: 0.1, termDays: 14 }
+];
+const NFT_GRADIENTS = [
+  'linear-gradient(135deg,#F0B90B,#F6465D)', 'linear-gradient(135deg,#627EEA,#9945FF)',
+  'linear-gradient(135deg,#0ECB81,#25A4E9)', 'linear-gradient(135deg,#F7931A,#F0B90B)',
+  'linear-gradient(135deg,#9945FF,#F6465D)', 'linear-gradient(135deg,#2A5ADA,#00EC97)'
+];
+const EXTRA_ENTITIES = {
+  futuresPositions: { table: 'bin_futures_positions', seq: 'futures', order: 'desc',
+    cols: { code: 'code', symbol: 'symbol', side: 'side', leverage: 'leverage', margin: 'margin', entryPrice: 'entry_price', quantity: 'quantity', liquidationPrice: 'liquidation_price', status: 'status', created_at: 'created_at', closed_at: 'closed_at', closePrice: 'close_price', realizedPnl: 'realized_pnl' },
+    numeric: ['leverage', 'margin', 'entryPrice', 'quantity', 'liquidationPrice', 'closePrice', 'realizedPnl'] },
+  earnPositions: { table: 'bin_earn_positions', seq: 'earn', order: 'desc',
+    cols: { code: 'code', asset: 'asset', amount: 'amount', apy: 'apy', status: 'status', started_at: 'started_at', lastClaimAt: 'last_claim_at', claimedReward: 'claimed_reward', termDays: 'term_days' },
+    numeric: ['amount', 'apy', 'claimedReward', 'termDays'] },
+  p2pOffers: { table: 'bin_p2p_offers', seq: 'p2pOffer', order: 'asc',
+    cols: { code: 'code', merchant: 'merchant', side: 'side', asset: 'asset', price: 'price', fiat: 'fiat', minLimit: 'min_limit', maxLimit: 'max_limit', available: 'available', paymentMethods: 'payment_methods', completionRate: 'completion_rate', status: 'status', created_at: 'created_at' },
+    numeric: ['price', 'minLimit', 'maxLimit', 'available', 'completionRate'], json: ['paymentMethods'] },
+  p2pOrders: { table: 'bin_p2p_orders', seq: 'p2pOrder', order: 'desc',
+    cols: { code: 'code', offerCode: 'offer_code', merchant: 'merchant', side: 'side', amount: 'amount', price: 'price', totalFiat: 'total_fiat', fiat: 'fiat', status: 'status', created_at: 'created_at', completed_at: 'completed_at' },
+    numeric: ['amount', 'price', 'totalFiat'] },
+  conversions: { table: 'bin_conversions', seq: 'conversion', order: 'desc',
+    cols: { code: 'code', fromAsset: 'from_asset', toAsset: 'to_asset', fromAmount: 'from_amount', toAmount: 'to_amount', rate: 'rate', feeUsdt: 'fee_usdt', created_at: 'created_at' },
+    numeric: ['fromAmount', 'toAmount', 'rate', 'feeUsdt'] },
+  nfts: { table: 'bin_nfts', seq: 'nft', order: 'asc',
+    cols: { code: 'code', name: 'name', collection: 'collection', price: 'price', asset: 'asset', owner: 'owner', creator: 'creator', emoji: 'emoji', gradient: 'gradient', status: 'status', rarity: 'rarity', created_at: 'created_at' },
+    numeric: ['price'] },
+  launchpadProjects: { table: 'bin_launchpad_projects', seq: 'launchpadProject', order: 'asc',
+    cols: { code: 'code', name: 'name', token: 'token', price: 'price', hardCap: 'hard_cap', raised: 'raised', participants: 'participants', endsAt: 'ends_at', status: 'status', description: 'description', created_at: 'created_at' },
+    numeric: ['price', 'hardCap', 'raised', 'participants'] },
+  launchpadSubscriptions: { table: 'bin_launchpad_subscriptions', seq: 'launchpadSubscription', order: 'desc',
+    cols: { code: 'code', projectCode: 'project_code', token: 'token', amountUsdt: 'amount_usdt', tokens: 'tokens', status: 'status', created_at: 'created_at' },
+    numeric: ['amountUsdt', 'tokens'] },
+  copyTraders: { table: 'bin_copy_traders', seq: 'copyTrader', order: 'asc',
+    cols: { code: 'code', name: 'name', roi30d: 'roi_30d', winRate: 'win_rate', followers: 'followers', aum: 'aum', risk: 'risk', status: 'status' },
+    numeric: ['roi30d', 'winRate', 'followers', 'aum'] },
+  copyFollows: { table: 'bin_copy_follows', seq: 'copyFollow', order: 'desc',
+    cols: { code: 'code', traderCode: 'trader_code', traderName: 'trader_name', allocation: 'allocation', status: 'status', started_at: 'started_at', ended_at: 'ended_at', profit: 'profit' },
+    numeric: ['allocation', 'profit'] },
+  bots: { table: 'bin_bots', seq: 'bot', order: 'desc',
+    cols: { code: 'code', type: 'type', symbol: 'symbol', investment: 'investment', status: 'status', params: 'params', profit: 'profit', startPrice: 'start_price', created_at: 'created_at', stopped_at: 'stopped_at' },
+    numeric: ['investment', 'profit', 'startPrice'], json: ['params'] },
+  referrals: { table: 'bin_referrals', seq: 'referral', order: 'desc',
+    cols: { code: 'code', name: 'name', status: 'status', bonus: 'bonus', joined_at: 'joined_at' },
+    numeric: ['bonus'] }
+};
+const EXTRA_TABLES = Object.values(EXTRA_ENTITIES).map(e => e.table)
+  .concat(['bin_earn_products', 'bin_referral_profile']);
+function extraTableDdl() {
+  const stmts = [];
+  for (const e of Object.values(EXTRA_ENTITIES)) {
+    const cols = ['id SERIAL PRIMARY KEY'];
+    for (const [camel, snake] of Object.entries(e.cols)) {
+      let type = 'TEXT';
+      if (snake === 'code') type = 'TEXT UNIQUE';
+      else if ((e.numeric || []).includes(camel)) type = 'NUMERIC';
+      else if (/_at$/.test(snake) || snake === 'ends_at') type = 'TIMESTAMPTZ';
+      cols.push(snake + ' ' + type);
+    }
+    stmts.push('CREATE TABLE IF NOT EXISTS ' + e.table + '(' + cols.join(',') + ')');
+  }
+  stmts.push('CREATE TABLE IF NOT EXISTS bin_earn_products(asset TEXT PRIMARY KEY,apy NUMERIC,min_amount NUMERIC,term_days INT)');
+  stmts.push('CREATE TABLE IF NOT EXISTS bin_referral_profile(id INT PRIMARY KEY,code TEXT,commission_rate NUMERIC)');
+  return stmts;
+}
+function entityFromRow(key, row) {
+  const e = EXTRA_ENTITIES[key]; const o = { id: row.id };
+  for (const [camel, snake] of Object.entries(e.cols)) {
+    let v = row[snake];
+    if (v != null && (e.numeric || []).includes(camel)) v = Number(v);
+    if (v != null && (e.json || []).includes(camel) && typeof v === 'string') { try { v = JSON.parse(v); } catch (err) { v = camel === 'paymentMethods' ? [v] : {}; } }
+    if (v instanceof Date) v = v.toISOString();
+    o[camel] = v == null ? null : v;
+  }
+  return o;
+}
+async function listEntity(db, key) {
+  const e = EXTRA_ENTITIES[key];
+  let rows;
+  if (!db) rows = (mem[key] || []).map(r => ({ ...r }));
+  else rows = (await db.query('SELECT * FROM ' + e.table + ' ORDER BY id ASC')).rows.map(r => entityFromRow(key, r));
+  rows.sort((a, b) => e.order === 'desc' ? (b.id || 0) - (a.id || 0) : (a.id || 0) - (b.id || 0));
+  return rows;
+}
+async function saveEntity(db, key, obj) {
+  const e = EXTRA_ENTITIES[key];
+  if (!db) {
+    if (!mem[key]) mem[key] = [];
+    const i = mem[key].findIndex(x => x.code === obj.code);
+    if (i >= 0) { obj.id = mem[key][i].id; mem[key][i] = { ...obj }; }
+    else { if (obj.id == null) obj.id = mem.seq[e.seq]++; mem[key].push({ ...obj }); }
+    return { ...obj };
+  }
+  const fields = Object.keys(e.cols);
+  const values = fields.map(f => {
+    let v = obj[f];
+    if (v === undefined) v = null;
+    if (v != null && (e.json || []).includes(f) && typeof v !== 'string') v = JSON.stringify(v);
+    return v;
+  });
+  const placeholders = fields.map((_, i) => '$' + (i + 1)).join(',');
+  const updates = fields.filter(f => f !== 'code').map(f => e.cols[f] + '=EXCLUDED.' + e.cols[f]).join(',');
+  const r = await db.query('INSERT INTO ' + e.table + '(' + fields.map(f => e.cols[f]).join(',') + ') VALUES(' + placeholders +
+    ') ON CONFLICT(code) DO UPDATE SET ' + updates + ' RETURNING *', values);
+  return entityFromRow(key, r.rows[0]);
+}
+async function findEntity(db, key, idOrCode) {
+  if (idOrCode == null || idOrCode === '') return null;
+  const all = await listEntity(db, key);
+  return all.find(x => String(x.id) === String(idOrCode) || x.code === String(idOrCode)) || null;
+}
+function newCode(prefix) { return prefix + '-' + crypto.randomBytes(4).toString('hex').toUpperCase(); }
+function seedExtrasState(now) {
+  const iso = ms => new Date(ms).toISOString();
+  const btc = COINS[0].seedPrice;
+  const G = [ // local copy: seedState() runs at module load, before NFT_GRADIENTS const initializes
+    'linear-gradient(135deg,#F0B90B,#F6465D)', 'linear-gradient(135deg,#627EEA,#9945FF)',
+    'linear-gradient(135deg,#0ECB81,#25A4E9)', 'linear-gradient(135deg,#F7931A,#F0B90B)',
+    'linear-gradient(135deg,#9945FF,#F6465D)', 'linear-gradient(135deg,#2A5ADA,#00EC97)'
+  ];
+  const futEntry = 95500;
+  return {
+    futuresPositions: [
+      { id: 1, code: 'FUT-SEED0001', symbol: 'BTCUSDT', side: 'long', leverage: 10, margin: 1000,
+        entryPrice: futEntry, quantity: round(1000 * 10 / futEntry), liquidationPrice: round(futEntry * (1 - 1 / 10 + 0.005), 2),
+        status: 'open', created_at: iso(now - 2 * 864e5), closed_at: null, closePrice: null, realizedPnl: null }
+    ],
+    earnPositions: [
+      { id: 1, code: 'EARN-SEED0001', asset: 'USDT', amount: 5000, apy: 8.5, status: 'active',
+        started_at: iso(now - 30 * 864e5), lastClaimAt: iso(now - 30 * 864e5), claimedReward: 0, termDays: 0 }
+    ],
+    p2pOffers: [
+      { id: 1, code: 'P2P-SEED0001', merchant: 'DemoMerchant_A', side: 'sell', asset: 'USDT', price: 1.001, fiat: 'USD', minLimit: 10, maxLimit: 10000, available: 25000, paymentMethods: ['Bank Transfer', 'Wise'], completionRate: 99.2, status: 'active', created_at: iso(now - 5 * 864e5) },
+      { id: 2, code: 'P2P-SEED0002', merchant: 'CryptoDeskDemo', side: 'sell', asset: 'USDT', price: 1.003, fiat: 'USD', minLimit: 50, maxLimit: 20000, available: 48000, paymentMethods: ['Bank Transfer'], completionRate: 98.7, status: 'active', created_at: iso(now - 5 * 864e5) },
+      { id: 3, code: 'P2P-SEED0003', merchant: 'YangonDemoTrader', side: 'sell', asset: 'USDT', price: 0.999, fiat: 'USD', minLimit: 10, maxLimit: 5000, available: 8200, paymentMethods: ['KBZPay (demo)', 'Bank Transfer'], completionRate: 97.9, status: 'active', created_at: iso(now - 4 * 864e5) },
+      { id: 4, code: 'P2P-SEED0004', merchant: 'DemoMerchant_A', side: 'buy', asset: 'USDT', price: 0.998, fiat: 'USD', minLimit: 10, maxLimit: 10000, available: 30000, paymentMethods: ['Bank Transfer', 'Wise'], completionRate: 99.2, status: 'active', created_at: iso(now - 5 * 864e5) },
+      { id: 5, code: 'P2P-SEED0005', merchant: 'LondonDemoOTC', side: 'buy', asset: 'USDT', price: 0.996, fiat: 'USD', minLimit: 100, maxLimit: 50000, available: 90000, paymentMethods: ['Bank Transfer', 'Revolut (demo)'], completionRate: 99.8, status: 'active', created_at: iso(now - 3 * 864e5) },
+      { id: 6, code: 'P2P-SEED0006', merchant: 'SwiftDemoP2P', side: 'sell', asset: 'USDT', price: 1.005, fiat: 'USD', minLimit: 20, maxLimit: 8000, available: 12000, paymentMethods: ['PayPal (demo)', 'Bank Transfer'], completionRate: 96.4, status: 'active', created_at: iso(now - 2 * 864e5) }
+    ],
+    p2pOrders: [
+      { id: 1, code: 'P2PO-SEED0001', offerCode: 'P2P-SEED0001', merchant: 'DemoMerchant_A', side: 'buy', amount: 500, price: 1.001, totalFiat: 500.5, fiat: 'USD', status: 'completed', created_at: iso(now - 864e5), completed_at: iso(now - 864e5) },
+      { id: 2, code: 'P2PO-SEED0002', offerCode: 'P2P-SEED0003', merchant: 'YangonDemoTrader', side: 'buy', amount: 200, price: 0.999, totalFiat: 199.8, fiat: 'USD', status: 'pending', created_at: iso(now - 36e5), completed_at: null }
+    ],
+    conversions: [
+      { id: 1, code: 'CONV-SEED0001', fromAsset: 'ETH', toAsset: 'USDT', fromAmount: 0.5, toAmount: round(0.5 * COINS[1].seedPrice * 0.999, 2), rate: COINS[1].seedPrice, feeUsdt: round(0.5 * COINS[1].seedPrice * 0.001, 2), created_at: iso(now - 2 * 864e5) }
+    ],
+    nfts: [
+      { id: 1, code: 'NFT-SEED0001', name: 'Golden Ape #042', collection: 'Demo Apes', price: 850, asset: 'USDT', owner: 'demo-collector-1', creator: 'DemoApesStudio', emoji: '🦍', gradient: G[0], status: 'listed', rarity: 'Legendary', created_at: iso(now - 6 * 864e5) },
+      { id: 2, code: 'NFT-SEED0002', name: 'Neon Cat #117', collection: 'Neon Pets (demo)', price: 240, asset: 'USDT', owner: 'demo-collector-2', creator: 'NeonPetsDemo', emoji: '🐱', gradient: G[1], status: 'listed', rarity: 'Rare', created_at: iso(now - 6 * 864e5) },
+      { id: 3, code: 'NFT-SEED0003', name: 'Pixel Dragon #008', collection: 'Pixel Realms (demo)', price: 1200, asset: 'USDT', owner: 'demo-collector-3', creator: 'PixelRealmsDemo', emoji: '🐉', gradient: G[2], status: 'listed', rarity: 'Epic', created_at: iso(now - 5 * 864e5) },
+      { id: 4, code: 'NFT-SEED0004', name: 'Cosmic Owl #233', collection: 'Cosmic Birds (demo)', price: 180, asset: 'USDT', owner: 'demo-collector-1', creator: 'CosmicBirdsDemo', emoji: '🦉', gradient: G[3], status: 'listed', rarity: 'Common', created_at: iso(now - 5 * 864e5) },
+      { id: 5, code: 'NFT-SEED0005', name: 'Diamond Fox #051', collection: 'Gem Animals (demo)', price: 640, asset: 'USDT', owner: 'demo-collector-4', creator: 'GemAnimalsDemo', emoji: '🦊', gradient: G[4], status: 'listed', rarity: 'Epic', created_at: iso(now - 4 * 864e5) },
+      { id: 6, code: 'NFT-SEED0006', name: 'Retro Robot #090', collection: 'Retro Bots (demo)', price: 95, asset: 'USDT', owner: 'demo-collector-2', creator: 'RetroBotsDemo', emoji: '🤖', gradient: G[5], status: 'listed', rarity: 'Common', created_at: iso(now - 4 * 864e5) },
+      { id: 7, code: 'NFT-SEED0007', name: 'Ocean Turtle #314', collection: 'Ocean Friends (demo)', price: 320, asset: 'USDT', owner: 'demo-collector-5', creator: 'OceanFriendsDemo', emoji: '🐢', gradient: G[2], status: 'listed', rarity: 'Rare', created_at: iso(now - 3 * 864e5) },
+      { id: 8, code: 'NFT-SEED0008', name: 'Star Panda #777', collection: 'Star Pandas (demo)', price: 1500, asset: 'USDT', owner: 'demo-collector-3', creator: 'StarPandasDemo', emoji: '🐼', gradient: G[1], status: 'listed', rarity: 'Legendary', created_at: iso(now - 3 * 864e5) },
+      { id: 9, code: 'NFT-SEED0009', name: 'Lucky Elephant #001', collection: 'Linn Originals (demo)', price: 500, asset: 'USDT', owner: 'you', creator: 'you', emoji: '🐘', gradient: G[0], status: 'owned', rarity: 'Rare', created_at: iso(now - 2 * 864e5) }
+    ],
+    launchpadProjects: [
+      { id: 1, code: 'LP-SEED0001', name: 'Aurora Chain (demo)', token: 'AUR', price: 0.05, hardCap: 500000, raised: 342500, participants: 1284, endsAt: iso(now + 5 * 864e5), status: 'active', description: 'DEMO launchpad project — fictional Layer-1 chain token sale. No real tokens are issued.', created_at: iso(now - 4 * 864e5) },
+      { id: 2, code: 'LP-SEED0002', name: 'Nebula AI (demo)', token: 'NEB', price: 0.12, hardCap: 1000000, raised: 611000, participants: 2031, endsAt: iso(now + 9 * 864e5), status: 'active', description: 'DEMO launchpad project — fictional AI compute network. Simulated subscription only.', created_at: iso(now - 3 * 864e5) },
+      { id: 3, code: 'LP-SEED0003', name: 'GreenGrid Energy (demo)', token: 'GRN', price: 0.02, hardCap: 250000, raised: 48000, participants: 392, endsAt: iso(now + 14 * 864e5), status: 'upcoming', description: 'DEMO launchpad project — fictional renewable-energy token. Opens soon (demo).', created_at: iso(now - 864e5) },
+      { id: 4, code: 'LP-SEED0004', name: 'OceanPay (demo)', token: 'OCP', price: 0.08, hardCap: 400000, raised: 400000, participants: 3105, endsAt: iso(now - 2 * 864e5), status: 'completed', description: 'DEMO launchpad project — fictional payments token, sale completed (demo).', created_at: iso(now - 12 * 864e5) }
+    ],
+    launchpadSubscriptions: [
+      { id: 1, code: 'LPS-SEED0001', projectCode: 'LP-SEED0001', token: 'AUR', amountUsdt: 500, tokens: 10000, status: 'subscribed', created_at: iso(now - 864e5) }
+    ],
+    copyTraders: [
+      { id: 1, code: 'TRD-SEED0001', name: 'AlphaDemoTrader', roi30d: 42.6, winRate: 68.4, followers: 5210, aum: 2840000, risk: 'high', status: 'active' },
+      { id: 2, code: 'TRD-SEED0002', name: 'SteadyDemoBTC', roi30d: 18.2, winRate: 74.1, followers: 8930, aum: 5120000, risk: 'medium', status: 'active' },
+      { id: 3, code: 'TRD-SEED0003', name: 'SwingDemoPro', roi30d: 27.9, winRate: 61.7, followers: 3475, aum: 1690000, risk: 'medium', status: 'active' },
+      { id: 4, code: 'TRD-SEED0004', name: 'SafeDemoYield', roi30d: 6.4, winRate: 82.3, followers: 11240, aum: 9400000, risk: 'low', status: 'active' },
+      { id: 5, code: 'TRD-SEED0005', name: 'MomentumDemoX', roi30d: 63.1, winRate: 55.9, followers: 2180, aum: 980000, risk: 'high', status: 'active' },
+      { id: 6, code: 'TRD-SEED0006', name: 'GridDemoMaster', roi30d: 12.8, winRate: 71.2, followers: 6640, aum: 3310000, risk: 'low', status: 'active' }
+    ],
+    copyFollows: [],
+    bots: [
+      { id: 1, code: 'BOT-SEED0001', type: 'grid', symbol: 'BTCUSDT', investment: 2000, status: 'running',
+        params: { grids: 20, lowerPrice: 85000, upperPrice: 110000 }, profit: 0, startPrice: 96000,
+        created_at: iso(now - 3 * 864e5), stopped_at: null }
+    ],
+    referrals: [
+      { id: 1, code: 'REF-SEED0001', name: 'Demo Friend A', status: 'active', bonus: 10, joined_at: iso(now - 6 * 864e5) },
+      { id: 2, code: 'REF-SEED0002', name: 'Demo Friend B', status: 'active', bonus: 10, joined_at: iso(now - 3 * 864e5) },
+      { id: 3, code: 'REF-SEED0003', name: 'Demo Friend C', status: 'active', bonus: 10, joined_at: iso(now - 864e5) }
+    ],
+    referralProfile: { code: 'LINNDEMO2026', commissionRate: 20 }
+  };
+}
+/* Seed extras tables when empty (independent of core wallet seed, so an already
+   deployed DB gets the new features). When lockFunds is true (wallet already
+   existed), lock the USDT backing seeded futures/earn/bot records if available
+   balance allows, so balances stay consistent. Fresh seeds already include the
+   locks in the seeded wallet, so they must not lock again. Direct SQL only:
+   ensureDb is in progress while seeding, so helpers that await it would deadlock. */
+async function seedExtrasDb(db, opts) {
+  const lockFunds = !!(opts && opts.lockFunds);
+  const s = seedExtrasState(Date.now());
+  const locks = [];
+  for (const key of Object.keys(EXTRA_ENTITIES)) {
+    const e = EXTRA_ENTITIES[key];
+    const c = await db.query('SELECT count(*)::int AS n FROM ' + e.table);
+    if (c.rows[0].n > 0) continue;
+    for (const row of s[key] || []) await saveEntity(db, key, { ...row, id: undefined });
+    if (key === 'futuresPositions') locks.push({ asset: 'USDT', amount: 1000 });
+    if (key === 'earnPositions') locks.push({ asset: 'USDT', amount: 5000 });
+    if (key === 'bots') locks.push({ asset: 'USDT', amount: 2000 });
+  }
+  const pc = await db.query('SELECT count(*)::int AS n FROM bin_earn_products');
+  if (pc.rows[0].n === 0)
+    for (const p of EARN_PRODUCTS)
+      await db.query('INSERT INTO bin_earn_products(asset,apy,min_amount,term_days) VALUES($1,$2,$3,$4)', [p.asset, p.apy, p.minAmount, p.termDays]);
+  const rp = await db.query('SELECT code FROM bin_referral_profile WHERE id=1');
+  if (!rp.rows.length)
+    await db.query('INSERT INTO bin_referral_profile(id,code,commission_rate) VALUES(1,$1,$2)', [s.referralProfile.code, s.referralProfile.commissionRate]);
+  if (lockFunds) {
+    for (const lock of locks) {
+      const w = await db.query('SELECT available,locked FROM bin_wallet WHERE asset=$1', [lock.asset]);
+      if (!w.rows.length) continue;
+      const avail = Number(w.rows[0].available), locked = Number(w.rows[0].locked);
+      if (avail >= lock.amount)
+        await db.query('UPDATE bin_wallet SET available=$1,locked=$2,updated_at=now() WHERE asset=$3',
+          [round(avail - lock.amount), round(locked + lock.amount), lock.asset]);
+    }
+  }
+}
+// ---- Wallet primitives for extras ----
+async function balOf(db, asset) {
+  const rows = await walletRows(db);
+  return rows.find(x => x.asset === asset) || { asset, available: 0, locked: 0 };
+}
+async function debitAvailable(db, asset, amount) {
+  const w = await balOf(db, asset);
+  if (w.available < amount) throw httpError('Insufficient demo ' + asset + ': need ' + round(amount) + ', available ' + round(w.available), 409);
+  await setWallet(db, asset, w.available - amount, w.locked);
+}
+async function creditAvailable(db, asset, amount) {
+  const w = await balOf(db, asset);
+  await setWallet(db, asset, w.available + amount, w.locked);
+}
+async function lockAvailable(db, asset, amount) {
+  const w = await balOf(db, asset);
+  if (w.available < amount) throw httpError('Insufficient demo ' + asset + ': need ' + round(amount) + ', available ' + round(w.available), 409);
+  await setWallet(db, asset, w.available - amount, w.locked + amount);
+}
+async function unlockToAvailable(db, asset, lockedAmount, creditAmount) {
+  const w = await balOf(db, asset);
+  await setWallet(db, asset, w.available + (creditAmount == null ? lockedAmount : creditAmount), Math.max(0, w.locked - lockedAmount));
+}
+function posAmount(v, label) {
+  const n = Number(v);
+  if (!(n > 0) || n > 1e12) throw httpError('A positive ' + (label || 'amount') + ' is required');
+  return round(n);
+}
+function validAsset(v) {
+  const a = String(v || '').toUpperCase();
+  if (!ASSETS.includes(a)) throw httpError('Unknown asset: ' + (v || '') + ' (supported: ' + ASSETS.join(', ') + ')');
+  return a;
+}
+// ---- Futures (DEMO) ----
+function enrichFutures(p, markets) {
+  const coin = coinBySymbol(p.symbol);
+  const markPrice = p.status === 'open' ? (coin ? priceOf(markets, coin.base) : p.entryPrice) : (p.closePrice != null ? p.closePrice : p.entryPrice);
+  let unrealizedPnl = 0;
+  if (p.status === 'open')
+    unrealizedPnl = round(p.side === 'long' ? p.quantity * (markPrice - p.entryPrice) : p.quantity * (p.entryPrice - markPrice), 2);
+  const pnlForPercent = p.status === 'open' ? unrealizedPnl : (p.realizedPnl || 0);
+  return { ...p, markPrice: round(markPrice, 6), unrealizedPnl,
+    pnlPercent: p.margin ? round(pnlForPercent / p.margin * 100, 2) : 0, demo: true };
+}
+async function listFutures(db, markets) {
+  if (db) await ensureDb(db);
+  let positions = await listEntity(db, 'futuresPositions');
+  for (const p of positions) {
+    if (p.status !== 'open') continue;
+    const coin = coinBySymbol(p.symbol);
+    const mark = coin ? priceOf(markets, coin.base) : p.entryPrice;
+    const liquidated = p.side === 'long' ? mark <= p.liquidationPrice : mark >= p.liquidationPrice;
+    if (liquidated) {
+      p.status = 'liquidated'; p.closePrice = round(mark, 6); p.realizedPnl = -p.margin;
+      p.closed_at = new Date().toISOString();
+      await saveEntity(db, 'futuresPositions', p);
+      await unlockToAvailable(db, 'USDT', p.margin, 0); // margin lost (demo)
+    }
+  }
+  positions = (await listEntity(db, 'futuresPositions')).map(p => enrichFutures(p, markets));
+  const open = positions.filter(p => p.status === 'open');
+  const stats = {
+    openCount: open.length,
+    closedCount: positions.filter(p => p.status === 'closed').length,
+    liquidatedCount: positions.filter(p => p.status === 'liquidated').length,
+    totalMargin: round(open.reduce((s, p) => s + p.margin, 0), 2),
+    totalUnrealizedPnl: round(open.reduce((s, p) => s + p.unrealizedPnl, 0), 2),
+    totalRealizedPnl: round(positions.reduce((s, p) => s + (p.realizedPnl || 0), 0), 2)
+  };
+  return { positions, stats, demo: true, note: 'DEMO futures — simulated leverage, fictional margin, no real trading.' };
+}
+async function openFuturesPosition(db, input, markets) {
+  if (db) await ensureDb(db);
+  const coin = coinBySymbol(input.symbol || 'BTCUSDT');
+  if (!coin) throw httpError('Unknown symbol: ' + (input.symbol || ''), 404);
+  const side = String(input.side || '').toLowerCase();
+  if (!['long', 'short'].includes(side)) throw httpError('side must be long or short');
+  const leverage = Math.round(Number(input.leverage));
+  if (!(leverage >= 1 && leverage <= 50)) throw httpError('leverage must be between 1 and 50');
+  const margin = posAmount(input.margin, 'margin');
+  const entryPrice = priceOf(markets, coin.base);
+  if (!(entryPrice > 0)) throw httpError('No market price for ' + coin.base, 409);
+  await lockAvailable(db, 'USDT', margin);
+  const liquidationPrice = side === 'long'
+    ? entryPrice * (1 - 1 / leverage + 0.005)
+    : entryPrice * (1 + 1 / leverage - 0.005);
+  const position = await saveEntity(db, 'futuresPositions', {
+    code: newCode('FUT'), symbol: symbolOf(coin), side, leverage, margin,
+    entryPrice: round(entryPrice, 6), quantity: round(margin * leverage / entryPrice),
+    liquidationPrice: round(liquidationPrice, 6), status: 'open',
+    created_at: new Date().toISOString(), closed_at: null, closePrice: null, realizedPnl: null
+  });
+  return { position: enrichFutures(position, markets), demo: true, note: 'DEMO futures position opened; margin locked in demo wallet.' };
+}
+async function closeFuturesPosition(db, idOrCode, markets) {
+  if (db) await ensureDb(db);
+  await listFutures(db, markets); // run liquidation check first
+  const p = await findEntity(db, 'futuresPositions', idOrCode);
+  if (!p) throw httpError('Futures position not found', 404);
+  if (p.status !== 'open') throw httpError('Position is not open (status: ' + p.status + ')', 409);
+  const coin = coinBySymbol(p.symbol);
+  const mark = coin ? priceOf(markets, coin.base) : p.entryPrice;
+  const rawPnl = p.side === 'long' ? p.quantity * (mark - p.entryPrice) : p.quantity * (p.entryPrice - mark);
+  const realizedPnl = round(Math.max(-p.margin, rawPnl), 2);
+  p.status = 'closed'; p.closePrice = round(mark, 6); p.realizedPnl = realizedPnl;
+  p.closed_at = new Date().toISOString();
+  const saved = await saveEntity(db, 'futuresPositions', p);
+  await unlockToAvailable(db, 'USDT', p.margin, Math.max(0, p.margin + realizedPnl));
+  return { position: enrichFutures(saved, markets), demo: true, note: 'DEMO futures position closed; margin + PnL returned to demo wallet (loss capped at margin).' };
+}
+// ---- Earn / staking (DEMO) ----
+async function listEarnProducts(db) {
+  if (!db) return EARN_PRODUCTS.map(p => ({ ...p }));
+  await ensureDb(db);
+  const rows = (await db.query('SELECT asset,apy,min_amount,term_days FROM bin_earn_products')).rows;
+  if (!rows.length) return EARN_PRODUCTS.map(p => ({ ...p }));
+  const order = EARN_PRODUCTS.map(p => p.asset);
+  return rows.map(r => ({ asset: r.asset, apy: Number(r.apy), minAmount: Number(r.min_amount), termDays: Number(r.term_days) }))
+    .sort((a, b) => order.indexOf(a.asset) - order.indexOf(b.asset));
+}
+function earnAccrued(p, nowMs) {
+  if (p.status !== 'active') return 0;
+  const since = new Date(p.lastClaimAt || p.started_at).getTime();
+  const elapsedYears = Math.max(0, (nowMs || Date.now()) - since) / (365 * 864e5);
+  return round(p.amount * p.apy / 100 * elapsedYears);
+}
+const enrichEarn = p => ({ ...p, accruedReward: earnAccrued(p), demo: true });
+async function listEarn(db) {
+  if (db) await ensureDb(db);
+  const [products, positions] = await Promise.all([listEarnProducts(db), listEntity(db, 'earnPositions')]);
+  return { products, positions: positions.map(enrichEarn), demo: true, note: 'DEMO earn — simulated APY rewards, fictional funds.' };
+}
+async function stakeEarn(db, input) {
+  if (db) await ensureDb(db);
+  const asset = validAsset(input.asset || 'USDT');
+  const products = await listEarnProducts(db);
+  const product = products.find(p => p.asset === asset);
+  if (!product) throw httpError('No demo earn product for ' + asset + ' (available: ' + products.map(p => p.asset).join(', ') + ')', 404);
+  const amount = posAmount(input.amount);
+  if (amount < product.minAmount) throw httpError('Minimum stake for ' + asset + ' is ' + product.minAmount, 409);
+  await lockAvailable(db, asset, amount);
+  const nowIso = new Date().toISOString();
+  const earnPosition = await saveEntity(db, 'earnPositions', {
+    code: newCode('EARN'), asset, amount, apy: product.apy, status: 'active',
+    started_at: nowIso, lastClaimAt: nowIso, claimedReward: 0, termDays: product.termDays
+  });
+  return { earnPosition: enrichEarn(earnPosition), position: enrichEarn(earnPosition), demo: true, note: 'DEMO stake placed; funds locked in demo wallet.' };
+}
+async function claimEarn(db, idOrCode) {
+  if (db) await ensureDb(db);
+  const p = await findEntity(db, 'earnPositions', idOrCode);
+  if (!p) throw httpError('Earn position not found', 404);
+  if (p.status !== 'active') throw httpError('Earn position is not active (status: ' + p.status + ')', 409);
+  const reward = earnAccrued(p);
+  if (reward > 0) await creditAvailable(db, p.asset, reward);
+  p.claimedReward = round((p.claimedReward || 0) + reward);
+  p.lastClaimAt = new Date().toISOString();
+  const saved = await saveEntity(db, 'earnPositions', p);
+  return { earnPosition: enrichEarn(saved), position: enrichEarn(saved), claimedReward: reward, demo: true, note: 'DEMO earn rewards claimed to available balance.' };
+}
+async function unstakeEarn(db, idOrCode) {
+  if (db) await ensureDb(db);
+  const p = await findEntity(db, 'earnPositions', idOrCode);
+  if (!p) throw httpError('Earn position not found', 404);
+  if (p.status !== 'active') throw httpError('Earn position is not active (status: ' + p.status + ')', 409);
+  const reward = earnAccrued(p);
+  p.claimedReward = round((p.claimedReward || 0) + reward);
+  p.status = 'unstaked'; p.lastClaimAt = new Date().toISOString();
+  const saved = await saveEntity(db, 'earnPositions', p);
+  await unlockToAvailable(db, p.asset, p.amount, p.amount + reward);
+  return { earnPosition: enrichEarn(saved), position: enrichEarn(saved), claimedReward: reward, demo: true, note: 'DEMO unstake complete; principal + rewards returned to available balance.' };
+}
+// ---- P2P (DEMO) ----
+async function listP2P(db) {
+  if (db) await ensureDb(db);
+  const [offers, orders] = await Promise.all([listEntity(db, 'p2pOffers'), listEntity(db, 'p2pOrders')]);
+  return { offers, orders, demo: true, note: 'DEMO P2P — fictional merchants and escrow; no real fiat or crypto moves. Offer side sell = merchant selling USDT (you buy); buy = merchant buying (you sell).' };
+}
+async function createP2POffer(db, input) {
+  if (db) await ensureDb(db);
+  const side = String(input.side || '').toLowerCase();
+  if (!['buy', 'sell'].includes(side)) throw httpError('side must be buy or sell (merchant side)');
+  const price = posAmount(input.price, 'price');
+  const available = posAmount(input.available, 'available');
+  const minLimit = Number(input.minLimit) > 0 ? round(Number(input.minLimit), 2) : 10;
+  const maxLimit = Number(input.maxLimit) > 0 ? round(Number(input.maxLimit), 2) : 10000;
+  if (maxLimit < minLimit) throw httpError('maxLimit must be >= minLimit');
+  let paymentMethods = input.paymentMethods;
+  if (typeof paymentMethods === 'string') paymentMethods = paymentMethods.split(',').map(s => s.trim()).filter(Boolean);
+  if (!Array.isArray(paymentMethods) || !paymentMethods.length) paymentMethods = ['Bank Transfer'];
+  const offer = await saveEntity(db, 'p2pOffers', {
+    code: newCode('P2P'), merchant: String(input.merchant || 'You (demo)').slice(0, 60), side,
+    asset: 'USDT', price, fiat: String(input.fiat || 'USD').toUpperCase().slice(0, 8),
+    minLimit, maxLimit, available, paymentMethods: paymentMethods.slice(0, 6).map(String),
+    completionRate: 100, status: 'active', created_at: new Date().toISOString()
+  });
+  return { offer, demo: true, note: 'DEMO P2P offer created (fictional merchant listing).' };
+}
+async function placeP2POrder(db, input) {
+  if (db) await ensureDb(db);
+  const offer = await findEntity(db, 'p2pOffers', input.offerId != null ? input.offerId : input.offerCode);
+  if (!offer) throw httpError('P2P offer not found', 404);
+  if (offer.status !== 'active') throw httpError('P2P offer is not active (status: ' + offer.status + ')', 409);
+  const amount = posAmount(input.amount);
+  const totalFiat = round(amount * offer.price, 2);
+  if (amount > offer.available) throw httpError('Amount exceeds offer availability (' + offer.available + ' USDT)', 409);
+  if (totalFiat < offer.minLimit || totalFiat > offer.maxLimit)
+    throw httpError('Order total ' + totalFiat + ' ' + offer.fiat + ' is outside offer limits ' + offer.minLimit + '-' + offer.maxLimit + ' ' + offer.fiat, 409);
+  const userSide = offer.side === 'sell' ? 'buy' : 'sell';
+  if (userSide === 'sell') await lockAvailable(db, 'USDT', amount); // escrow lock (demo)
+  offer.available = round(offer.available - amount);
+  await saveEntity(db, 'p2pOffers', offer);
+  const order = await saveEntity(db, 'p2pOrders', {
+    code: newCode('P2PO'), offerCode: offer.code, merchant: offer.merchant, side: userSide,
+    amount, price: offer.price, totalFiat, fiat: offer.fiat, status: 'pending',
+    created_at: new Date().toISOString(), completed_at: null
+  });
+  return { order, demo: true, note: userSide === 'sell'
+    ? 'DEMO P2P sell order pending; USDT locked in demo escrow.'
+    : 'DEMO P2P buy order pending (demo escrow); complete it to receive USDT.' };
+}
+async function completeP2POrder(db, idOrCode) {
+  if (db) await ensureDb(db);
+  const order = await findEntity(db, 'p2pOrders', idOrCode);
+  if (!order) throw httpError('P2P order not found', 404);
+  if (order.status !== 'pending') throw httpError('P2P order is not pending (status: ' + order.status + ')', 409);
+  if (order.side === 'buy') await creditAvailable(db, 'USDT', order.amount);
+  else await unlockToAvailable(db, 'USDT', order.amount, 0); // escrow released to merchant (demo)
+  order.status = 'completed'; order.completed_at = new Date().toISOString();
+  const saved = await saveEntity(db, 'p2pOrders', order);
+  return { order: saved, demo: true, note: 'DEMO P2P order completed and settled in demo wallet. No real fiat moved.' };
+}
+async function cancelP2POrder(db, idOrCode) {
+  if (db) await ensureDb(db);
+  const order = await findEntity(db, 'p2pOrders', idOrCode);
+  if (!order) throw httpError('P2P order not found', 404);
+  if (order.status !== 'pending') throw httpError('P2P order is not pending (status: ' + order.status + ')', 409);
+  if (order.side === 'sell') await unlockToAvailable(db, 'USDT', order.amount, order.amount);
+  const offer = await findEntity(db, 'p2pOffers', order.offerCode);
+  if (offer) { offer.available = round(offer.available + order.amount); await saveEntity(db, 'p2pOffers', offer); }
+  order.status = 'cancelled'; order.completed_at = new Date().toISOString();
+  const saved = await saveEntity(db, 'p2pOrders', order);
+  return { order: saved, demo: true, note: 'DEMO P2P order cancelled; any escrow lock released.' };
+}
+// ---- Convert / swap (DEMO) ----
+function convertQuoteCalc(input, markets) {
+  const fromAsset = validAsset(input.fromAsset || input.from || 'USDT');
+  const toAsset = validAsset(input.toAsset || input.to || 'BTC');
+  if (fromAsset === toAsset) throw httpError('fromAsset and toAsset must differ');
+  const fromAmount = posAmount(input.amount != null ? input.amount : input.fromAmount);
+  const fromPrice = priceOf(markets, fromAsset), toPrice = priceOf(markets, toAsset);
+  if (!(fromPrice > 0) || !(toPrice > 0)) throw httpError('No market price for conversion pair', 409);
+  const rate = fromPrice / toPrice;
+  const feeUsdt = round(fromAmount * fromPrice * 0.001, 2); // 0.1% demo fee
+  const toAmount = round(fromAmount * rate * 0.999);
+  return { fromAsset, toAsset, fromAmount, toAmount, rate: round(rate), feeUsdt, feeRate: 0.001, demo: true,
+    note: 'DEMO convert quote from live market prices with 0.1% simulated fee.' };
+}
+async function listConvertHistory(db) {
+  if (db) await ensureDb(db);
+  return { history: await listEntity(db, 'conversions'), demo: true };
+}
+async function convertAssets(db, input, markets) {
+  if (db) await ensureDb(db);
+  const quote = convertQuoteCalc(input, markets);
+  await debitAvailable(db, quote.fromAsset, quote.fromAmount);
+  await creditAvailable(db, quote.toAsset, quote.toAmount);
+  const conversion = await saveEntity(db, 'conversions', {
+    code: newCode('CONV'), fromAsset: quote.fromAsset, toAsset: quote.toAsset,
+    fromAmount: quote.fromAmount, toAmount: quote.toAmount, rate: quote.rate, feeUsdt: quote.feeUsdt,
+    created_at: new Date().toISOString()
+  });
+  return { conversion, quote, demo: true, note: 'DEMO conversion completed in demo wallet.' };
+}
+// ---- NFT marketplace (DEMO) ----
+async function listNfts(db) {
+  if (db) await ensureDb(db);
+  const all = await listEntity(db, 'nfts');
+  return { listings: all.filter(n => n.status === 'listed'), owned: all.filter(n => n.owner === 'you'),
+    nfts: all, demo: true, note: 'DEMO NFT marketplace — fictional NFTs, demo USDT only.' };
+}
+async function buyNft(db, idOrCode) {
+  if (db) await ensureDb(db);
+  const nft = await findEntity(db, 'nfts', idOrCode);
+  if (!nft) throw httpError('NFT not found', 404);
+  if (nft.status !== 'listed') throw httpError('NFT is not listed for sale (status: ' + nft.status + ')', 409);
+  if (nft.owner === 'you') throw httpError('You already own this demo NFT', 409);
+  await debitAvailable(db, 'USDT', nft.price);
+  nft.owner = 'you'; nft.status = 'owned';
+  const saved = await saveEntity(db, 'nfts', nft);
+  return { nft: saved, demo: true, note: 'DEMO NFT purchased with fictional USDT.' };
+}
+async function sellNft(db, idOrCode, input) {
+  if (db) await ensureDb(db);
+  const nft = await findEntity(db, 'nfts', idOrCode);
+  if (!nft) throw httpError('NFT not found', 404);
+  if (nft.owner !== 'you') throw httpError('You do not own this demo NFT', 409);
+  nft.price = posAmount(input && input.price, 'price');
+  nft.status = 'listed';
+  const saved = await saveEntity(db, 'nfts', nft);
+  return { nft: saved, demo: true, note: 'DEMO NFT listed for sale.' };
+}
+async function mintNft(db, input) {
+  if (db) await ensureDb(db);
+  const name = String(input.name || '').trim().slice(0, 80);
+  if (!name) throw httpError('NFT name is required');
+  const price = input.price != null && Number(input.price) > 0 ? round(Number(input.price), 2) : 0;
+  const listed = input.listed === true || input.listed === 'true' || String(input.status || '').toLowerCase() === 'listed';
+  if (listed && !(price > 0)) throw httpError('A positive price is required to list a minted NFT');
+  const nft = await saveEntity(db, 'nfts', {
+    code: newCode('NFT'), name, collection: String(input.collection || 'Linn Originals (demo)').slice(0, 60),
+    price, asset: 'USDT', owner: 'you', creator: 'you',
+    emoji: String(input.emoji || '🎨').slice(0, 8),
+    gradient: String(input.gradient || NFT_GRADIENTS[hashStr(name) % NFT_GRADIENTS.length]).slice(0, 200),
+    status: listed ? 'listed' : 'owned',
+    rarity: String(input.rarity || 'Common').slice(0, 20), created_at: new Date().toISOString()
+  });
+  return { nft, demo: true, note: 'DEMO NFT minted (fictional, no blockchain).' };
+}
+// ---- Launchpad (DEMO) ----
+async function listLaunchpad(db) {
+  if (db) await ensureDb(db);
+  const [projects, subscriptions] = await Promise.all([listEntity(db, 'launchpadProjects'), listEntity(db, 'launchpadSubscriptions')]);
+  return { projects, subscriptions, demo: true, note: 'DEMO launchpad — fictional token sales, simulated subscriptions only.' };
+}
+async function subscribeLaunchpad(db, input) {
+  if (db) await ensureDb(db);
+  const project = await findEntity(db, 'launchpadProjects', input.projectId != null ? input.projectId : input.projectCode);
+  if (!project) throw httpError('Launchpad project not found', 404);
+  if (project.status !== 'active') throw httpError('Launchpad project is not active (status: ' + project.status + ')', 409);
+  const amount = posAmount(input.amount);
+  if (project.raised + amount > project.hardCap)
+    throw httpError('Subscription exceeds remaining hard cap (' + round(project.hardCap - project.raised, 2) + ' USDT left)', 409);
+  await debitAvailable(db, 'USDT', amount);
+  project.raised = round(project.raised + amount, 2);
+  project.participants = Number(project.participants || 0) + 1;
+  const savedProject = await saveEntity(db, 'launchpadProjects', project);
+  const subscription = await saveEntity(db, 'launchpadSubscriptions', {
+    code: newCode('LPS'), projectCode: project.code, token: project.token,
+    amountUsdt: amount, tokens: round(amount / project.price), status: 'subscribed',
+    created_at: new Date().toISOString()
+  });
+  return { subscription, project: savedProject, demo: true, note: 'DEMO launchpad subscription recorded; no real tokens issued.' };
+}
+// ---- Copy trading (DEMO) ----
+async function listCopyTrading(db) {
+  if (db) await ensureDb(db);
+  const [traders, follows] = await Promise.all([listEntity(db, 'copyTraders'), listEntity(db, 'copyFollows')]);
+  return { traders, follows, demo: true, note: 'DEMO copy trading — fictional traders and simulated profit.' };
+}
+async function followTrader(db, input) {
+  if (db) await ensureDb(db);
+  const trader = await findEntity(db, 'copyTraders', input.traderId != null ? input.traderId : input.traderCode);
+  if (!trader) throw httpError('Trader not found', 404);
+  if (trader.status !== 'active') throw httpError('Trader is not active (status: ' + trader.status + ')', 409);
+  const allocation = posAmount(input.allocation != null ? input.allocation : input.amount, 'allocation');
+  await lockAvailable(db, 'USDT', allocation);
+  trader.followers = Number(trader.followers || 0) + 1;
+  await saveEntity(db, 'copyTraders', trader);
+  const follow = await saveEntity(db, 'copyFollows', {
+    code: newCode('COPY'), traderCode: trader.code, traderName: trader.name, allocation,
+    status: 'active', started_at: new Date().toISOString(), ended_at: null, profit: 0
+  });
+  return { follow, trader, demo: true, note: 'DEMO copy-trading follow started; allocation locked in demo wallet.' };
+}
+async function unfollowTrader(db, idOrCode) {
+  if (db) await ensureDb(db);
+  const follow = await findEntity(db, 'copyFollows', idOrCode);
+  if (!follow) throw httpError('Copy-trading follow not found', 404);
+  if (follow.status !== 'active') throw httpError('Follow is not active (status: ' + follow.status + ')', 409);
+  const trader = await findEntity(db, 'copyTraders', follow.traderCode);
+  const roi30d = trader ? Number(trader.roi30d || 0) : 0;
+  const profit = round(follow.allocation * roi30d / 100 * 0.1, 2); // simulated (demo)
+  follow.profit = profit; follow.status = 'unfollowed'; follow.ended_at = new Date().toISOString();
+  const saved = await saveEntity(db, 'copyFollows', follow);
+  if (trader) { trader.followers = Math.max(0, Number(trader.followers || 0) - 1); await saveEntity(db, 'copyTraders', trader); }
+  await unlockToAvailable(db, 'USDT', follow.allocation, Math.max(0, follow.allocation + profit));
+  return { follow: saved, profit, demo: true, note: 'DEMO copy-trading follow ended; allocation + simulated profit returned.' };
+}
+// ---- Trading bots (DEMO) ----
+async function listBots(db) {
+  if (db) await ensureDb(db);
+  return { bots: await listEntity(db, 'bots'), demo: true, note: 'DEMO trading bots — simulated only, no real orders are placed.' };
+}
+async function createBot(db, input, markets) {
+  if (db) await ensureDb(db);
+  const type = String(input.type || 'grid').toLowerCase();
+  if (!['grid', 'dca'].includes(type)) throw httpError('type must be grid or dca');
+  const coin = coinBySymbol(input.symbol || 'BTCUSDT');
+  if (!coin) throw httpError('Unknown symbol: ' + (input.symbol || ''), 404);
+  const investment = posAmount(input.investment != null ? input.investment : input.amount, 'investment');
+  let params = input.params;
+  if (typeof params === 'string') { try { params = JSON.parse(params); } catch (e) { params = {}; } }
+  if (!params || typeof params !== 'object' || Array.isArray(params)) params = {};
+  if (type === 'grid' && params.grids == null) params = { grids: 20, ...params };
+  if (type === 'dca' && params.interval == null) params = { interval: 'daily', amount: round(investment / 30, 2), ...params };
+  await lockAvailable(db, 'USDT', investment);
+  const bot = await saveEntity(db, 'bots', {
+    code: newCode('BOT'), type, symbol: symbolOf(coin), investment, status: 'running',
+    params, profit: 0, startPrice: round(priceOf(markets, coin.base), 6),
+    created_at: new Date().toISOString(), stopped_at: null
+  });
+  return { bot, demo: true, note: 'DEMO ' + type.toUpperCase() + ' bot started; investment locked in demo wallet. No real orders.' };
+}
+async function stopBot(db, idOrCode, markets) {
+  if (db) await ensureDb(db);
+  const bot = await findEntity(db, 'bots', idOrCode);
+  if (!bot) throw httpError('Bot not found', 404);
+  if (bot.status !== 'running') throw httpError('Bot is not running (status: ' + bot.status + ')', 409);
+  const coin = coinBySymbol(bot.symbol);
+  const mark = coin ? priceOf(markets, coin.base) : 0;
+  let profit = 0;
+  if (mark > 0 && bot.startPrice > 0)
+    profit = round(Math.max(-bot.investment, bot.investment * (mark / bot.startPrice - 1) * 0.5), 2); // simulated (demo)
+  bot.profit = profit; bot.status = 'stopped'; bot.stopped_at = new Date().toISOString();
+  const saved = await saveEntity(db, 'bots', bot);
+  await unlockToAvailable(db, 'USDT', bot.investment, Math.max(0, bot.investment + profit));
+  return { bot: saved, profit, demo: true, note: 'DEMO bot stopped; investment + simulated profit returned to demo wallet.' };
+}
+// ---- Referral (DEMO) ----
+async function getReferralProfile(db) {
+  if (!db) return { ...(mem.referralProfile || { code: 'LINNDEMO2026', commissionRate: 20 }) };
+  await ensureDb(db);
+  const r = await db.query('SELECT code,commission_rate FROM bin_referral_profile WHERE id=1');
+  if (!r.rows.length) return { code: 'LINNDEMO2026', commissionRate: 20 };
+  return { code: r.rows[0].code, commissionRate: Number(r.rows[0].commission_rate) };
+}
+async function saveReferralProfile(db, profile) {
+  if (!db) { mem.referralProfile = { ...profile }; return profile; }
+  await ensureDb(db);
+  await db.query('INSERT INTO bin_referral_profile(id,code,commission_rate) VALUES(1,$1,$2) ON CONFLICT(id) DO UPDATE SET code=$1,commission_rate=$2', [profile.code, profile.commissionRate]);
+  return profile;
+}
+async function getReferral(db) {
+  if (db) await ensureDb(db);
+  const [profile, referrals] = await Promise.all([getReferralProfile(db), listEntity(db, 'referrals')]);
+  const referral = {
+    code: profile.code,
+    link: '/register?ref=' + encodeURIComponent(profile.code),
+    stats: {
+      totalReferrals: referrals.length,
+      totalBonusUsdt: round(referrals.reduce((s, r) => s + Number(r.bonus || 0), 0), 2),
+      commissionRate: profile.commissionRate
+    },
+    referrals, demo: true,
+    note: 'DEMO referral program — fictional invites and bonus USDT.'
+  };
+  return { referral, ...referral };
+}
+async function inviteReferral(db, input) {
+  if (db) await ensureDb(db);
+  const name = String((input && input.name) || 'Demo Friend').trim().slice(0, 60) || 'Demo Friend';
+  const entry = await saveEntity(db, 'referrals', {
+    code: newCode('REF'), name, status: 'active', bonus: 10, joined_at: new Date().toISOString()
+  });
+  await creditAvailable(db, 'USDT', 10);
+  const profile = await getReferral(db);
+  return { referral: entry, referralProfile: profile.referral, bonus: 10, demo: true,
+    note: 'DEMO referral added; 10 USDT demo bonus credited.' };
+}
+async function setReferralCode(db, input) {
+  if (db) await ensureDb(db);
+  const code = String((input && input.code) || '').trim().toUpperCase();
+  if (!/^[A-Z0-9_-]{3,20}$/.test(code)) throw httpError('Referral code must be 3-20 characters: letters, numbers, - or _');
+  const profile = await getReferralProfile(db);
+  profile.code = code;
+  await saveReferralProfile(db, profile);
+  const full = await getReferral(db);
+  return { referral: full.referral, code, link: full.referral.link, demo: true, note: 'DEMO referral code updated.' };
+}
+// ---- Fear & Greed (alternative.me, live; never fabricated) ----
+let fearGreedCache = null; // {at, data:{fearGreed,note}}
+async function getFearGreed(opts) {
+  opts = opts || {};
+  if (!opts.force && fearGreedCache && Date.now() - fearGreedCache.at < (fearGreedCache.data.fearGreed ? 3600e3 : 60e3))
+    return { ...fearGreedCache.data, cached: true };
+  try {
+    const fetchImpl = opts.fetchImpl || fetch;
+    const r = await fetchImpl('https://api.alternative.me/fng/?limit=1',
+      { headers: { accept: 'application/json', 'user-agent': 'LinnBinanceDemo/1.0 (demo exchange)' }, signal: AbortSignal.timeout(6000) });
+    if (!r.ok) throw new Error('HTTP ' + r.status);
+    const j = await r.json();
+    const row = j && Array.isArray(j.data) && j.data[0];
+    if (!row || row.value == null) throw new Error('alternative.me returned no index value');
+    const ts = Number(row.timestamp);
+    const data = { fearGreed: {
+      value: Number(row.value), classification: String(row.value_classification || ''),
+      timestamp: ts > 0 ? new Date(ts * 1000).toISOString() : new Date().toISOString(),
+      source: 'alternative.me Fear & Greed Index (live)'
+    }, note: null, demo: true };
+    fearGreedCache = { at: Date.now(), data };
+    return { ...data, cached: false };
+  } catch (e) {
+    const data = { fearGreed: null, note: 'Fear & Greed index unavailable (alternative.me unreachable: ' + e.message + ') — no value shown rather than a fabricated one.', demo: true };
+    fearGreedCache = { at: Date.now(), data };
+    return { ...data, cached: false };
+  }
+}
+// ---- Combined extras ----
+async function getExtras(db, markets) {
+  if (db) await ensureDb(db);
+  const [futures, earn, p2p, convertHistory, nfts, launchpad, copy, bots, referralFull, fg] = await Promise.all([
+    listFutures(db, markets), listEarn(db), listP2P(db), listConvertHistory(db),
+    listNfts(db), listLaunchpad(db), listCopyTrading(db), listBots(db), getReferral(db), getFearGreed()
+  ]);
+  return {
+    futures: { positions: futures.positions, stats: futures.stats },
+    earn: { products: earn.products, positions: earn.positions },
+    p2p: { offers: p2p.offers, orders: p2p.orders },
+    convert: { history: convertHistory.history },
+    nfts: { listings: nfts.listings, owned: nfts.owned },
+    launchpad: { projects: launchpad.projects, subscriptions: launchpad.subscriptions },
+    copy: { traders: copy.traders, follows: copy.follows },
+    bots: { bots: bots.bots },
+    referral: referralFull.referral,
+    fearGreed: fg.fearGreed,
+    fearGreedNote: fg.note || null,
+    demo: true, disclaimer: DISCLAIMER
+  };
+}
+
 module.exports = {
   getPool, ensureDb, resetSeed, getSite, updateSite, mergeSite, DEFAULT_SITE, COINS, ASSETS,
   coinBySymbol, symbolOf, isAdmin, timingSafeEq, integrationsStatus, DISCLAIMER, redact, logApi, getApiLogs,
-  getMarkets, seedMarkets, priceOf, getOrderbook, getKlines,
+  getMarkets, seedMarkets, priceOf, getOrderbook, getKlines, getRecentTrades, getFearGreed,
   getWallet, walletRows, listOrders, findOrder, placeOrder, cancelOrder, updateOrder, deleteOrder,
   listTrades, listTransactions, deposit, withdraw,
-  listWatchlist, watchlistAction, listAlerts, createAlert, updateAlert, deleteAlert, listNews, bootstrap
+  listWatchlist, watchlistAction, listAlerts, createAlert, updateAlert, deleteAlert, listNews, bootstrap,
+  getExtras, listFutures, openFuturesPosition, closeFuturesPosition,
+  listEarn, stakeEarn, claimEarn, unstakeEarn,
+  listP2P, createP2POffer, placeP2POrder, completeP2POrder, cancelP2POrder,
+  convertQuoteCalc, listConvertHistory, convertAssets,
+  listNfts, buyNft, sellNft, mintNft,
+  listLaunchpad, subscribeLaunchpad,
+  listCopyTrading, followTrader, unfollowTrader,
+  listBots, createBot, stopBot,
+  getReferral, inviteReferral, setReferralCode
 };

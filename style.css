@@ -147,3 +147,26 @@ footer{max-width:1440px;margin:0 auto;padding:8px 18px 34px;color:var(--muted);f
   main{padding:12px}.header-inner{gap:8px}nav{order:3;width:100%}
   .demo-badge{display:none}
 }
+
+/* extras views: futures / earn / p2p / convert / nft / launchpad / copy / bots / referral */
+.mini-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-bottom:12px}
+.inline-input{width:110px;padding:7px 9px}
+.wide-input{width:100%}
+input[type="range"]{width:100%;accent-color:var(--accent);padding:0}
+.nft-card .tag,.card .tag{background:rgba(240,185,11,.15);color:var(--accent);font-size:.72rem;
+  font-weight:800;padding:3px 8px;border-radius:5px;letter-spacing:.05em}
+.nft-art{height:150px;border-radius:10px;display:grid;place-items:center;font-size:4.2rem;margin-bottom:12px}
+.progress{background:var(--surface3);border-radius:999px;height:10px;overflow:hidden;margin:10px 0}
+.progress-fill{background:var(--accent);height:100%;border-radius:999px;transition:width .4s}
+.fg-panel{display:flex;align-items:center;gap:22px;flex-wrap:wrap;padding:16px 18px}
+.fg-value{font-size:2.6rem;font-weight:900;line-height:1}
+.fg-class{font-weight:800;font-size:1.05rem}
+.fg-gauge{flex:1;min-width:220px;background:var(--surface3);border-radius:999px;height:16px;overflow:hidden}
+.fg-fill{height:100%;border-radius:999px;transition:width .5s}
+.fg-labels{display:flex;justify-content:space-between;color:var(--muted);font-size:.75rem;margin-top:5px}
+.card .field{margin-top:10px}
+@media(max-width:820px){
+  nav button{padding:7px 8px;font-size:.9rem}
+  .fg-panel{gap:14px}.fg-value{font-size:2rem}
+  .nft-art{height:120px;font-size:3.2rem}
+}

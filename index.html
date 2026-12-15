@@ -22,6 +22,15 @@
       <button type="button" data-nav="watchlist" data-i18n="navWatchlist">Watchlist</button>
       <button type="button" data-nav="alerts" data-i18n="navAlerts">Alerts</button>
       <button type="button" data-nav="news" data-i18n="navNews">News</button>
+      <button type="button" data-nav="futures" data-i18n="navFutures">Futures</button>
+      <button type="button" data-nav="earn" data-i18n="navEarn">Earn</button>
+      <button type="button" data-nav="p2p" data-i18n="navP2p">P2P</button>
+      <button type="button" data-nav="convert" data-i18n="navConvert">Convert</button>
+      <button type="button" data-nav="nft" data-i18n="navNft">NFT</button>
+      <button type="button" data-nav="launchpad" data-i18n="navLaunchpad">Launchpad</button>
+      <button type="button" data-nav="copy" data-i18n="navCopy">Copy Trading</button>
+      <button type="button" data-nav="bots" data-i18n="navBots">Bots</button>
+      <button type="button" data-nav="referral" data-i18n="navReferral">Referral</button>
       <button type="button" data-nav="admin" data-i18n="navAdmin">Admin</button>
     </nav>
     <div class="header-actions">
@@ -68,6 +77,19 @@
       </div>
     </div>
     <p class="muted small" id="marketsNote"></p>
+    <div id="fgPanel" class="panel fg-panel hidden">
+      <div>
+        <p class="muted small" style="margin:0" data-i18n="fearGreed">Fear &amp; Greed Index</p>
+        <div class="fg-value" id="fgValue">—</div>
+        <div class="fg-class" id="fgClass"></div>
+      </div>
+      <div class="fg-gauge-wrap" style="flex:1;min-width:220px">
+        <div class="fg-gauge"><div class="fg-fill" id="fgFill" style="width:0%"></div></div>
+        <div class="fg-labels"><span>0</span><span>50</span><span>100</span></div>
+        <p class="muted small" id="fgSource" style="margin:4px 0 0"></p>
+      </div>
+      <span class="demo-badge" data-i18n="demoBadge">DEMO · FICTIONAL</span>
+    </div>
     <div class="panel table-wrap">
       <table class="data-table" id="marketsTable">
         <thead><tr>
@@ -124,6 +146,7 @@
 
       <div class="panel book-panel">
         <h3 data-i18n="orderBook">Order book</h3>
+        <p class="small muted" id="bookSource"></p>
         <div class="book-head"><span data-i18n="price">Price</span><span data-i18n="amount">Amount</span><span data-i18n="total">Total</span></div>
         <div id="asksList" class="book-list asks"></div>
         <div class="book-mid" id="bookMid">—</div>
@@ -260,6 +283,209 @@
       <button type="button" id="refreshNews" class="ghost-btn">↻ <span data-i18n="refresh">Refresh</span></button></div>
     <p class="muted small" data-i18n="newsNote">Demo headlines unless the API returns live news. Not financial advice.</p>
     <div id="newsGrid" class="card-grid"></div>
+  </section>
+
+  <section id="view-futures" class="view">
+    <div class="section-head"><h2 data-i18n="futuresTitle">Futures (DEMO)</h2><span class="demo-badge" data-i18n="demoBadge">DEMO · FICTIONAL</span></div>
+    <p class="muted small" data-i18n="demoOnlyNote">DEMO only</p>
+    <div class="two-grid">
+      <div class="panel">
+        <h3 data-i18n="openPosition">Open demo position</h3>
+        <div class="side-tabs">
+          <button type="button" id="futLongTab" class="side-tab buy active" data-i18n="long">Long</button>
+          <button type="button" id="futShortTab" class="side-tab sell" data-i18n="short">Short</button>
+        </div>
+        <label class="field"><span data-i18n="symbol">Symbol</span><select id="futSymbol"></select></label>
+        <label class="field"><span><span data-i18n="leverage">Leverage</span>: <strong id="futLevVal">10x</strong></span>
+          <input id="futLeverage" type="range" min="1" max="50" step="1" value="10"></label>
+        <label class="field"><span data-i18n="marginUsdt">Margin (USDT)</span>
+          <input id="futMargin" type="number" min="0" step="any" inputmode="decimal" placeholder="100"></label>
+        <p class="small muted" id="futAvail"></p>
+        <div id="futPreview" class="mini-list"></div>
+        <button type="button" id="futOpenBtn" class="yellow-btn wide" data-i18n="openPosition">Open demo position</button>
+      </div>
+      <div class="panel">
+        <h3 data-i18n="positions">Positions</h3>
+        <div id="futStats" class="mini-stats"></div>
+        <p class="small muted" data-i18n="demoOnlyNote">DEMO only</p>
+      </div>
+    </div>
+    <div class="panel table-wrap">
+      <table class="data-table">
+        <thead><tr><th data-i18n="symbol">Symbol</th><th data-i18n="side">Side</th>
+        <th class="num" data-i18n="entryPrice">Entry</th><th class="num" data-i18n="markPrice">Mark</th>
+        <th class="num" data-i18n="amount">Amount</th><th class="num" data-i18n="marginUsdt">Margin</th>
+        <th class="num" data-i18n="liquidationPrice">Liquidation</th><th class="num" data-i18n="unrealizedPnl">uPnL</th>
+        <th data-i18n="status">Status</th><th></th></tr></thead>
+        <tbody id="futPositionsBody"></tbody>
+      </table>
+      <p id="futEmpty" class="empty hidden" data-i18n="noPositions">No demo positions yet.</p>
+    </div>
+  </section>
+
+  <section id="view-earn" class="view">
+    <div class="section-head"><h2 data-i18n="earnTitle">Earn (DEMO)</h2><span class="demo-badge" data-i18n="demoBadge">DEMO · FICTIONAL</span></div>
+    <p class="muted small" data-i18n="demoOnlyNote">DEMO only</p>
+    <h3 data-i18n="earnProducts">Earn products</h3>
+    <div id="earnProducts" class="card-grid"></div>
+    <div class="two-grid" style="margin-top:16px">
+      <form class="panel" id="stakeForm">
+        <h3 data-i18n="stake">Stake</h3>
+        <label class="field"><span data-i18n="asset">Asset</span><select id="stakeAsset"></select></label>
+        <label class="field"><span data-i18n="amount">Amount</span>
+          <input id="stakeAmount" type="number" min="0" step="any" inputmode="decimal" required placeholder="100"></label>
+        <p class="small muted" id="stakeAvail"></p>
+        <button class="yellow-btn wide" type="submit" data-i18n="stake">Stake</button>
+      </form>
+      <div class="panel"><h3 data-i18n="myStakes">My stakes</h3><div id="earnPositions" class="mini-list"></div></div>
+    </div>
+  </section>
+
+  <section id="view-p2p" class="view">
+    <div class="section-head"><h2 data-i18n="p2pTitle">P2P Trading (DEMO)</h2><span class="demo-badge" data-i18n="demoBadge">DEMO · FICTIONAL</span></div>
+    <p class="muted small" data-i18n="demoOnlyNote">DEMO only</p>
+    <h3 data-i18n="p2pOffers">P2P offers</h3>
+    <div class="panel table-wrap">
+      <table class="data-table">
+        <thead><tr><th data-i18n="merchant">Merchant</th><th data-i18n="side">Side</th>
+        <th class="num" data-i18n="fiatPrice">Price</th><th class="num" data-i18n="limits">Limits</th>
+        <th class="num" data-i18n="availableAmount">Available</th><th data-i18n="paymentMethods">Payment</th>
+        <th class="num" data-i18n="completion">Completion</th><th data-i18n="amount">Amount (USDT)</th><th></th></tr></thead>
+        <tbody id="p2pOffersBody"></tbody>
+      </table>
+    </div>
+    <div class="two-grid">
+      <form class="panel" id="p2pOfferForm">
+        <h3 data-i18n="createOffer">Create demo offer</h3>
+        <label class="field"><span data-i18n="side">Side</span>
+          <select id="p2pOfferSide">
+            <option value="sell" data-i18n="offerSideSell">I sell USDT</option>
+            <option value="buy" data-i18n="offerSideBuy">I buy USDT</option>
+          </select></label>
+        <label class="field"><span data-i18n="fiatPrice">Price (fiat per USDT)</span>
+          <input id="p2pOfferPrice" type="number" min="0" step="any" required placeholder="4500"></label>
+        <label class="field"><span data-i18n="minLimit">Min limit (fiat)</span>
+          <input id="p2pOfferMin" type="number" min="0" step="any" required placeholder="10000"></label>
+        <label class="field"><span data-i18n="maxLimit">Max limit (fiat)</span>
+          <input id="p2pOfferMax" type="number" min="0" step="any" required placeholder="5000000"></label>
+        <label class="field"><span data-i18n="availableAmount">Available (USDT)</span>
+          <input id="p2pOfferAvailable" type="number" min="0" step="any" required placeholder="1000"></label>
+        <label class="field"><span data-i18n="paymentMethods">Payment methods</span>
+          <input id="p2pOfferPay" type="text" data-i18n-ph="paymentMethodsHint" placeholder="KBZPay, WavePay"></label>
+        <button class="yellow-btn wide" type="submit" data-i18n="createOffer">Create demo offer</button>
+      </form>
+      <div class="panel"><h3 data-i18n="myP2pOrders">My P2P orders</h3><div id="p2pOrders" class="mini-list"></div></div>
+    </div>
+  </section>
+
+  <section id="view-convert" class="view">
+    <div class="section-head"><h2 data-i18n="convertTitle">Convert (DEMO)</h2><span class="demo-badge" data-i18n="demoBadge">DEMO · FICTIONAL</span></div>
+    <p class="muted small" data-i18n="demoOnlyNote">DEMO only</p>
+    <div class="two-grid">
+      <div class="panel">
+        <h3 data-i18n="convertTitle">Convert (DEMO)</h3>
+        <label class="field"><span data-i18n="convertFrom">From</span><select id="convFrom"></select></label>
+        <p class="small muted" id="convFromBal"></p>
+        <label class="field"><span data-i18n="amount">Amount</span>
+          <input id="convAmount" type="number" min="0" step="any" inputmode="decimal" placeholder="100"></label>
+        <button type="button" id="convSwap" class="ghost-btn wide">⇅ <span data-i18n="swapDirection">Swap direction</span></button>
+        <label class="field" style="margin-top:13px"><span data-i18n="convertTo">To</span><select id="convTo"></select></label>
+        <div id="convQuote" class="mini-list"></div>
+        <button type="button" id="convBtn" class="yellow-btn wide" data-i18n="convertBtn">Convert (DEMO)</button>
+      </div>
+      <div class="panel"><h3 data-i18n="convertHistory">Conversion history</h3><div id="convHistory" class="mini-list"></div></div>
+    </div>
+  </section>
+
+  <section id="view-nft" class="view">
+    <div class="section-head"><h2 data-i18n="nftTitle">NFT Marketplace (DEMO)</h2><span class="demo-badge" data-i18n="demoBadge">DEMO · FICTIONAL</span></div>
+    <p class="muted small" data-i18n="demoOnlyNote">DEMO only</p>
+    <h3 data-i18n="nftMarketplace">Marketplace</h3>
+    <div id="nftGrid" class="card-grid"></div>
+    <h3 data-i18n="myNfts">My NFTs</h3>
+    <div id="myNftGrid" class="card-grid"></div>
+    <form class="panel" id="mintForm" style="margin-top:16px">
+      <h3 data-i18n="mintNft">Mint demo NFT</h3>
+      <div class="two-grid">
+        <label class="field"><span data-i18n="nftName">NFT name</span><input id="mintName" type="text" required placeholder="Golden Lion #1"></label>
+        <label class="field"><span data-i18n="collection">Collection</span><input id="mintCollection" type="text" placeholder="Linn Legends"></label>
+        <label class="field"><span data-i18n="sellPrice">Price (USDT)</span>
+          <input id="mintPrice" type="number" min="0" step="any" placeholder="50"></label>
+        <label class="field"><span data-i18n="emojiLabel">Emoji</span><input id="mintEmoji" type="text" maxlength="4" placeholder="🦁"></label>
+      </div>
+      <button class="yellow-btn wide" type="submit" data-i18n="mintNft">Mint demo NFT</button>
+    </form>
+  </section>
+
+  <section id="view-launchpad" class="view">
+    <div class="section-head"><h2 data-i18n="launchpadTitle">Launchpad (DEMO)</h2><span class="demo-badge" data-i18n="demoBadge">DEMO · FICTIONAL</span></div>
+    <p class="muted small" data-i18n="demoOnlyNote">DEMO only</p>
+    <h3 data-i18n="launchpadProjects">Projects</h3>
+    <div id="launchGrid" class="card-grid"></div>
+    <div class="panel" style="margin-top:16px"><h3 data-i18n="mySubscriptions">My subscriptions</h3>
+      <div id="launchSubs" class="mini-list"></div></div>
+  </section>
+
+  <section id="view-copy" class="view">
+    <div class="section-head"><h2 data-i18n="copyTitle">Copy Trading (DEMO)</h2><span class="demo-badge" data-i18n="demoBadge">DEMO · FICTIONAL</span></div>
+    <p class="muted small" data-i18n="demoOnlyNote">DEMO only</p>
+    <h3 data-i18n="copyTraders">Top demo traders</h3>
+    <div id="copyGrid" class="card-grid"></div>
+    <div class="panel" style="margin-top:16px"><h3 data-i18n="myFollows">My follows</h3>
+      <div id="copyFollows" class="mini-list"></div></div>
+  </section>
+
+  <section id="view-bots" class="view">
+    <div class="section-head"><h2 data-i18n="botsTitle">Trading Bots (DEMO)</h2><span class="demo-badge" data-i18n="demoBadge">DEMO · FICTIONAL</span></div>
+    <p class="muted small" data-i18n="demoOnlyNote">DEMO only</p>
+    <div class="two-grid">
+      <form class="panel" id="botForm">
+        <h3 data-i18n="createBot">Create demo bot</h3>
+        <label class="field"><span data-i18n="botType">Bot type</span>
+          <select id="botType">
+            <option value="grid" data-i18n="gridBot">Grid bot</option>
+            <option value="dca" data-i18n="dcaBot">DCA bot</option>
+          </select></label>
+        <label class="field"><span data-i18n="symbol">Symbol</span><select id="botSymbol"></select></label>
+        <label class="field"><span data-i18n="investment">Investment (USDT)</span>
+          <input id="botInvestment" type="number" min="0" step="any" required placeholder="500"></label>
+        <label class="field"><span id="botParamLabel">Number of grids</span>
+          <input id="botParam" type="number" min="1" step="1" placeholder="20"></label>
+        <button class="yellow-btn wide" type="submit" data-i18n="createBot">Create demo bot</button>
+      </form>
+      <div class="panel"><h3 data-i18n="myBots">My bots</h3><div id="botList" class="mini-list"></div></div>
+    </div>
+  </section>
+
+  <section id="view-referral" class="view">
+    <div class="section-head"><h2 data-i18n="referralTitle">Referral (DEMO)</h2><span class="demo-badge" data-i18n="demoBadge">DEMO · FICTIONAL</span></div>
+    <p class="muted small" data-i18n="demoOnlyNote">DEMO only</p>
+    <div class="two-grid">
+      <div class="panel">
+        <h3 data-i18n="referralCode">Your referral code</h3>
+        <div class="demo-address"><code id="refCode">—</code>
+          <button type="button" id="refCopyCode" class="ghost-btn small-btn" data-i18n="copy">Copy</button></div>
+        <h3 data-i18n="referralLink">Your referral link</h3>
+        <div class="demo-address"><code id="refLink">—</code>
+          <button type="button" id="refCopyLink" class="ghost-btn small-btn" data-i18n="copy">Copy</button></div>
+        <div id="refStats" class="mini-stats"></div>
+      </div>
+      <div>
+        <form class="panel" id="inviteForm">
+          <h3 data-i18n="inviteFriend">Invite a friend (demo)</h3>
+          <label class="field"><span data-i18n="friendName">Friend name</span>
+            <input id="inviteName" type="text" required placeholder="Aung"></label>
+          <button class="yellow-btn wide" type="submit" data-i18n="invite">Invite</button>
+        </form>
+        <form class="panel" id="refCodeForm">
+          <h3 data-i18n="setCode">Set custom code</h3>
+          <label class="field"><span data-i18n="newCode">New code</span>
+            <input id="refNewCode" type="text" required placeholder="LINN2026"></label>
+          <button class="ghost-btn wide" type="submit" data-i18n="setCode">Set custom code</button>
+        </form>
+      </div>
+    </div>
+    <div class="panel"><h3 data-i18n="referralsList">Your referrals</h3><div id="refList" class="mini-list"></div></div>
   </section>
 
   <section id="view-admin" class="view">

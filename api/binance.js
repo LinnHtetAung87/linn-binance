@@ -1,9 +1,15 @@
 'use strict';
 /* Linn Binance (DEMO) API — fictional exchange, simulated orders, no real trading.
-   GET  /api/binance?action=status|site|bootstrap|markets|orderbook|klines|orders|trades|wallet|transactions|watchlist|alerts|news
+   GET  /api/binance?action=status|site|bootstrap|markets|orderbook|klines|recentTrades|orders|trades|wallet|transactions|watchlist|alerts|news|
+                       extras|futures|earn|p2p|convertQuote|convertHistory|nfts|launchpad|copyTrading|bots|referral|fearGreed
    POST /api/binance  {action: createOrder|cancelOrder|updateOrder|deleteOrder|deposit|withdraw|
                        addWatchlist|removeWatchlist|toggleWatchlist|createAlert|updateAlert|deleteAlert|
-                       updateSite|adminCheck|apiLogs|resetSeed, ...}
+                       updateSite|adminCheck|apiLogs|resetSeed|
+                       openPosition|closePosition|stake|unstake|claimEarn|createP2POffer|placeP2POrder|
+                       completeP2POrder|cancelP2POrder|convert|buyNft|sellNft|mintNft|subscribeLaunchpad|
+                       followTrader|unfollowTrader|createBot|stopBot|inviteReferral|setReferralCode, ...}
+   Market data: Binance public API primary (read-only) -> CoinGecko -> seed.
+   Futures/earn/P2P/convert/NFT/launchpad/copy/bots/referral are all DEMO/simulated.
    All writes require the admin password (x-admin-password header or adminPassword
    body field) and fail closed when ADMIN_PASSWORD is not set. */
 const B = require('./_binance');
@@ -17,7 +23,12 @@ const WRITE_ACTIONS = new Set([
   'createOrder', 'placeOrder', 'cancelOrder', 'updateOrder', 'deleteOrder',
   'deposit', 'withdraw', 'addWatchlist', 'removeWatchlist', 'toggleWatchlist', 'watchlist',
   'createAlert', 'updateAlert', 'toggleAlert', 'deleteAlert', 'alerts',
-  'updateSite', 'adminCheck', 'apiLogs', 'resetSeed'
+  'updateSite', 'adminCheck', 'apiLogs', 'resetSeed',
+  'openPosition', 'closePosition', 'stake', 'unstake', 'claimEarn',
+  'createP2POffer', 'placeP2POrder', 'completeP2POrder', 'cancelP2POrder',
+  'convert', 'buyNft', 'sellNft', 'mintNft', 'subscribeLaunchpad',
+  'followTrader', 'unfollowTrader', 'createBot', 'stopBot',
+  'inviteReferral', 'setReferralCode'
 ]);
 module.exports = async (req, res) => {
   const url = new URL(req.url, 'http://x');
@@ -44,6 +55,14 @@ module.exports = async (req, res) => {
     const isWrite = WRITE_ACTIONS.has(act) &&
       !((act === 'watchlist' || act === 'alerts') && req.method === 'GET' && !input.op);
     if (isWrite) needAdmin();
+    let marketsPromise = null;
+    const marketsData = () => { if (!marketsPromise) marketsPromise = B.getMarkets(); return marketsPromise; };
+    // Every extras write returns the named result + full extras + wallet.
+    const extrasWrite = async result => {
+      const data = await marketsData();
+      return { ok: true, demo: true, disclaimer: B.DISCLAIMER, ...result,
+        extras: await B.getExtras(db, data.markets), wallet: await B.getWallet(db, data.markets) };
+    };
 
     let out;
     switch (act) {
@@ -83,7 +102,7 @@ module.exports = async (req, res) => {
       }
       case 'orderbook': {
         const data = await B.getMarkets();
-        out = { ok: true, ...B.getOrderbook(input.symbol || 'BTCUSDT', data.markets, input.depth || input.limit) };
+        out = { ok: true, ...await B.getOrderbook(input.symbol || 'BTCUSDT', data.markets, input.depth || input.limit) };
         break;
       }
       case 'klines':
@@ -191,6 +210,144 @@ module.exports = async (req, res) => {
         out = { ok: true, demo: true, reset: true, ...r, bootstrap: await B.bootstrap(db) };
         break;
       }
+      case 'recentTrades':
+        out = { ok: true, ...await B.getRecentTrades(input.symbol || 'BTCUSDT', input.limit) };
+        break;
+      case 'fearGreed': {
+        const fg = await B.getFearGreed();
+        out = { ok: true, demo: true, disclaimer: B.DISCLAIMER, fearGreed: fg.fearGreed, note: fg.note || null, cached: !!fg.cached };
+        break;
+      }
+      case 'extras': {
+        const data = await marketsData();
+        const extras = await B.getExtras(db, data.markets);
+        out = { ok: true, demo: true, disclaimer: B.DISCLAIMER, extras,
+          fearGreed: extras.fearGreed, fearGreedNote: extras.fearGreedNote,
+          wallet: await B.getWallet(db, data.markets) };
+        break;
+      }
+      case 'futures': {
+        const data = await marketsData();
+        const r = await B.listFutures(db, data.markets);
+        out = { ok: true, demo: true, disclaimer: B.DISCLAIMER, positions: r.positions, stats: r.stats, note: r.note };
+        break;
+      }
+      case 'earn': {
+        const r = await B.listEarn(db);
+        out = { ok: true, demo: true, disclaimer: B.DISCLAIMER, products: r.products, positions: r.positions, note: r.note };
+        break;
+      }
+      case 'p2p': {
+        const r = await B.listP2P(db);
+        out = { ok: true, demo: true, disclaimer: B.DISCLAIMER, offers: r.offers, orders: r.orders, note: r.note };
+        break;
+      }
+      case 'convertQuote': {
+        const data = await marketsData();
+        out = { ok: true, demo: true, disclaimer: B.DISCLAIMER, quote: B.convertQuoteCalc(input, data.markets) };
+        break;
+      }
+      case 'convertHistory': {
+        const r = await B.listConvertHistory(db);
+        out = { ok: true, demo: true, disclaimer: B.DISCLAIMER, history: r.history };
+        break;
+      }
+      case 'nfts': {
+        const r = await B.listNfts(db);
+        out = { ok: true, demo: true, disclaimer: B.DISCLAIMER, listings: r.listings, owned: r.owned, note: r.note };
+        break;
+      }
+      case 'launchpad': {
+        const r = await B.listLaunchpad(db);
+        out = { ok: true, demo: true, disclaimer: B.DISCLAIMER, projects: r.projects, subscriptions: r.subscriptions, note: r.note };
+        break;
+      }
+      case 'copyTrading': {
+        const r = await B.listCopyTrading(db);
+        out = { ok: true, demo: true, disclaimer: B.DISCLAIMER, traders: r.traders, follows: r.follows, note: r.note };
+        break;
+      }
+      case 'bots': {
+        const r = await B.listBots(db);
+        out = { ok: true, demo: true, disclaimer: B.DISCLAIMER, bots: r.bots, note: r.note };
+        break;
+      }
+      case 'referral': {
+        const r = await B.getReferral(db);
+        out = { ok: true, demo: true, disclaimer: B.DISCLAIMER, referral: r.referral,
+          code: r.referral.code, link: r.referral.link, stats: r.referral.stats, referrals: r.referral.referrals };
+        break;
+      }
+      case 'openPosition': {
+        const data = await marketsData();
+        out = await extrasWrite(await B.openFuturesPosition(db, input, data.markets));
+        break;
+      }
+      case 'closePosition': {
+        const data = await marketsData();
+        out = await extrasWrite(await B.closeFuturesPosition(db, input.id != null ? input.id : input.code, data.markets));
+        break;
+      }
+      case 'stake':
+        out = await extrasWrite(await B.stakeEarn(db, input));
+        break;
+      case 'unstake':
+        out = await extrasWrite(await B.unstakeEarn(db, input.id != null ? input.id : input.code));
+        break;
+      case 'claimEarn':
+        out = await extrasWrite(await B.claimEarn(db, input.id != null ? input.id : input.code));
+        break;
+      case 'createP2POffer':
+        out = await extrasWrite(await B.createP2POffer(db, input));
+        break;
+      case 'placeP2POrder':
+        out = await extrasWrite(await B.placeP2POrder(db, input));
+        break;
+      case 'completeP2POrder':
+        out = await extrasWrite(await B.completeP2POrder(db, input.id != null ? input.id : input.code));
+        break;
+      case 'cancelP2POrder':
+        out = await extrasWrite(await B.cancelP2POrder(db, input.id != null ? input.id : input.code));
+        break;
+      case 'convert': {
+        const data = await marketsData();
+        out = await extrasWrite(await B.convertAssets(db, input, data.markets));
+        break;
+      }
+      case 'buyNft':
+        out = await extrasWrite(await B.buyNft(db, input.id != null ? input.id : input.code));
+        break;
+      case 'sellNft':
+        out = await extrasWrite(await B.sellNft(db, input.id != null ? input.id : input.code, input));
+        break;
+      case 'mintNft':
+        out = await extrasWrite(await B.mintNft(db, input));
+        break;
+      case 'subscribeLaunchpad':
+        out = await extrasWrite(await B.subscribeLaunchpad(db, input));
+        break;
+      case 'followTrader':
+        out = await extrasWrite(await B.followTrader(db, input));
+        break;
+      case 'unfollowTrader':
+        out = await extrasWrite(await B.unfollowTrader(db, input.id != null ? input.id : input.code));
+        break;
+      case 'createBot': {
+        const data = await marketsData();
+        out = await extrasWrite(await B.createBot(db, input, data.markets));
+        break;
+      }
+      case 'stopBot': {
+        const data = await marketsData();
+        out = await extrasWrite(await B.stopBot(db, input.id != null ? input.id : input.code, data.markets));
+        break;
+      }
+      case 'inviteReferral':
+        out = await extrasWrite(await B.inviteReferral(db, input));
+        break;
+      case 'setReferralCode':
+        out = await extrasWrite(await B.setReferralCode(db, input));
+        break;
       default:
         throw Object.assign(new Error('Unknown action: ' + act), { status: 400 });
     }
