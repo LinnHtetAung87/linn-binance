@@ -702,6 +702,23 @@ module.exports = async (req, res) => {
       case 'cancelAlgoOrder':
         out = await extrasWrite(await B.cancelAlgoOrder(db, input.id != null ? input.id : input.code));
         break;
+      case 'indicators': { // calculator only, not admin-gated (like riskCalc)
+        const data = await marketsData();
+        const k = await B.getKlines(input.symbol || 'BTCUSDT', input.interval || '1h',
+          Math.min(500, Math.max(60, parseInt(input.limit, 10) || 100)), data.markets);
+        out = { ok: true, demo: true, disclaimer: B.DISCLAIMER, symbol: k.symbol,
+          interval: k.interval, source: k.source, indicators: B.technicalIndicators(k.candles, input) };
+        break;
+      }
+      case 'tradeCost': { // calculator only, places no order
+        const data = await marketsData();
+        const book = await B.getOrderbook(input.symbol || 'BTCUSDT', data.markets, 50);
+        out = { ok: true, demo: true, disclaimer: B.DISCLAIMER, estimate: B.estimateTradeCost(book, input) };
+        break;
+      }
+      case 'exitPlan': // calculator only, places no orders
+        out = { ok: true, demo: true, disclaimer: B.DISCLAIMER, exitPlan: B.planExitLevels(input) };
+        break;
       default:
         throw Object.assign(new Error('Unknown action: ' + act), { status: 400 });
     }

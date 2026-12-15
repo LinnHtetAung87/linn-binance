@@ -122,7 +122,10 @@ const TOOLS = [
   { name: 'get_algo_orders', description: 'List DEMO TWAP algo orders (slices, executed, avg price, due state)', inputSchema: { type: 'object', properties: {} } },
   { name: 'create_algo_order', description: '(admin) Create a DEMO TWAP algo order: asset/symbol, side buy/sell, totalUsdt split into 2-50 slices every intervalMins; funds checked per slice, not locked', inputSchema: { type: 'object', properties: { asset: { type: 'string' }, symbol: { type: 'string' }, side: { type: 'string', enum: ['buy', 'sell'] }, totalUsdt: { type: 'number' }, slices: { type: 'number' }, intervalMins: { type: 'number' } }, required: ['totalUsdt'] } },
   { name: 'run_algo_slice', description: '(admin) Run one slice of a DEMO TWAP algo order now at current public/seed price against fictional balances', inputSchema: { type: 'object', properties: { id: { type: 'number' }, code: { type: 'string' } } } },
-  { name: 'cancel_algo_order', description: '(admin) Cancel an active DEMO TWAP algo order by id or code; executed slices remain', inputSchema: { type: 'object', properties: { id: { type: 'number' }, code: { type: 'string' } } } }
+  { name: 'cancel_algo_order', description: '(admin) Cancel an active DEMO TWAP algo order by id or code; executed slices remain', inputSchema: { type: 'object', properties: { id: { type: 'number' }, code: { type: 'string' } } } },
+  { name: 'get_technical_indicators', description: 'DEMO technical indicators (RSI14, SMA20/50, EMA12/26, MACD, trend) from public/seed candles for symbol + interval; not financial advice', inputSchema: { type: 'object', properties: { symbol: { type: 'string' }, interval: { type: 'string' }, limit: { type: 'number' } } } },
+  { name: 'estimate_trade_cost', description: 'DEMO trade-cost estimate: walk the order book for amountUsdt (side buy/sell, feePct default 0.1) returning avg price, slippage, fee and unfilled remainder; places no order', inputSchema: { type: 'object', properties: { symbol: { type: 'string' }, side: { type: 'string', enum: ['buy', 'sell'] }, amountUsdt: { type: 'number' }, feePct: { type: 'number' } }, required: ['amountUsdt'] } },
+  { name: 'plan_exit_levels', description: 'DEMO exit-ladder calculator: entryPrice, quantity, side long/short, stopPct and targetPcts give stop price, max loss and per-level take-profit price/quantity/PnL; places no orders', inputSchema: { type: 'object', properties: { entryPrice: { type: 'number' }, quantity: { type: 'number' }, side: { type: 'string', enum: ['long', 'short'] }, stopPct: { type: 'number' }, targetPcts: { type: 'array', items: { type: 'number' } } }, required: ['entryPrice', 'quantity'] } }
 ];
 const ADMIN_TOOLS = new Set(['create_order', 'cancel_order', 'deposit_demo', 'withdraw_demo', 'update_site_content',
   'open_futures_position', 'close_futures_position', 'stake_earn', 'unstake_earn', 'place_p2p_order',
@@ -778,6 +781,25 @@ module.exports = async (req, res) => {
       }
       case 'cancel_algo_order':
         result = await withExtras(await B.cancelAlgoOrder(db, idOrCode()));
+        break;
+      case 'get_technical_indicators': {
+        const data = await B.getMarkets();
+        const k = await B.getKlines(args.symbol || 'BTCUSDT', args.interval || '1h',
+          Math.min(500, Math.max(60, parseInt(args.limit, 10) || 100)), data.markets);
+        result = { demo: true, disclaimer: B.DISCLAIMER, symbol: k.symbol, interval: k.interval,
+          source: k.source, indicators: B.technicalIndicators(k.candles, args) };
+        break;
+      }
+      case 'estimate_trade_cost': {
+        reqArg('amountUsdt');
+        const data = await B.getMarkets();
+        const book = await B.getOrderbook(args.symbol || 'BTCUSDT', data.markets, 50);
+        result = { demo: true, disclaimer: B.DISCLAIMER, estimate: B.estimateTradeCost(book, args) };
+        break;
+      }
+      case 'plan_exit_levels':
+        reqArg('entryPrice'); reqArg('quantity');
+        result = { demo: true, disclaimer: B.DISCLAIMER, exitPlan: B.planExitLevels(args) };
         break;
     }
     await B.logApi(db, 'POST', '/api/mcp', name, 200, '');

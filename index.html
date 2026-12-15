@@ -1144,6 +1144,40 @@
       <button class="yellow-btn wide" type="submit" data-i18n="createAlgo">Create TWAP (DEMO)</button>
       <div id="algoList" class="mini-list"></div>
     </form>
+    <div class="two-grid">
+      <form class="panel" id="indicatorsForm"><h3 data-i18n="indicatorsTitle">Technical indicators (DEMO)</h3>
+        <label class="field"><span data-i18n="symbol">Symbol</span>
+          <select id="indSymbol"><option>BTCUSDT</option><option>ETHUSDT</option><option>BNBUSDT</option><option>SOLUSDT</option></select></label>
+        <label class="field"><span data-i18n="interval">Interval</span>
+          <select id="indInterval"><option>15m</option><option selected>1h</option><option>4h</option><option>1d</option></select></label>
+        <button class="yellow-btn wide" type="submit" data-i18n="runIndicators">Show indicators (DEMO)</button>
+        <div id="indicatorsResult" class="mini-list"></div>
+      </form>
+      <form class="panel" id="tradeCostForm"><h3 data-i18n="tradeCostTitle">Trade-cost estimate (DEMO)</h3>
+        <label class="field"><span data-i18n="symbol">Symbol</span>
+          <select id="tcSymbol"><option>BTCUSDT</option><option>ETHUSDT</option><option>BNBUSDT</option><option>SOLUSDT</option></select></label>
+        <label class="field"><span data-i18n="side">Side</span>
+          <select id="tcSide"><option value="buy">Buy</option><option value="sell">Sell</option></select></label>
+        <label class="field"><span data-i18n="totalUsdt">Total (USDT)</span>
+          <input id="tcAmount" type="number" min="0" step="any" value="1000" required></label>
+        <button class="yellow-btn wide" type="submit" data-i18n="runTradeCost">Estimate cost (DEMO, no order)</button>
+        <div id="tradeCostResult" class="mini-list"></div>
+      </form>
+    </div>
+    <form class="panel" id="exitPlanForm"><h3 data-i18n="exitPlanTitle">Exit ladder plan (DEMO)</h3>
+      <div class="two-grid">
+        <label class="field"><span data-i18n="entryPrice">Entry price (USDT)</span>
+          <input id="exitEntry" type="number" min="0" step="any" required></label>
+        <label class="field"><span data-i18n="quantity">Quantity</span>
+          <input id="exitQty" type="number" min="0" step="any" value="0.1" required></label>
+        <label class="field"><span data-i18n="stopPct">Stop loss %</span>
+          <input id="exitStop" type="number" min="0" max="99" step="any" value="5" required></label>
+        <label class="field"><span data-i18n="targetPcts">Take-profit % (comma list)</span>
+          <input id="exitTargets" type="text" value="5,10,20" required></label>
+      </div>
+      <button class="yellow-btn wide" type="submit" data-i18n="runExitPlan">Plan exits (DEMO, no orders)</button>
+      <div id="exitPlanResult" class="mini-list"></div>
+    </form>
   </section>
 
   <section id="view-admin" class="view">

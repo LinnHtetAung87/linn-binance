@@ -3935,6 +3935,71 @@ async function cancelAlgoOrder(db, idOrCode) {
     note: 'DEMO TWAP cancelled; executed slices stay in the fictional wallet, remaining slices will not run.' };
 }
 
+// ---- Audit 4: indicators / trade-cost / exit ladder (DEMO, read-only calculators) ----
+function smaOf(vals,n){ if(vals.length<n) return null; const s=vals.slice(-n); return round(s.reduce((a,b)=>a+b,0)/n,6); }
+function emaOf(vals,n){ if(!vals.length) return null; const k=2/(n+1); let e=vals[0];
+  for(let i=1;i<vals.length;i++) e=vals[i]*k+e*(1-k); return round(e,6); }
+function technicalIndicators(candles, input){
+  input=input||{};
+  const closes=(candles||[]).map(c=>Number(c&&c.close)).filter(v=>v>0);
+  if(closes.length<15) throw httpError('Not enough candles for indicators (need 15+)',409);
+  let gains=0,losses=0; const period=14, start=closes.length-period;
+  for(let i=start;i<closes.length;i++){ const d=closes[i]-closes[i-1];
+    if(d>0) gains+=d; else losses-=d; }
+  const rsi=losses===0?100:round(100-100/(1+(gains/period)/(losses/period)),2);
+  const sma20=smaOf(closes,20), sma50=smaOf(closes,50);
+  const ema12=emaOf(closes,12), ema26=emaOf(closes,26);
+  const macd=(ema12!=null&&ema26!=null)?round(ema12-ema26,6):null;
+  const last=closes[closes.length-1];
+  const trend=sma20==null?'unknown (demo)':last>sma20&&(!sma50||sma20>=sma50)?'uptrend (demo)':
+    last<sma20&&(!sma50||sma20<=sma50)?'downtrend (demo)':'sideways (demo)';
+  return { demo:true, candles:closes.length, lastClose:last, rsi14:rsi,
+    rsiZone:rsi>=70?'overbought (demo)':rsi<=30?'oversold (demo)':'neutral (demo)',
+    sma20, sma50, ema12, ema26, macd, trend,
+    note:'DEMO indicators from public/seed candles. Not financial advice; no orders placed.' };
+}
+function estimateTradeCost(book, input){
+  input=input||{};
+  const side=String(input.side||'buy').toLowerCase()==='sell'?'sell':'buy';
+  const amountUsdt=Number(input.amountUsdt!=null?input.amountUsdt:input.amount);
+  const feePct=input.feePct!=null?Math.min(5,Math.max(0,Number(input.feePct)||0)):0.1;
+  if(!(amountUsdt>0)) throw httpError('amountUsdt must be positive');
+  const levels=(side==='buy'?(book&&book.asks):(book&&book.bids))||[];
+  if(!levels.length||!(levels[0].price>0)) throw httpError('No order book levels available',409);
+  const best=Number(levels[0].price); let remaining=amountUsdt, qty=0, spent=0, used=0;
+  for(const lv of levels){ if(remaining<=0) break; const price=Number(lv.price), avail=Number(lv.amount)*price;
+    if(!(price>0)||!(avail>0)) continue; const take=Math.min(remaining,avail);
+    qty+=take/price; spent+=take; remaining-=take; used++; }
+  const filled=amountUsdt-remaining, avg=qty?spent/qty:best;
+  const slippagePct=best?Math.abs(avg-best)/best*100:0, fee=filled*feePct/100;
+  return { demo:true, side, symbol:(book&&book.symbol)||null, requestedUsdt:round(amountUsdt,2),
+    filledUsdt:round(filled,2), unfilledUsdt:round(remaining,2), quantity:round(qty,8),
+    bestPrice:best, avgPrice:round(avg,6), slippagePct:round(slippagePct,4),
+    feePct, estimatedFeeUsdt:round(fee,4), totalCostUsdt:round(filled+fee,2), levelsUsed:used,
+    note:'DEMO estimate walking the public/simulated order book. No order placed.' };
+}
+function planExitLevels(input){
+  input=input||{};
+  const entry=Number(input.entryPrice!=null?input.entryPrice:input.entry);
+  const quantity=Number(input.quantity);
+  const side=String(input.side||'long').toLowerCase()==='short'?'short':'long';
+  const stopPct=input.stopPct!=null?Number(input.stopPct):5;
+  let targets=Array.isArray(input.targetPcts)&&input.targetPcts.length?input.targetPcts:[5,10,20];
+  targets=targets.map(Number).filter(v=>v>0&&v<=1000).slice(0,6);
+  if(!(entry>0)||!(quantity>0)) throw httpError('entryPrice and quantity must be positive');
+  if(!(stopPct>0&&stopPct<100)||!targets.length) throw httpError('stopPct 0-100 and targetPcts positive required');
+  const dir=side==='long'?1:-1, share=round(100/targets.length,2);
+  const levels=targets.map((pct,i)=>{ const price=entry*(1+dir*pct/100);
+    const q=quantity/targets.length;
+    return { level:i+1, targetPct:pct, price:round(price,6), sellSharePct:share,
+      quantity:round(q,8), proceedsUsdt:round(price*q,2), pnlUsdt:round((price-entry)*dir*q,2) }; });
+  const stopPrice=entry*(1-dir*stopPct/100);
+  return { demo:true, side, entryPrice:entry, quantity, notionalUsdt:round(entry*quantity,2),
+    stopPct, stopPrice:round(stopPrice,6), maxLossUsdt:round(Math.abs(entry-stopPrice)*quantity,2),
+    levels, totalPnlIfAllHitUsdt:round(levels.reduce((s,l)=>s+l.pnlUsdt,0),2),
+    note:'DEMO exit ladder calculator only. No orders placed.' };
+}
+
 // ---- Combined extras ----
 async function getExtras(db, markets) {
   if (db) await ensureDb(db);
@@ -4030,5 +4095,6 @@ module.exports = {
   portfolioAllocation, planRebalance, listTradeJournal, addJournalEntry, updateJournalEntry,
   listDcaPlans, createDcaPlan, updateDcaPlan, runDcaPlan,
   marketScreener, correlationMatrix, portfolioStressTest,
-  listAlgoOrders, createAlgoOrder, runAlgoSlice, cancelAlgoOrder
+  listAlgoOrders, createAlgoOrder, runAlgoSlice, cancelAlgoOrder,
+  technicalIndicators, estimateTradeCost, planExitLevels
 };
