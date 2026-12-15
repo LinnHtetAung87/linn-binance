@@ -41,6 +41,16 @@
       <button type="button" data-nav="apikeys" data-i18n="navApikeys">API Keys</button>
       <button type="button" data-nav="subaccounts" data-i18n="navSubaccounts">Sub-Accounts</button>
       <button type="button" data-nav="tax" data-i18n="navTax">Tax</button>
+      <button type="button" data-nav="advbots" data-i18n="navAdvbots">Adv Bots</button>
+      <button type="button" data-nav="futuresgrid" data-i18n="navFuturesgrid">Futures Grid</button>
+      <button type="button" data-nav="dual" data-i18n="navDual">Dual Invest</button>
+      <button type="button" data-nav="sharkfin" data-i18n="navSharkfin">Shark Fin</button>
+      <button type="button" data-nav="mining" data-i18n="navMining">Mining</button>
+      <button type="button" data-nav="otc" data-i18n="navOtc">OTC</button>
+      <button type="button" data-nav="giftcards" data-i18n="navGiftcards">Gift Cards</button>
+      <button type="button" data-nav="redpackets" data-i18n="navRedpackets">Red Packets</button>
+      <button type="button" data-nav="square" data-i18n="navSquare">Square</button>
+      <button type="button" data-nav="announcements"><span data-i18n="navAnnouncements">Announcements</span><span id="annUnreadBadge" class="nav-badge hidden">0</span></button>
       <button type="button" data-nav="admin" data-i18n="navAdmin">Admin</button>
     </nav>
     <div class="header-actions">
@@ -776,6 +786,236 @@
       </table>
       <p id="taxEmpty" class="empty hidden" data-i18n="noTaxRecords">No demo tax records yet.</p>
     </div>
+  </section>
+
+  <section id="view-advbots" class="view">
+    <div class="section-head"><h2 data-i18n="advbotsTitle">Advanced Bots (DEMO)</h2><span class="demo-badge" data-i18n="demoBadge">DEMO · FICTIONAL</span></div>
+    <p class="muted small" data-i18n="demoOnlyNote">DEMO only</p>
+    <div class="two-grid">
+      <form class="panel" id="advGridForm">
+        <h3 data-i18n="spotGrid">Advanced spot grid</h3>
+        <label class="field"><span data-i18n="symbol">Symbol</span><select id="advGridSymbol"></select></label>
+        <label class="field"><span data-i18n="lowerPrice">Lower price (USDT)</span>
+          <input id="advLower" type="number" min="0" step="any" inputmode="decimal" required></label>
+        <label class="field"><span data-i18n="upperPrice">Upper price (USDT)</span>
+          <input id="advUpper" type="number" min="0" step="any" inputmode="decimal" required></label>
+        <label class="field"><span data-i18n="gridCount">Number of grids</span>
+          <input id="advGrids" type="number" min="2" step="1" value="25" required></label>
+        <label class="field"><span data-i18n="investment">Investment (USDT)</span>
+          <input id="advInvestment" type="number" min="0" step="any" inputmode="decimal" required placeholder="1000"></label>
+        <button class="yellow-btn wide" type="submit" data-i18n="createAdvBot">Create advanced bot (DEMO)</button>
+      </form>
+      <form class="panel" id="advDcaForm">
+        <h3 data-i18n="dcaBot">DCA bot</h3>
+        <label class="field"><span data-i18n="symbol">Symbol</span><select id="advDcaSymbol"></select></label>
+        <label class="field"><span data-i18n="dcaAmount">Amount per buy (USDT)</span>
+          <input id="advDcaAmount" type="number" min="0" step="any" inputmode="decimal" required placeholder="50"></label>
+        <label class="field"><span data-i18n="intervalHours">Interval (hours)</span>
+          <input id="advDcaInterval" type="number" min="1" step="1" value="24" required></label>
+        <label class="field"><span data-i18n="investment">Investment (USDT)</span>
+          <input id="advDcaInvestment" type="number" min="0" step="any" inputmode="decimal" required placeholder="500"></label>
+        <button class="yellow-btn wide" type="submit" data-i18n="createAdvBot">Create advanced bot (DEMO)</button>
+      </form>
+    </div>
+    <div class="panel">
+      <h3 data-i18n="backtest">Backtest (DEMO)</h3>
+      <div class="two-grid">
+        <div>
+          <label class="field"><span data-i18n="symbol">Symbol</span><select id="btSymbol"></select></label>
+          <label class="field"><span data-i18n="lowerPrice">Lower price (USDT)</span>
+            <input id="btLower" type="number" min="0" step="any" inputmode="decimal"></label>
+          <label class="field"><span data-i18n="upperPrice">Upper price (USDT)</span>
+            <input id="btUpper" type="number" min="0" step="any" inputmode="decimal"></label>
+          <label class="field"><span data-i18n="gridCount">Number of grids</span>
+            <input id="btGrids" type="number" min="2" step="1" value="25"></label>
+          <label class="field"><span data-i18n="investment">Investment (USDT)</span>
+            <input id="btInvestment" type="number" min="0" step="any" inputmode="decimal" value="1000"></label>
+          <label class="field"><span data-i18n="backtestDays">Backtest days</span>
+            <input id="btDays" type="number" min="1" step="1" value="30"></label>
+          <button type="button" id="btRunBtn" class="yellow-btn wide" data-i18n="runBacktest">Run backtest</button>
+        </div>
+        <div>
+          <div id="btResult" class="mini-list"></div>
+          <canvas id="btCanvas" class="bt-canvas" height="160" aria-label="Backtest equity curve"></canvas>
+          <p class="small muted" data-i18n="equityCurve">Equity curve (demo)</p>
+        </div>
+      </div>
+    </div>
+    <div class="panel"><h3 data-i18n="myAdvBots">My advanced bots</h3><div id="advBotList" class="mini-list"></div></div>
+  </section>
+
+  <section id="view-futuresgrid" class="view">
+    <div class="section-head"><h2 data-i18n="futuresgridTitle">Futures Grid (DEMO)</h2><span class="demo-badge" data-i18n="demoBadge">DEMO · FICTIONAL</span></div>
+    <p class="muted small" data-i18n="demoOnlyNote">DEMO only</p>
+    <div class="two-grid">
+      <form class="panel" id="fgForm">
+        <h3 data-i18n="createFuturesGrid">Create futures grid (DEMO)</h3>
+        <label class="field"><span data-i18n="symbol">Symbol</span><select id="fgSymbol"></select></label>
+        <label class="field"><span data-i18n="direction">Direction</span>
+          <select id="fgDirection">
+            <option value="long" data-i18n="long">Long</option>
+            <option value="short" data-i18n="short">Short</option>
+            <option value="neutral" selected data-i18n="neutral">Neutral</option>
+          </select></label>
+        <label class="field"><span><span data-i18n="leverage">Leverage</span>: <strong id="fgLevVal">5x</strong></span>
+          <input id="fgLeverage" type="range" min="1" max="50" step="1" value="5"></label>
+        <label class="field"><span data-i18n="lowerPrice">Lower price (USDT)</span>
+          <input id="fgLower" type="number" min="0" step="any" inputmode="decimal" required></label>
+        <label class="field"><span data-i18n="upperPrice">Upper price (USDT)</span>
+          <input id="fgUpper" type="number" min="0" step="any" inputmode="decimal" required></label>
+        <label class="field"><span data-i18n="gridCount">Number of grids</span>
+          <input id="fgGrids" type="number" min="2" step="1" value="20" required></label>
+        <label class="field"><span data-i18n="investment">Investment (USDT)</span>
+          <input id="fgInvestment" type="number" min="0" step="any" inputmode="decimal" required placeholder="800"></label>
+        <p class="small muted" id="fgAvail"></p>
+        <button class="yellow-btn wide" type="submit" data-i18n="createFuturesGrid">Create futures grid (DEMO)</button>
+      </form>
+      <div class="panel"><h3 data-i18n="myFuturesGrids">My futures grids</h3><div id="fgList" class="mini-list"></div></div>
+    </div>
+  </section>
+
+  <section id="view-dual" class="view">
+    <div class="section-head"><h2 data-i18n="dualTitle">Dual Investment (DEMO)</h2><span class="demo-badge" data-i18n="demoBadge">DEMO · FICTIONAL</span></div>
+    <p class="muted small" data-i18n="demoOnlyNote">DEMO only</p>
+    <h3 data-i18n="dualProducts">Dual investment products</h3>
+    <div id="dualProducts" class="card-grid"></div>
+    <div class="panel" style="margin-top:16px"><h3 data-i18n="myDualSubs">My dual subscriptions</h3>
+      <div id="dualSubs" class="mini-list"></div></div>
+  </section>
+
+  <section id="view-sharkfin" class="view">
+    <div class="section-head"><h2 data-i18n="sharkfinTitle">Shark Fin (DEMO)</h2><span class="demo-badge" data-i18n="demoBadge">DEMO · FICTIONAL</span></div>
+    <p class="muted small" data-i18n="demoOnlyNote">DEMO only</p>
+    <h3 data-i18n="sharkProducts">Shark fin products</h3>
+    <div id="sharkProducts" class="card-grid"></div>
+    <div class="panel" style="margin-top:16px"><h3 data-i18n="mySharkSubs">My shark fin subscriptions</h3>
+      <div id="sharkSubs" class="mini-list"></div></div>
+  </section>
+
+  <section id="view-mining" class="view">
+    <div class="section-head"><h2 data-i18n="miningTitle">Mining Pool (DEMO)</h2><span class="demo-badge" data-i18n="demoBadge">DEMO · FICTIONAL</span></div>
+    <p class="muted small" data-i18n="demoOnlyNote">DEMO only</p>
+    <div id="miningStats" class="mini-stats"></div>
+    <div class="panel"><h3 data-i18n="poolStats">Pool stats</h3><div id="miningPool" class="mini-list"></div>
+      <button type="button" id="miningClaimBtn" class="yellow-btn" style="margin-top:12px" data-i18n="claimEarnings">Claim earnings (DEMO)</button></div>
+    <div class="two-grid">
+      <form class="panel" id="minerForm">
+        <h3 data-i18n="addWorker">Add worker (DEMO)</h3>
+        <label class="field"><span data-i18n="workerName">Worker name</span>
+          <input id="minerName" type="text" placeholder="rig-03"></label>
+        <label class="field"><span data-i18n="coin">Coin</span>
+          <select id="minerCoin"><option value="BTC">BTC</option><option value="ETH">ETH</option>
+          <option value="LTC">LTC</option><option value="DOGE">DOGE</option></select></label>
+        <label class="field"><span><span data-i18n="hashrate">Hashrate</span> (TH/s)</span>
+          <input id="minerHashrate" type="number" min="0" step="any" inputmode="decimal" required placeholder="100"></label>
+        <button class="yellow-btn wide" type="submit" data-i18n="addWorker">Add worker (DEMO)</button>
+      </form>
+      <div class="panel"><h3 data-i18n="workers">Workers</h3><div id="miningWorkers" class="mini-list"></div></div>
+    </div>
+  </section>
+
+  <section id="view-otc" class="view">
+    <div class="section-head"><h2 data-i18n="otcTitle">OTC Desk (DEMO)</h2><span class="demo-badge" data-i18n="demoBadge">DEMO · FICTIONAL</span></div>
+    <p class="muted small" data-i18n="demoOnlyNote">DEMO only</p>
+    <div class="two-grid">
+      <form class="panel" id="otcForm">
+        <h3 data-i18n="requestQuote">Request quote (DEMO)</h3>
+        <label class="field"><span data-i18n="pair">Pair</span><select id="otcPair"></select></label>
+        <label class="field"><span data-i18n="side">Side</span>
+          <select id="otcSide">
+            <option value="buy" data-i18n="buy">Buy</option>
+            <option value="sell" data-i18n="sell">Sell</option>
+          </select></label>
+        <label class="field"><span data-i18n="amount">Amount</span>
+          <input id="otcAmount" type="number" min="0" step="any" inputmode="decimal" required placeholder="0.05"></label>
+        <button class="yellow-btn wide" type="submit" data-i18n="requestQuote">Request quote (DEMO)</button>
+      </form>
+      <div class="panel">
+        <h3 data-i18n="otcQuote">OTC quote</h3>
+        <div id="otcQuoteBox" class="mini-list"></div>
+        <button type="button" id="otcAcceptBtn" class="yellow-btn wide hidden" style="margin-top:12px" data-i18n="acceptQuote">Accept quote (DEMO)</button>
+      </div>
+    </div>
+    <div class="panel"><h3 data-i18n="otcHistory">OTC quote history</h3><div id="otcHistory" class="mini-list"></div></div>
+  </section>
+
+  <section id="view-giftcards" class="view">
+    <div class="section-head"><h2 data-i18n="giftcardsTitle">Gift Cards (DEMO)</h2><span class="demo-badge" data-i18n="demoBadge">DEMO · FICTIONAL</span></div>
+    <p class="muted small" data-i18n="demoOnlyNote">DEMO only</p>
+    <div class="two-grid">
+      <form class="panel" id="giftBuyForm">
+        <h3 data-i18n="buyGiftCard">Buy gift card (DEMO)</h3>
+        <label class="field"><span data-i18n="giftAmount">Gift card amount (USDT)</span>
+          <input id="giftAmount" type="number" min="0" step="any" inputmode="decimal" required placeholder="25"></label>
+        <label class="field"><span data-i18n="theme">Theme</span>
+          <select id="giftTheme">
+            <option value="gold" data-i18n="themeGold">Gold</option>
+            <option value="birthday" data-i18n="themeBirthday">Birthday</option>
+            <option value="thankYou" data-i18n="themeThankYou">Thank you</option>
+            <option value="festival" data-i18n="themeFestival">Festival</option>
+          </select></label>
+        <div id="giftCodeResult" class="demo-address hidden"></div>
+        <button class="yellow-btn wide" type="submit" data-i18n="buyGiftCard">Buy gift card (DEMO)</button>
+      </form>
+      <form class="panel" id="giftRedeemForm">
+        <h3 data-i18n="redeem">Redeem (DEMO)</h3>
+        <label class="field"><span data-i18n="redeemCode">Gift card code</span>
+          <input id="giftRedeemCode" type="text" required placeholder="DEMO-GIFT-…"></label>
+        <button class="ghost-btn wide" type="submit" data-i18n="redeem">Redeem (DEMO)</button>
+      </form>
+    </div>
+    <h3 data-i18n="myGiftCards">My gift cards</h3>
+    <div id="giftList" class="card-grid"></div>
+  </section>
+
+  <section id="view-redpackets" class="view">
+    <div class="section-head"><h2 data-i18n="redpacketsTitle">Red Packets (DEMO)</h2><span class="demo-badge" data-i18n="demoBadge">DEMO · FICTIONAL</span></div>
+    <p class="muted small" data-i18n="demoOnlyNote">DEMO only</p>
+    <div class="two-grid">
+      <form class="panel" id="redForm">
+        <h3 data-i18n="createRedPacket">Create red packet (DEMO)</h3>
+        <label class="field"><span data-i18n="totalAmount">Total amount (USDT)</span>
+          <input id="redTotal" type="number" min="0" step="any" inputmode="decimal" required placeholder="100"></label>
+        <label class="field"><span data-i18n="packetCount">Number of packets</span>
+          <input id="redCount" type="number" min="1" step="1" value="10" required></label>
+        <label class="field"><span data-i18n="message">Message</span>
+          <input id="redMessage" type="text" data-i18n-ph="packetMessageHint" placeholder="e.g. Good luck! (DEMO)"></label>
+        <button class="yellow-btn wide" type="submit" data-i18n="createRedPacket">Create red packet (DEMO)</button>
+      </form>
+      <div>
+        <h3 data-i18n="myRedPackets">Red packets</h3>
+        <div id="redList" class="card-grid"></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="view-square" class="view">
+    <div class="section-head"><h2 data-i18n="squareTitle">Square (DEMO)</h2><span class="demo-badge" data-i18n="demoBadge">DEMO · FICTIONAL</span></div>
+    <p class="muted small" data-i18n="demoOnlyNote">DEMO only</p>
+    <form class="panel" id="squareForm">
+      <h3 data-i18n="createPost">Create post (DEMO)</h3>
+      <label class="field"><span data-i18n="message">Message</span>
+        <textarea id="squareText" rows="3" required data-i18n-ph="postPlaceholder" placeholder="Share a demo market idea…"></textarea></label>
+      <button class="yellow-btn" type="submit" data-i18n="post">Post</button>
+    </form>
+    <h3 data-i18n="squareFeed">Square feed</h3>
+    <div id="squareFeed" class="square-feed"></div>
+  </section>
+
+  <section id="view-announcements" class="view">
+    <div class="section-head"><h2 data-i18n="announcementsTitle">Announcements (DEMO)</h2><span class="demo-badge" data-i18n="demoBadge">DEMO · FICTIONAL</span></div>
+    <p class="muted small" data-i18n="demoOnlyNote">DEMO only</p>
+    <div class="head-tools" style="margin-bottom:14px">
+      <label class="field" style="margin:0"><span data-i18n="annCategory">Category</span>
+        <select id="annCategory">
+          <option value="all" data-i18n="all">All</option>
+          <option value="listing" data-i18n="catListing">Listing</option>
+          <option value="maintenance" data-i18n="catMaintenance">Maintenance</option>
+          <option value="promotion" data-i18n="catPromotion">Promotion</option>
+          <option value="system" data-i18n="catSystem">System</option>
+        </select></label>
+    </div>
+    <div id="annList"></div>
   </section>
 
   <section id="view-admin" class="view">

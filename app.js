@@ -96,7 +96,7 @@ en:{navMarkets:'Markets',navTrade:'Trade',navPortfolio:'Portfolio',navHistory:'H
  unfollowed:'Unfollowed (demo)',botCreated:'Demo bot created',botStopped:'Demo bot stopped',
  referralInvited:'Demo referral invited (+10 USDT)',codeSet:'Referral code updated',
  fearGreed:'Fear & Greed Index',unavailable:'Unavailable',binanceLive:'Binance live prices · trading DEMO',
- coinGeckoSource:'CoinGecko prices · trading DEMO',orderBookSource:'Order book source',navOptions:"Options",navMargin:"Margin",navLoans:"Loans",navPay:"Pay",navWeb3:"Web3",navAcademy:"Academy",navVip:"VIP",navApikeys:"API Keys",navSubaccounts:"Sub-Accounts",navTax:"Tax",optionsTitle:"Options (DEMO)",marginTitle:"Margin (DEMO)",loansTitle:"Crypto Loans (DEMO)",payTitle:"Linn Pay (DEMO)",web3Title:"Web3 Wallet (DEMO)",academyTitle:"Academy (DEMO)",vipTitle:"VIP Program (DEMO)",apikeysTitle:"API Keys (DEMO)",subaccountsTitle:"Sub-Accounts (DEMO)",taxTitle:"Tax Report (DEMO)",call:"Call",put:"Put",strike:"Strike (USDT)",expiry:"Expiry",premium:"Premium (USDT)",contracts:"Contracts",buyOption:"Buy demo option",optionChain:"Option chain (DEMO)",optionPositions:"My option positions",noOptions:"No demo options yet.",settle:"Settle",breakeven:"Breakeven",maxLoss:"Max loss",payoff:"Payoff",spotPrice:"Spot price",expiryDays:"Expiry (days)",impliedVol:"IV",delta:"Delta",underlying:"Underlying",optionBought:"Demo option bought",optionSettled:"Demo option settled",totalPremium:"Total premium",optionsNote:"Demo options settle at intrinsic value against the current demo spot price. Pick a chain row to fill the form.",days:"days",settled:"SETTLED",repaid:"REPAID",revoked:"REVOKED",frozen:"FROZEN",marginBorrowed:"Borrowed (USDT)",openMargin:"Open demo margin position",closeMargin:"Close",marginPositions:"Margin positions",noMarginPositions:"No demo margin positions yet.",borrowAmount:"Borrow amount",interestRate:"Interest rate",marginOpened:"Demo margin position opened",marginClosed:"Demo margin position closed",marginNote:"Demo margin borrows USDT at a simulated rate. Closing repays the borrow plus simulated interest.",collateral:"Collateral",collateralAmount:"Collateral amount",borrowAsset:"Borrow asset",borrow:"Borrow",borrowLoan:"Borrow (demo)",repay:"Repay",loanTerm:"Term (days)",outstanding:"Outstanding",ltv:"LTV",maxBorrow:"Max borrow",liquidationLtv:"Liquidation LTV",apr:"APR",myLoans:"My loans",noLoans:"No demo loans yet.",loanBorrowed:"Demo loan borrowed",loanRepaid:"Demo loan repaid",healthFactor:"Health factor",ltvTooHigh:"LTV too high — maximum is",loanNote:"Demo loans: collateral is locked in this simulation and returned when the loan is fully repaid.",payMerchant:"Pay a merchant (demo)",merchantName:"Merchant name",merchantHint:"e.g. Linn Coffee (DEMO)",payNow:"Pay now (DEMO)",payCard:"Demo card",cardFrozen:"Card frozen",freezeCard:"Freeze card",unfreezeCard:"Unfreeze card",dailyLimit:"Daily limit (USDT)",onlineLimit:"Online limit (USDT)",saveCard:"Save card settings",cardUpdated:"Demo card updated",paymentSent:"Demo payment sent",payTransactions:"Pay transactions",noPayTx:"No demo Pay transactions yet.",cardHolder:"Card holder",note:"Note",noteHint:"Demo payment",spentToday:"Spent today",overDailyLimit:"Amount is over the daily card limit",web3Addresses:"Your demo addresses",web3Send:"Send (simulated)",web3Receive:"Receive (simulated)",recipientAddress:"Recipient address (demo)",send:"Send",receive:"Receive",dapps:"Demo dApps",connectDemo:"Connect (DEMO)",web3Tx:"Web3 transactions",noWeb3Tx:"No demo Web3 transactions yet.",receiveAmount:"Simulated receive amount",network:"Network",web3Sent:"Demo Web3 send done",web3Received:"Demo Web3 receive done",web3Note:"Demo addresses only — never send real crypto to them. Send and receive are simulated.",lessons:"Lessons",quiz:"Quiz",submitAnswer:"Submit answer",reward:"Reward",points:"Points",completedLessons:"Completed lessons",totalRewards:"Total rewards",quizCorrect:"Correct! Demo reward credited",quizWrong:"Wrong answer — try again",alreadyCompleted:"Lesson already completed",minutes:"min",level:"Level",chooseAnswer:"Choose an answer first",academyNote:"Learn, answer the quiz, earn demo USDT rewards. Education only, not financial advice.",vipTier:"Tier",currentTier:"Current tier",nextTier:"Next tier",volume30d:"30d volume (USDT)",feeDiscount:"Fee discount",makerFee:"Maker fee",takerFee:"Taker fee",benefits:"Benefits",progressToNext:"Progress to",highestTier:"You are at the highest demo VIP tier.",apiKeys:"Your API keys",createApiKey:"Create demo API key",keyName:"Key name",keyNameHint:"e.g. My dashboard",permissions:"Permissions",readPerm:"Read",tradePerm:"Trade (demo)",revoke:"Revoke",secretOnce:"Your new secret (shown once)",secretWarning:"Copy it now. For your safety it will not be shown again and is not stored in this browser.",apiKeyCreated:"Demo API key created",apiKeyRevoked:"Demo API key revoked",noApiKeys:"No demo API keys yet.",createdAt:"Created",lastUsed:"Last used",neverUsed:"Never",dismiss:"Dismiss",apiKeysNote:"Demo keys only — they cannot trade real funds. The secret is shown once when a key is created.",subAccounts:"Your sub-accounts",createSubAccount:"Create sub-account (demo)",subName:"Sub-account name",subEmail:"Email (optional, demo)",transfer:"Transfer (demo)",fromAccount:"From account",toAccount:"To account",mainAccount:"Main account",noSubAccounts:"No demo sub-accounts yet.",subCreated:"Demo sub-account created",transferDone:"Demo transfer done",sameAccount:"Choose two different accounts",taxSummary:"Tax summary",taxYear:"Tax year",totalProceeds:"Total proceeds (USDT)",totalCost:"Total cost (USDT)",realizedGain:"Realized gain / loss (USDT)",totalFees:"Total fees (USDT)",downloadCsv:"Download CSV report",taxRecords:"Tax records",noTaxRecords:"No demo tax records yet.",taxNote:"Demo summary from your paper trades. Not tax advice — check your local rules.",costBasis:"Cost basis (USDT)",gainLoss:"Gain / loss (USDT)",proceeds:"Proceeds (USDT)",binanceMirror:"Binance public mirror (data-api.binance.vision) · trading DEMO"},
+ coinGeckoSource:'CoinGecko prices · trading DEMO',orderBookSource:'Order book source',navOptions:"Options",navMargin:"Margin",navLoans:"Loans",navPay:"Pay",navWeb3:"Web3",navAcademy:"Academy",navVip:"VIP",navApikeys:"API Keys",navSubaccounts:"Sub-Accounts",navTax:"Tax",optionsTitle:"Options (DEMO)",marginTitle:"Margin (DEMO)",loansTitle:"Crypto Loans (DEMO)",payTitle:"Linn Pay (DEMO)",web3Title:"Web3 Wallet (DEMO)",academyTitle:"Academy (DEMO)",vipTitle:"VIP Program (DEMO)",apikeysTitle:"API Keys (DEMO)",subaccountsTitle:"Sub-Accounts (DEMO)",taxTitle:"Tax Report (DEMO)",call:"Call",put:"Put",strike:"Strike (USDT)",expiry:"Expiry",premium:"Premium (USDT)",contracts:"Contracts",buyOption:"Buy demo option",optionChain:"Option chain (DEMO)",optionPositions:"My option positions",noOptions:"No demo options yet.",settle:"Settle",breakeven:"Breakeven",maxLoss:"Max loss",payoff:"Payoff",spotPrice:"Spot price",expiryDays:"Expiry (days)",impliedVol:"IV",delta:"Delta",underlying:"Underlying",optionBought:"Demo option bought",optionSettled:"Demo option settled",totalPremium:"Total premium",optionsNote:"Demo options settle at intrinsic value against the current demo spot price. Pick a chain row to fill the form.",days:"days",settled:"SETTLED",repaid:"REPAID",revoked:"REVOKED",frozen:"FROZEN",marginBorrowed:"Borrowed (USDT)",openMargin:"Open demo margin position",closeMargin:"Close",marginPositions:"Margin positions",noMarginPositions:"No demo margin positions yet.",borrowAmount:"Borrow amount",interestRate:"Interest rate",marginOpened:"Demo margin position opened",marginClosed:"Demo margin position closed",marginNote:"Demo margin borrows USDT at a simulated rate. Closing repays the borrow plus simulated interest.",collateral:"Collateral",collateralAmount:"Collateral amount",borrowAsset:"Borrow asset",borrow:"Borrow",borrowLoan:"Borrow (demo)",repay:"Repay",loanTerm:"Term (days)",outstanding:"Outstanding",ltv:"LTV",maxBorrow:"Max borrow",liquidationLtv:"Liquidation LTV",apr:"APR",myLoans:"My loans",noLoans:"No demo loans yet.",loanBorrowed:"Demo loan borrowed",loanRepaid:"Demo loan repaid",healthFactor:"Health factor",ltvTooHigh:"LTV too high — maximum is",loanNote:"Demo loans: collateral is locked in this simulation and returned when the loan is fully repaid.",payMerchant:"Pay a merchant (demo)",merchantName:"Merchant name",merchantHint:"e.g. Linn Coffee (DEMO)",payNow:"Pay now (DEMO)",payCard:"Demo card",cardFrozen:"Card frozen",freezeCard:"Freeze card",unfreezeCard:"Unfreeze card",dailyLimit:"Daily limit (USDT)",onlineLimit:"Online limit (USDT)",saveCard:"Save card settings",cardUpdated:"Demo card updated",paymentSent:"Demo payment sent",payTransactions:"Pay transactions",noPayTx:"No demo Pay transactions yet.",cardHolder:"Card holder",note:"Note",noteHint:"Demo payment",spentToday:"Spent today",overDailyLimit:"Amount is over the daily card limit",web3Addresses:"Your demo addresses",web3Send:"Send (simulated)",web3Receive:"Receive (simulated)",recipientAddress:"Recipient address (demo)",send:"Send",receive:"Receive",dapps:"Demo dApps",connectDemo:"Connect (DEMO)",web3Tx:"Web3 transactions",noWeb3Tx:"No demo Web3 transactions yet.",receiveAmount:"Simulated receive amount",network:"Network",web3Sent:"Demo Web3 send done",web3Received:"Demo Web3 receive done",web3Note:"Demo addresses only — never send real crypto to them. Send and receive are simulated.",lessons:"Lessons",quiz:"Quiz",submitAnswer:"Submit answer",reward:"Reward",points:"Points",completedLessons:"Completed lessons",totalRewards:"Total rewards",quizCorrect:"Correct! Demo reward credited",quizWrong:"Wrong answer — try again",alreadyCompleted:"Lesson already completed",minutes:"min",level:"Level",chooseAnswer:"Choose an answer first",academyNote:"Learn, answer the quiz, earn demo USDT rewards. Education only, not financial advice.",vipTier:"Tier",currentTier:"Current tier",nextTier:"Next tier",volume30d:"30d volume (USDT)",feeDiscount:"Fee discount",makerFee:"Maker fee",takerFee:"Taker fee",benefits:"Benefits",progressToNext:"Progress to",highestTier:"You are at the highest demo VIP tier.",apiKeys:"Your API keys",createApiKey:"Create demo API key",keyName:"Key name",keyNameHint:"e.g. My dashboard",permissions:"Permissions",readPerm:"Read",tradePerm:"Trade (demo)",revoke:"Revoke",secretOnce:"Your new secret (shown once)",secretWarning:"Copy it now. For your safety it will not be shown again and is not stored in this browser.",apiKeyCreated:"Demo API key created",apiKeyRevoked:"Demo API key revoked",noApiKeys:"No demo API keys yet.",createdAt:"Created",lastUsed:"Last used",neverUsed:"Never",dismiss:"Dismiss",apiKeysNote:"Demo keys only — they cannot trade real funds. The secret is shown once when a key is created.",subAccounts:"Your sub-accounts",createSubAccount:"Create sub-account (demo)",subName:"Sub-account name",subEmail:"Email (optional, demo)",transfer:"Transfer (demo)",fromAccount:"From account",toAccount:"To account",mainAccount:"Main account",noSubAccounts:"No demo sub-accounts yet.",subCreated:"Demo sub-account created",transferDone:"Demo transfer done",sameAccount:"Choose two different accounts",taxSummary:"Tax summary",taxYear:"Tax year",totalProceeds:"Total proceeds (USDT)",totalCost:"Total cost (USDT)",realizedGain:"Realized gain / loss (USDT)",totalFees:"Total fees (USDT)",downloadCsv:"Download CSV report",taxRecords:"Tax records",noTaxRecords:"No demo tax records yet.",taxNote:"Demo summary from your paper trades. Not tax advice — check your local rules.",costBasis:"Cost basis (USDT)",gainLoss:"Gain / loss (USDT)",proceeds:"Proceeds (USDT)",binanceMirror:"Binance public mirror (data-api.binance.vision) · trading DEMO",navAdvbots:'Adv Bots',navFuturesgrid:'Futures Grid',navDual:'Dual Invest',navSharkfin:'Shark Fin',navMining:'Mining',navOtc:'OTC',navGiftcards:'Gift Cards',navRedpackets:'Red Packets',navSquare:'Square',navAnnouncements:'Announcements',advbotsTitle:'Advanced Bots (DEMO)',futuresgridTitle:'Futures Grid (DEMO)',dualTitle:'Dual Investment (DEMO)',sharkfinTitle:'Shark Fin (DEMO)',miningTitle:'Mining Pool (DEMO)',otcTitle:'OTC Desk (DEMO)',giftcardsTitle:'Gift Cards (DEMO)',redpacketsTitle:'Red Packets (DEMO)',squareTitle:'Square (DEMO)',announcementsTitle:'Announcements (DEMO)',spotGrid:'Advanced spot grid',lowerPrice:'Lower price (USDT)',upperPrice:'Upper price (USDT)',gridCount:'Number of grids',createAdvBot:'Create advanced bot (DEMO)',dcaAmount:'Amount per buy (USDT)',myAdvBots:'My advanced bots',noAdvBots:'No advanced bots yet.',advBotCreated:'Advanced demo bot created',advBotStopped:'Advanced demo bot stopped',backtest:'Backtest (DEMO)',runBacktest:'Run backtest',backtestDays:'Backtest days',returnPct:'Return %',tradesCount:'Trades',maxDrawdown:'Max drawdown %',equityCurve:'Equity curve (demo)',backtestDone:'Demo backtest finished',invalidRange:'Enter a valid range: lower must be below upper',direction:'Direction',neutral:'Neutral',createFuturesGrid:'Create futures grid (DEMO)',myFuturesGrids:'My futures grids',noFuturesGrids:'No futures grids yet.',fgCreated:'Futures grid created (demo)',fgStopped:'Futures grid stopped (demo)',dualProducts:'Dual investment products',settlementDate:'Settlement date',settlementAsset:'Settlement asset',myDualSubs:'My dual subscriptions',noDualSubs:'No dual subscriptions yet.',dualSubscribed:'Dual investment subscribed (demo)',dualSettled:'Dual investment settled (demo)',payout:'Payout',sharkProducts:'Shark fin products',priceRange:'Price range',aprTiers:'APR tiers',inRangeApr:'In-range APR',outRangeApr:'Out-of-range APR',mySharkSubs:'My shark fin subscriptions',noSharkSubs:'No shark fin subscriptions yet.',sharkSubscribed:'Shark fin subscribed (demo)',sharkSettled:'Shark fin settled (demo)',miningPool:'Mining pool',hashrate:'Hashrate',workers:'Workers',addWorker:'Add worker (DEMO)',workerName:'Worker name',poolStats:'Pool stats',poolHashrate:'Pool hashrate',workersOnline:'Workers online',earnings:'Earnings',unpaidEarnings:'Unpaid earnings',totalEarnings:'Total earnings',claimEarnings:'Claim earnings (DEMO)',miningClaimed:'Mining earnings claimed (demo)',workerAdded:'Mining worker added (demo)',noWorkers:'No mining workers yet.',noEarnings:'No unpaid demo earnings.',coin:'Coin',online:'ONLINE',offline:'OFFLINE',otcQuote:'OTC quote',requestQuote:'Request quote (DEMO)',quotePrice:'Quote price',spread:'Spread',quoteExpiry:'Quote expires',acceptQuote:'Accept quote (DEMO)',otcAccepted:'OTC quote accepted (demo)',otcQuoteReady:'OTC demo quote ready',noQuote:'No active quote. Request one above.',otcHistory:'OTC quote history',quoted:'QUOTED',accepted:'ACCEPTED',expired:'EXPIRED',buyGiftCard:'Buy gift card (DEMO)',giftAmount:'Gift card amount (USDT)',theme:'Theme',themeGold:'Gold',themeBirthday:'Birthday',themeThankYou:'Thank you',themeFestival:'Festival',redeem:'Redeem (DEMO)',redeemCode:'Gift card code',giftCode:'Your gift card code',myGiftCards:'My gift cards',noGiftCards:'No gift cards yet.',giftBought:'Gift card bought (demo)',giftRedeemed:'Gift card redeemed (demo)',invalidGiftCode:'Invalid or already redeemed gift card code',redeemed:'REDEEMED',createRedPacket:'Create red packet (DEMO)',totalAmount:'Total amount (USDT)',packetCount:'Number of packets',message:'Message',packetMessageHint:'e.g. Good luck! (DEMO)',myRedPackets:'Red packets',noRedPackets:'No red packets yet.',redCreated:'Red packet created (demo)',redClaimed:'Red packet claimed (demo)',claimedProgress:'Claimed',claimed:'CLAIMED',remaining:'Remaining',alreadyClaimed:'You already claimed this packet, or it is fully claimed',squareFeed:'Square feed',createPost:'Create post (DEMO)',postPlaceholder:'Share a demo market idea…',post:'Post',like:'Like',author:'Author',noPosts:'No Square posts yet.',postCreated:'Square post published (demo)',annCategory:'Category',catListing:'Listing',catMaintenance:'Maintenance',catPromotion:'Promotion',catSystem:'System',markRead:'Mark read',unread:'UNREAD',read:'READ',noAnnouncements:'No announcements in this category.',announcementRead:'Announcement marked read',enterValid:'Enter valid values greater than 0'},
 my:{navMarkets:'ဈေးကွက်များ',navTrade:'အရောင်းအဝယ်',navPortfolio:'ပိုက်ဆံအိတ်',navHistory:'မှတ်တမ်း',
  navWatchlist:'စောင့်ကြည့်စာရင်း',navAlerts:'သတိပေးချက်များ',navNews:'သတင်း',navAdmin:'အက်ဒမင်',
  demoBadge:'DEMO · စိတ်ကူးယဉ်',wallet:'ပိုက်ဆံအိတ်',
@@ -198,7 +198,7 @@ my:{navMarkets:'ဈေးကွက်များ',navTrade:'အရောင်�
  unfollowed:'Unfollow လုပ်ပြီး (demo)',botCreated:'Demo bot ဖန်တီးပြီး',botStopped:'Demo bot ရပ်ပြီး',
  referralInvited:'Demo referral ဖိတ်ပြီး (+10 USDT)',codeSet:'Referral code ပြင်ပြီး',
  fearGreed:'ကြောက်ရွံ့ / လောဘ Index',unavailable:'မရရှိနိုင်ပါ',binanceLive:'Binance live ဈေးနှုန်း · အရောင်းအဝယ် DEMO',
- coinGeckoSource:'CoinGecko ဈေးနှုန်း · အရောင်းအဝယ် DEMO',orderBookSource:'Order book အရင်းအမြစ်',navOptions:"Options",navMargin:"Margin",navLoans:"ချေးငွေ",navPay:"Pay",navWeb3:"Web3",navAcademy:"Academy",navVip:"VIP",navApikeys:"API Key များ",navSubaccounts:"Sub-Account များ",navTax:"အခွန်",optionsTitle:"Options (DEMO)",marginTitle:"Margin (DEMO)",loansTitle:"Crypto ချေးငွေ (DEMO)",payTitle:"Linn Pay (DEMO)",web3Title:"Web3 ပိုက်ဆံအိတ် (DEMO)",academyTitle:"Academy (DEMO)",vipTitle:"VIP Program (DEMO)",apikeysTitle:"API Key များ (DEMO)",subaccountsTitle:"Sub-Account များ (DEMO)",taxTitle:"အခွန် အစီရင်ခံစာ (DEMO)",call:"Call (တက်မည်)",put:"Put (ကျမည်)",strike:"Strike ဈေး (USDT)",expiry:"သက်တမ်းကုန်ရက်",premium:"Premium (USDT)",contracts:"Contract အရေအတွက်",buyOption:"Demo option ဝယ်ရန်",optionChain:"Option chain (DEMO)",optionPositions:"ကျွန်ုပ် option position များ",noOptions:"Demo option မရှိသေးပါ။",settle:"Settle လုပ်ရန်",breakeven:"Breakeven ဈေး",maxLoss:"အများဆုံး အရှုံး",payoff:"ရရှိမည့် ပမာဏ",spotPrice:"လက်ရှိ ဈေး",expiryDays:"သက်တမ်း (ရက်)",impliedVol:"IV",delta:"Delta",underlying:"အခြေခံ coin",optionBought:"Demo option ဝယ်ပြီး",optionSettled:"Demo option settle ပြီးပြီး",totalPremium:"စုစုပေါင်း premium",days:"ရက်",settled:"SETTLE ပြီးပြီး",repaid:"ပြန်ဆပ်ပြီး",revoked:"ပယ်ဖျက်ပြီး",frozen:"ရပ်ထားသည်",optionsNote:"Demo option များကို လက်ရှိ demo spot ဈေးဖြင့် intrinsic value အတိုင်း settle လုပ်ပါသည်။ Chain row ကို နှိပ်ရင် form ပြည့်ပါမည်။",marginBorrowed:"ချေးယူထားသော (USDT)",openMargin:"Demo margin position ဖွင့်ရန်",closeMargin:"ပိတ်ရန်",marginPositions:"Margin position များ",noMarginPositions:"Demo margin position မရှိသေးပါ။",borrowAmount:"ချေးယူမည့် ပမာဏ",interestRate:"အတိုးနှုန်း",marginOpened:"Demo margin position ဖွင့်ပြီး",marginClosed:"Demo margin position ပိတ်ပြီး",marginNote:"Demo margin သည် တုပထားသော နှုန်းဖြင့် USDT ချေးယူပါသည်။ ပိတ်ရင် ချေးငွေနှင့် တုပအတိုးကို ပြန်ဆပ်ပါသည်။",collateral:"အပေါင်",collateralAmount:"အပေါင် ပမာဏ",borrowAsset:"ချေးယူမည့် coin",borrow:"ချေးယူရန်",borrowLoan:"ချေးယူရန် (demo)",repay:"ပြန်ဆပ်ရန်",loanTerm:"ကာလ (ရက်)",outstanding:"ကျန်ရှိသော ချေးငွေ",ltv:"LTV",maxBorrow:"အများဆုံး ချေးယူနိုင်",liquidationLtv:"Liquidation LTV",apr:"APR",myLoans:"ကျွန်ုပ် ချေးငွေများ",noLoans:"Demo ချေးငွေ မရှိသေးပါ။",loanBorrowed:"Demo ချေးငွေ ချေးယူပြီး",loanRepaid:"Demo ချေးငွေ ပြန်ဆပ်ပြီး",healthFactor:"Health factor",ltvTooHigh:"LTV မြင့်လွန်းပါသည် — အများဆုံးမှာ",loanNote:"Demo ချေးငွေ: အပေါင်ကို ဤ တုပမှုတွင် ပိတ်ထားပြီး ချေးငွေ အပြည့်ပြန်ဆပ်ရင် ပြန်ပေးပါသည်။",payMerchant:"Merchant သို့ ပေးချေရန် (demo)",merchantName:"Merchant အမည်",merchantHint:"ဥပမာ Linn Coffee (DEMO)",payNow:"ယခု ပေးချေရန် (DEMO)",payCard:"Demo card",cardFrozen:"Card ရပ်ထားသည်",freezeCard:"Card ရပ်ရန်",unfreezeCard:"Card ပြန်ဖွင့်ရန်",dailyLimit:"နေ့စဉ် ကန့်သတ် (USDT)",onlineLimit:"Online ကန့်သတ် (USDT)",saveCard:"Card ဆက်တင် သိမ်းရန်",cardUpdated:"Demo card ပြင်ပြီး",paymentSent:"Demo ပေးချေမှု ပို့ပြီး",payTransactions:"Pay မှတ်တမ်းများ",noPayTx:"Demo Pay မှတ်တမ်း မရှိသေးပါ။",cardHolder:"Card ပိုင်ရှင်",note:"မှတ်ချက်",noteHint:"Demo ပေးချေမှု",spentToday:"ယနေ့ သုံးပြီး",overDailyLimit:"ပမာဏသည် နေ့စဉ် card ကန့်သတ်ထက် ကျော်နေပါသည်",web3Addresses:"သင့် demo address များ",web3Send:"ပို့ရန် (တုပ)",web3Receive:"လက်ခံရန် (တုပ)",recipientAddress:"လက်ခံမည့်သူ address (demo)",send:"ပို့ရန်",receive:"လက်ခံရန်",dapps:"Demo dApp များ",connectDemo:"ချိတ်ဆက်ရန် (DEMO)",web3Tx:"Web3 မှတ်တမ်းများ",noWeb3Tx:"Demo Web3 မှတ်တမ်း မရှိသေးပါ။",receiveAmount:"တုပ လက်ခံမည့် ပမာဏ",network:"Network",web3Sent:"Demo Web3 ပို့ပြီး",web3Received:"Demo Web3 လက်ခံပြီး",web3Note:"Demo address များသာ — crypto အစစ် မပို့ပါနှင့်။ ပို့ခြင်းနှင့် လက်ခံခြင်းမှာ တုပထားပါသည်။",lessons:"သင်ခန်းစာများ",quiz:"Quiz",submitAnswer:"အဖြေ တင်ရန်",reward:"Reward",points:"အမှတ်များ",completedLessons:"ပြီးစီးသော သင်ခန်းစာ",totalRewards:"စုစုပေါင်း reward",quizCorrect:"မှန်ပါသည်! Demo reward ဝင်ပြီး",quizWrong:"အဖြေ မှားပါသည် — ထပ်ကြိုးစားပါ",alreadyCompleted:"သင်ခန်းစာ ပြီးစီးပြီးသားပါ",minutes:"မိနစ်",level:"အဆင့်",chooseAnswer:"အဖြေတစ်ခု အရင် ရွေးပါ",academyNote:"သင်ယူပါ၊ quiz ဖြေပါ၊ demo USDT reward ရယူပါ။ ပညာရေးအတွက်သာ၊ ငွေကြေး အကြံဉာဏ် မဟုတ်ပါ။",vipTier:"အဆင့်",currentTier:"လက်ရှိ အဆင့်",nextTier:"နောက် အဆင့်",volume30d:"၃၀ ရက် ပမာဏ (USDT)",feeDiscount:"Fee လျှော့စျေး",makerFee:"Maker fee",takerFee:"Taker fee",benefits:"အကျိုးခံစားခွင့်များ",progressToNext:"တိုးတက်မှု —",highestTier:"အမြင့်ဆုံး demo VIP အဆင့်မှာ ရှိနေပါပြီ။",apiKeys:"သင့် API key များ",createApiKey:"Demo API key ဖန်တီးရန်",keyName:"Key အမည်",keyNameHint:"ဥပမာ My dashboard",permissions:"ခွင့်ပြုချက်များ",readPerm:"ဖတ်ရန်",tradePerm:"အရောင်းအဝယ် (demo)",revoke:"ပယ်ဖျက်ရန်",secretOnce:"သင့် secret အသစ် (တစ်ကြိမ်သာ ပြပါသည်)",secretWarning:"ယခု ကူးယူထားပါ။ လုံခြုံရေးအတွက် ထပ်မပြတော့ပါ၊ ဤ browser တွင် မသိမ်းထားပါ။",apiKeyCreated:"Demo API key ဖန်တီးပြီး",apiKeyRevoked:"Demo API key ပယ်ဖျက်ပြီး",noApiKeys:"Demo API key မရှိသေးပါ။",createdAt:"ဖန်တီးခဲ့သည်",lastUsed:"နောက်ဆုံး သုံးခဲ့သည်",neverUsed:"မသုံးရသေးပါ",dismiss:"ပိတ်ရန်",apiKeysNote:"Demo key များသာ — ငွေအစစ် အရောင်းအဝယ် မလုပ်နိုင်ပါ။ Key ဖန်တီးချိန်မှာ secret ကို တစ်ကြိမ်သာ ပြပါသည်။",subAccounts:"သင့် sub-account များ",createSubAccount:"Sub-account ဖန်တီးရန် (demo)",subName:"Sub-account အမည်",subEmail:"Email (မထည့်လည်းရ၊ demo)",transfer:"လွှဲရန် (demo)",fromAccount:"မှ account",toAccount:"သို့ account",mainAccount:"အဓိက account",noSubAccounts:"Demo sub-account မရှိသေးပါ။",subCreated:"Demo sub-account ဖန်တီးပြီး",transferDone:"Demo လွှဲမှု ပြီးပြီး",sameAccount:"မတူသော account နှစ်ခု ရွေးပါ",taxSummary:"အခွန် အကျဉ်းချုပ်",taxYear:"အခွန် နှစ်",totalProceeds:"စုစုပေါင်း ရရှိငွေ (USDT)",totalCost:"စုစုပေါင်း ကုန်ကျငွေ (USDT)",realizedGain:"အမြတ် / အရှုံး (USDT)",totalFees:"စုစုပေါင်း fee (USDT)",downloadCsv:"CSV အစီရင်ခံစာ download လုပ်ရန်",taxRecords:"အခွန် မှတ်တမ်းများ",noTaxRecords:"Demo အခွန် မှတ်တမ်း မရှိသေးပါ။",taxNote:"Paper trade များမှ demo အကျဉ်းချုပ်။ အခွန် အကြံဉာဏ် မဟုတ်ပါ — ဒေသစည်းမျဉ်း စစ်ပါ။",costBasis:"ကုန်ကျအရင်း (USDT)",gainLoss:"အမြတ် / အရှုံး (USDT)",proceeds:"ရရှိငွေ (USDT)",binanceMirror:"Binance public mirror (data-api.binance.vision) · အရောင်းအဝယ် DEMO"}};
+ coinGeckoSource:'CoinGecko ဈေးနှုန်း · အရောင်းအဝယ် DEMO',orderBookSource:'Order book အရင်းအမြစ်',navOptions:"Options",navMargin:"Margin",navLoans:"ချေးငွေ",navPay:"Pay",navWeb3:"Web3",navAcademy:"Academy",navVip:"VIP",navApikeys:"API Key များ",navSubaccounts:"Sub-Account များ",navTax:"အခွန်",optionsTitle:"Options (DEMO)",marginTitle:"Margin (DEMO)",loansTitle:"Crypto ချေးငွေ (DEMO)",payTitle:"Linn Pay (DEMO)",web3Title:"Web3 ပိုက်ဆံအိတ် (DEMO)",academyTitle:"Academy (DEMO)",vipTitle:"VIP Program (DEMO)",apikeysTitle:"API Key များ (DEMO)",subaccountsTitle:"Sub-Account များ (DEMO)",taxTitle:"အခွန် အစီရင်ခံစာ (DEMO)",call:"Call (တက်မည်)",put:"Put (ကျမည်)",strike:"Strike ဈေး (USDT)",expiry:"သက်တမ်းကုန်ရက်",premium:"Premium (USDT)",contracts:"Contract အရေအတွက်",buyOption:"Demo option ဝယ်ရန်",optionChain:"Option chain (DEMO)",optionPositions:"ကျွန်ုပ် option position များ",noOptions:"Demo option မရှိသေးပါ။",settle:"Settle လုပ်ရန်",breakeven:"Breakeven ဈေး",maxLoss:"အများဆုံး အရှုံး",payoff:"ရရှိမည့် ပမာဏ",spotPrice:"လက်ရှိ ဈေး",expiryDays:"သက်တမ်း (ရက်)",impliedVol:"IV",delta:"Delta",underlying:"အခြေခံ coin",optionBought:"Demo option ဝယ်ပြီး",optionSettled:"Demo option settle ပြီးပြီး",totalPremium:"စုစုပေါင်း premium",days:"ရက်",settled:"SETTLE ပြီးပြီး",repaid:"ပြန်ဆပ်ပြီး",revoked:"ပယ်ဖျက်ပြီး",frozen:"ရပ်ထားသည်",optionsNote:"Demo option များကို လက်ရှိ demo spot ဈေးဖြင့် intrinsic value အတိုင်း settle လုပ်ပါသည်။ Chain row ကို နှိပ်ရင် form ပြည့်ပါမည်။",marginBorrowed:"ချေးယူထားသော (USDT)",openMargin:"Demo margin position ဖွင့်ရန်",closeMargin:"ပိတ်ရန်",marginPositions:"Margin position များ",noMarginPositions:"Demo margin position မရှိသေးပါ။",borrowAmount:"ချေးယူမည့် ပမာဏ",interestRate:"အတိုးနှုန်း",marginOpened:"Demo margin position ဖွင့်ပြီး",marginClosed:"Demo margin position ပိတ်ပြီး",marginNote:"Demo margin သည် တုပထားသော နှုန်းဖြင့် USDT ချေးယူပါသည်။ ပိတ်ရင် ချေးငွေနှင့် တုပအတိုးကို ပြန်ဆပ်ပါသည်။",collateral:"အပေါင်",collateralAmount:"အပေါင် ပမာဏ",borrowAsset:"ချေးယူမည့် coin",borrow:"ချေးယူရန်",borrowLoan:"ချေးယူရန် (demo)",repay:"ပြန်ဆပ်ရန်",loanTerm:"ကာလ (ရက်)",outstanding:"ကျန်ရှိသော ချေးငွေ",ltv:"LTV",maxBorrow:"အများဆုံး ချေးယူနိုင်",liquidationLtv:"Liquidation LTV",apr:"APR",myLoans:"ကျွန်ုပ် ချေးငွေများ",noLoans:"Demo ချေးငွေ မရှိသေးပါ။",loanBorrowed:"Demo ချေးငွေ ချေးယူပြီး",loanRepaid:"Demo ချေးငွေ ပြန်ဆပ်ပြီး",healthFactor:"Health factor",ltvTooHigh:"LTV မြင့်လွန်းပါသည် — အများဆုံးမှာ",loanNote:"Demo ချေးငွေ: အပေါင်ကို ဤ တုပမှုတွင် ပိတ်ထားပြီး ချေးငွေ အပြည့်ပြန်ဆပ်ရင် ပြန်ပေးပါသည်။",payMerchant:"Merchant သို့ ပေးချေရန် (demo)",merchantName:"Merchant အမည်",merchantHint:"ဥပမာ Linn Coffee (DEMO)",payNow:"ယခု ပေးချေရန် (DEMO)",payCard:"Demo card",cardFrozen:"Card ရပ်ထားသည်",freezeCard:"Card ရပ်ရန်",unfreezeCard:"Card ပြန်ဖွင့်ရန်",dailyLimit:"နေ့စဉ် ကန့်သတ် (USDT)",onlineLimit:"Online ကန့်သတ် (USDT)",saveCard:"Card ဆက်တင် သိမ်းရန်",cardUpdated:"Demo card ပြင်ပြီး",paymentSent:"Demo ပေးချေမှု ပို့ပြီး",payTransactions:"Pay မှတ်တမ်းများ",noPayTx:"Demo Pay မှတ်တမ်း မရှိသေးပါ။",cardHolder:"Card ပိုင်ရှင်",note:"မှတ်ချက်",noteHint:"Demo ပေးချေမှု",spentToday:"ယနေ့ သုံးပြီး",overDailyLimit:"ပမာဏသည် နေ့စဉ် card ကန့်သတ်ထက် ကျော်နေပါသည်",web3Addresses:"သင့် demo address များ",web3Send:"ပို့ရန် (တုပ)",web3Receive:"လက်ခံရန် (တုပ)",recipientAddress:"လက်ခံမည့်သူ address (demo)",send:"ပို့ရန်",receive:"လက်ခံရန်",dapps:"Demo dApp များ",connectDemo:"ချိတ်ဆက်ရန် (DEMO)",web3Tx:"Web3 မှတ်တမ်းများ",noWeb3Tx:"Demo Web3 မှတ်တမ်း မရှိသေးပါ။",receiveAmount:"တုပ လက်ခံမည့် ပမာဏ",network:"Network",web3Sent:"Demo Web3 ပို့ပြီး",web3Received:"Demo Web3 လက်ခံပြီး",web3Note:"Demo address များသာ — crypto အစစ် မပို့ပါနှင့်။ ပို့ခြင်းနှင့် လက်ခံခြင်းမှာ တုပထားပါသည်။",lessons:"သင်ခန်းစာများ",quiz:"Quiz",submitAnswer:"အဖြေ တင်ရန်",reward:"Reward",points:"အမှတ်များ",completedLessons:"ပြီးစီးသော သင်ခန်းစာ",totalRewards:"စုစုပေါင်း reward",quizCorrect:"မှန်ပါသည်! Demo reward ဝင်ပြီး",quizWrong:"အဖြေ မှားပါသည် — ထပ်ကြိုးစားပါ",alreadyCompleted:"သင်ခန်းစာ ပြီးစီးပြီးသားပါ",minutes:"မိနစ်",level:"အဆင့်",chooseAnswer:"အဖြေတစ်ခု အရင် ရွေးပါ",academyNote:"သင်ယူပါ၊ quiz ဖြေပါ၊ demo USDT reward ရယူပါ။ ပညာရေးအတွက်သာ၊ ငွေကြေး အကြံဉာဏ် မဟုတ်ပါ။",vipTier:"အဆင့်",currentTier:"လက်ရှိ အဆင့်",nextTier:"နောက် အဆင့်",volume30d:"၃၀ ရက် ပမာဏ (USDT)",feeDiscount:"Fee လျှော့စျေး",makerFee:"Maker fee",takerFee:"Taker fee",benefits:"အကျိုးခံစားခွင့်များ",progressToNext:"တိုးတက်မှု —",highestTier:"အမြင့်ဆုံး demo VIP အဆင့်မှာ ရှိနေပါပြီ။",apiKeys:"သင့် API key များ",createApiKey:"Demo API key ဖန်တီးရန်",keyName:"Key အမည်",keyNameHint:"ဥပမာ My dashboard",permissions:"ခွင့်ပြုချက်များ",readPerm:"ဖတ်ရန်",tradePerm:"အရောင်းအဝယ် (demo)",revoke:"ပယ်ဖျက်ရန်",secretOnce:"သင့် secret အသစ် (တစ်ကြိမ်သာ ပြပါသည်)",secretWarning:"ယခု ကူးယူထားပါ။ လုံခြုံရေးအတွက် ထပ်မပြတော့ပါ၊ ဤ browser တွင် မသိမ်းထားပါ။",apiKeyCreated:"Demo API key ဖန်တီးပြီး",apiKeyRevoked:"Demo API key ပယ်ဖျက်ပြီး",noApiKeys:"Demo API key မရှိသေးပါ။",createdAt:"ဖန်တီးခဲ့သည်",lastUsed:"နောက်ဆုံး သုံးခဲ့သည်",neverUsed:"မသုံးရသေးပါ",dismiss:"ပိတ်ရန်",apiKeysNote:"Demo key များသာ — ငွေအစစ် အရောင်းအဝယ် မလုပ်နိုင်ပါ။ Key ဖန်တီးချိန်မှာ secret ကို တစ်ကြိမ်သာ ပြပါသည်။",subAccounts:"သင့် sub-account များ",createSubAccount:"Sub-account ဖန်တီးရန် (demo)",subName:"Sub-account အမည်",subEmail:"Email (မထည့်လည်းရ၊ demo)",transfer:"လွှဲရန် (demo)",fromAccount:"မှ account",toAccount:"သို့ account",mainAccount:"အဓိက account",noSubAccounts:"Demo sub-account မရှိသေးပါ။",subCreated:"Demo sub-account ဖန်တီးပြီး",transferDone:"Demo လွှဲမှု ပြီးပြီး",sameAccount:"မတူသော account နှစ်ခု ရွေးပါ",taxSummary:"အခွန် အကျဉ်းချုပ်",taxYear:"အခွန် နှစ်",totalProceeds:"စုစုပေါင်း ရရှိငွေ (USDT)",totalCost:"စုစုပေါင်း ကုန်ကျငွေ (USDT)",realizedGain:"အမြတ် / အရှုံး (USDT)",totalFees:"စုစုပေါင်း fee (USDT)",downloadCsv:"CSV အစီရင်ခံစာ download လုပ်ရန်",taxRecords:"အခွန် မှတ်တမ်းများ",noTaxRecords:"Demo အခွန် မှတ်တမ်း မရှိသေးပါ။",taxNote:"Paper trade များမှ demo အကျဉ်းချုပ်။ အခွန် အကြံဉာဏ် မဟုတ်ပါ — ဒေသစည်းမျဉ်း စစ်ပါ။",costBasis:"ကုန်ကျအရင်း (USDT)",gainLoss:"အမြတ် / အရှုံး (USDT)",proceeds:"ရရှိငွေ (USDT)",binanceMirror:"Binance public mirror (data-api.binance.vision) · အရောင်းအဝယ် DEMO",navAdvbots:'Adv Bot များ',navFuturesgrid:'Futures Grid',navDual:'Dual Invest',navSharkfin:'Shark Fin',navMining:'Mining',navOtc:'OTC',navGiftcards:'Gift Card များ',navRedpackets:'Red Packet များ',navSquare:'Square',navAnnouncements:'ကြေညာချက်များ',advbotsTitle:'အဆင့်မြင့် Bot များ (DEMO)',futuresgridTitle:'Futures Grid (DEMO)',dualTitle:'Dual Investment (DEMO)',sharkfinTitle:'Shark Fin (DEMO)',miningTitle:'Mining Pool (DEMO)',otcTitle:'OTC Desk (DEMO)',giftcardsTitle:'Gift Card များ (DEMO)',redpacketsTitle:'Red Packet များ (DEMO)',squareTitle:'Square (DEMO)',announcementsTitle:'ကြေညာချက်များ (DEMO)',spotGrid:'အဆင့်မြင့် spot grid',lowerPrice:'အောက် ဈေးနှုန်း (USDT)',upperPrice:'အပေါ် ဈေးနှုန်း (USDT)',gridCount:'Grid အရေအတွက်',createAdvBot:'အဆင့်မြင့် bot ဖန်တီးရန် (DEMO)',dcaAmount:'တစ်ကြိမ်ဝယ် ပမာဏ (USDT)',myAdvBots:'ကျွန်ုပ်၏ အဆင့်မြင့် bot များ',noAdvBots:'အဆင့်မြင့် bot မရှိသေးပါ။',advBotCreated:'အဆင့်မြင့် demo bot ဖန်တီးပြီး',advBotStopped:'အဆင့်မြင့် demo bot ရပ်ပြီး',backtest:'Backtest (DEMO)',runBacktest:'Backtest စမ်းရန်',backtestDays:'Backtest ရက်',returnPct:'အမြတ် %',tradesCount:'အရောင်းအဝယ် အကြိမ်',maxDrawdown:'အများဆုံး ကျဆင်းမှု %',equityCurve:'Equity curve (demo)',backtestDone:'Demo backtest ပြီးပြီး',invalidRange:'မှန်ကန်သော range ထည့်ပါ: အောက်ဈေးသည် အပေါ်ဈေးထက် နည်းရမည်',direction:'ဦးတည်ချက်',neutral:'Neutral',createFuturesGrid:'Futures grid ဖန်တီးရန် (DEMO)',myFuturesGrids:'ကျွန်ုပ်၏ futures grid များ',noFuturesGrids:'Futures grid မရှိသေးပါ။',fgCreated:'Futures grid ဖန်တီးပြီး (demo)',fgStopped:'Futures grid ရပ်ပြီး (demo)',dualProducts:'Dual investment product များ',settlementDate:'အပြီးသတ် ရက်စွဲ',settlementAsset:'အပြီးသတ် asset',myDualSubs:'ကျွန်ုပ်၏ dual subscription များ',noDualSubs:'Dual subscription မရှိသေးပါ။',dualSubscribed:'Dual investment subscribe ပြီးပြီး (demo)',dualSettled:'Dual investment အပြီးသတ်ပြီး (demo)',payout:'ထုတ်ပေးငွေ',sharkProducts:'Shark fin product များ',priceRange:'ဈေးနှုန်း range',aprTiers:'APR အဆင့်များ',inRangeApr:'Range အတွင်း APR',outRangeApr:'Range အပြင် APR',mySharkSubs:'ကျွန်ုပ်၏ shark fin subscription များ',noSharkSubs:'Shark fin subscription မရှိသေးပါ။',sharkSubscribed:'Shark fin subscribe ပြီးပြီး (demo)',sharkSettled:'Shark fin အပြီးသတ်ပြီး (demo)',miningPool:'Mining pool',hashrate:'Hashrate',workers:'Worker များ',addWorker:'Worker ထည့်ရန် (DEMO)',workerName:'Worker အမည်',poolStats:'Pool စာရင်း',poolHashrate:'Pool hashrate',workersOnline:'Online worker များ',earnings:'ဝင်ငွေ',unpaidEarnings:'မထုတ်ရသေးသော ဝင်ငွေ',totalEarnings:'စုစုပေါင်း ဝင်ငွေ',claimEarnings:'ဝင်ငွေ ထုတ်ရန် (DEMO)',miningClaimed:'Mining ဝင်ငွေ ထုတ်ပြီး (demo)',workerAdded:'Mining worker ထည့်ပြီး (demo)',noWorkers:'Mining worker မရှိသေးပါ။',noEarnings:'မထုတ်ရသေးသော demo ဝင်ငွေ မရှိပါ။',coin:'Coin',online:'ONLINE',offline:'OFFLINE',otcQuote:'OTC quote',requestQuote:'Quote တောင်းရန် (DEMO)',quotePrice:'Quote ဈေးနှုန်း',spread:'Spread',quoteExpiry:'Quote သက်တမ်းကုန်ချိန်',acceptQuote:'Quote လက်ခံရန် (DEMO)',otcAccepted:'OTC quote လက်ခံပြီး (demo)',otcQuoteReady:'OTC demo quote ရပါပြီ',noQuote:'Active quote မရှိပါ။ အပေါ်မှာ တောင်းပါ။',otcHistory:'OTC quote မှတ်တမ်း',quoted:'QUOTED',accepted:'လက်ခံပြီး',expired:'သက်တမ်းကုန်ပြီး',buyGiftCard:'Gift card ဝယ်ရန် (DEMO)',giftAmount:'Gift card ပမာဏ (USDT)',theme:'Theme',themeGold:'ရွှေ',themeBirthday:'မွေးနေ့',themeThankYou:'ကျေးဇူးတင်ပါသည်',themeFestival:'ပွဲတော်',redeem:'Redeem လုပ်ရန် (DEMO)',redeemCode:'Gift card code',giftCode:'သင့် gift card code',myGiftCards:'ကျွန်ုပ်၏ gift card များ',noGiftCards:'Gift card မရှိသေးပါ။',giftBought:'Gift card ဝယ်ပြီး (demo)',giftRedeemed:'Gift card redeem ပြီးပြီး (demo)',invalidGiftCode:'Gift card code မှားနေသည် သို့မဟုတ် redeem ပြီးသားပါ',redeemed:'REDEEM ပြီးပြီး',createRedPacket:'Red packet ဖန်တီးရန် (DEMO)',totalAmount:'စုစုပေါင်း ပမာဏ (USDT)',packetCount:'Packet အရေအတွက်',message:'စာသား',packetMessageHint:'ဥပမာ ကံကောင်းပါစေ! (DEMO)',myRedPackets:'Red packet များ',noRedPackets:'Red packet မရှိသေးပါ။',redCreated:'Red packet ဖန်တီးပြီး (demo)',redClaimed:'Red packet ထုတ်ပြီး (demo)',claimedProgress:'ထုတ်ပြီး',claimed:'ထုတ်ပြီး',remaining:'ကျန်ရှိသော',alreadyClaimed:'ဤ packet ကို ထုတ်ပြီးသားပါ သို့မဟုတ် အားလုံး ထုတ်ပြီးပါပြီ',squareFeed:'Square feed',createPost:'Post တင်ရန် (DEMO)',postPlaceholder:'Demo market အကြံ မျှဝေပါ…',post:'Post တင်ရန်',like:'Like',author:'ရေးသားသူ',noPosts:'Square post မရှိသေးပါ။',postCreated:'Square post တင်ပြီး (demo)',annCategory:'အမျိုးအစား',catListing:'Listing',catMaintenance:'Maintenance',catPromotion:'Promotion',catSystem:'System',markRead:'ဖတ်ပြီး မှတ်ရန်',unread:'မဖတ်ရသေး',read:'ဖတ်ပြီး',noAnnouncements:'ဤအမျိုးအစားတွင် ကြေညာချက် မရှိပါ။',announcementRead:'ကြေညာချက်ကို ဖတ်ပြီး မှတ်လိုက်ပါပြီ',enterValid:'0 ထက် ကြီးသော မှန်ကန်သည့် တန်ဖိုး ထည့်ပါ'}};
 let lang=localStorage.getItem('lbx_lang')||'en';
 const t=k=>(I18N[lang]&&I18N[lang][k])||I18N.en[k]||k;
 
@@ -227,7 +227,7 @@ const DEFAULT_SITE={siteName:'Linn Binance',logoText:'DEMO EXCHANGE',heroTitle:'
  heroSubtitle:'Live-ish market prices, candlestick charts, order book and a paper-trading wallet — practice with 10,000 demo USDT.',
  announcement:'⚠️ DEMO fictional exchange — no real money, no real crypto, not affiliated with Binance.',
  colors:{accent:'#f0b90b',header:'#181a20',button:'#f0b90b',background:'#0b0e11',bg:'#0b0e11'},
- sections:{hero:true,markets:true,trade:true,portfolio:true,history:true,watchlist:true,alerts:true,news:true,futures:true,earn:true,p2p:true,convert:true,nft:true,launchpad:true,copy:true,bots:true,referral:true,options:true,margin:true,loans:true,pay:true,web3:true,academy:true,vip:true,apikeys:true,subaccounts:true,tax:true},
+ sections:{hero:true,markets:true,trade:true,portfolio:true,history:true,watchlist:true,alerts:true,news:true,futures:true,earn:true,p2p:true,convert:true,nft:true,launchpad:true,copy:true,bots:true,referral:true,options:true,margin:true,loans:true,pay:true,web3:true,academy:true,vip:true,apikeys:true,subaccounts:true,tax:true,advbots:true,futuresgrid:true,dual:true,sharkfin:true,mining:true,otc:true,giftcards:true,redpackets:true,square:true,announcements:true},
  footerText:'© Linn Binance — DEMO fictional exchange for learning. Not affiliated with Binance. No real money, no real crypto, not financial advice.'};
 function mergeSite(stored){const out=JSON.parse(JSON.stringify(DEFAULT_SITE));if(!stored)return out;
  (function m(d,s){for(const k of Object.keys(s||{})){const v=s[k];
@@ -374,7 +374,7 @@ function renderMarkets(){const q=($('marketSearch').value||'').trim().toUpperCas
  document.querySelectorAll('[data-star]').forEach(b=>b.onclick=()=>toggleWatch(b.dataset.star));
  document.querySelectorAll('[data-trade]').forEach(b=>b.onclick=()=>{selectSymbol(b.dataset.trade);showView('trade');});}
 function syncSymbolOptions(){const opts=state.markets.map(m=>'<option value="'+esc(m.symbol)+'">'+esc(m.base)+'/'+esc(m.quote)+'</option>').join('');
- for(const id of['symbolSelect','alertSymbol','futSymbol','botSymbol','optSymbol','marginSymbol']){const el=$(id);const cur=el.value||state.symbol;el.innerHTML=opts;el.value=market(cur).symbol;}
+ for(const id of['symbolSelect','alertSymbol','futSymbol','botSymbol','optSymbol','marginSymbol','advGridSymbol','advDcaSymbol','btSymbol','fgSymbol','otcPair']){const el=$(id);const cur=el.value||state.symbol;el.innerHTML=opts;el.value=market(cur).symbol;}
  const assets=['USDT',...state.markets.map(m=>m.base)];
  const aopts=[...new Set(assets)].map(a=>'<option value="'+esc(a)+'">'+esc(a)+'</option>').join('');
  for(const id of['depositAsset','withdrawAsset','convFrom','convTo','loanCollateralAsset','loanBorrowAsset','payAsset','web3Asset','subTransferAsset']){const el=$(id);
@@ -682,7 +682,7 @@ function renderAll(){renderMarkets();renderTradeHead();renderOrderForm();renderP
  renderBook();renderFearGreed();if(state.extras)renderExtras();updateSourceLabels();}
 
 // ---------- extras: futures / earn / p2p / convert / nft / launchpad / copy / bots / referral (all DEMO) ----------
-const EXTRAS_VIEWS=['futures','earn','p2p','convert','nft','launchpad','copy','bots','referral','options','margin','loans','pay','web3','academy','vip','apikeys','subaccounts','tax'];
+const EXTRAS_VIEWS=['futures','earn','p2p','convert','nft','launchpad','copy','bots','referral','options','margin','loans','pay','web3','academy','vip','apikeys','subaccounts','tax','advbots','futuresgrid','dual','sharkfin','mining','otc','giftcards','redpackets','square','announcements'];
 function uid(p){return p+'-'+Date.now().toString(36)+Math.random().toString(36).slice(2,7);}
 function findBy(list,key){return (list||[]).find(x=>String(x.id)===String(key)||String(x.code)===String(key));}
 function debit(asset,amt){if(amt>(state.wallet[asset]||0)+1e-9)return false;
@@ -853,11 +853,67 @@ function seedExtras(){const now=Date.now();
   records:[
    {time:now-86400000*2,symbol:'BTCUSDT',side:'buy',amount:0.05,price:95100,proceeds:0,costBasis:4755,gain:0,fee:4.76},
    {time:now-86400000,symbol:'ETHUSDT',side:'buy',amount:1.5,price:3300,proceeds:0,costBasis:4950,gain:0,fee:4.95}]},
+  advBots:{bots:[
+    {id:'adv-seed-1',code:'ADV-DEMO-1',type:'grid',symbol:'BTCUSDT',lowerPrice:90000,upperPrice:105000,
+     grids:25,investment:1500,profit:18.2,status:'running',startPrice:96000,created_at:now-86400000*2},
+    {id:'adv-seed-2',code:'ADV-DEMO-2',type:'dca',symbol:'ETHUSDT',amount:50,intervalHours:24,
+     investment:500,profit:6.4,status:'running',startPrice:3350,created_at:now-86400000}],backtest:null},
+  futuresGrid:{bots:[{id:'fg-seed-1',code:'FG-DEMO-1',symbol:'BTCUSDT',direction:'long',leverage:5,
+    lowerPrice:92000,upperPrice:104000,grids:20,investment:800,profit:11.75,status:'running',
+    startPrice:96000,created_at:now-86400000*2}]},
+  dual:{products:[
+    {id:'dual-p1',code:'DUAL-DEMO-1',asset:'BTC',targetPrice:105000,apr:18.5,termDays:7,
+     settlementDate:now+86400000*7,minAmount:100,status:'active'},
+    {id:'dual-p2',code:'DUAL-DEMO-2',asset:'ETH',targetPrice:3800,apr:15.2,termDays:14,
+     settlementDate:now+86400000*14,minAmount:50,status:'active'},
+    {id:'dual-p3',code:'DUAL-DEMO-3',asset:'BNB',targetPrice:780,apr:12.8,termDays:7,
+     settlementDate:now+86400000*7,minAmount:50,status:'active'}],
+   subscriptions:[{id:'dual-seed-1',code:'DUALS-DEMO-1',productId:'dual-p1',asset:'BTC',
+    targetPrice:105000,apr:18.5,amount:300,termDays:7,settlementDate:now+86400000*5,
+    status:'active',created_at:now-86400000*2}]},
+  sharkFin:{products:[
+    {id:'shark-p1',code:'SHARK-DEMO-1',asset:'BTC',lowerPrice:90000,upperPrice:105000,
+     aprLow:2.1,aprHigh:16.8,termDays:14,settlementDate:now+86400000*14,minAmount:100,status:'active'},
+    {id:'shark-p2',code:'SHARK-DEMO-2',asset:'ETH',lowerPrice:3000,upperPrice:3900,
+     aprLow:1.8,aprHigh:14.5,termDays:21,settlementDate:now+86400000*21,minAmount:50,status:'active'}],
+   subscriptions:[]},
+  mining:{workers:[
+    {id:'mine-seed-1',code:'MINE-DEMO-1',name:'rig-01 (DEMO)',coin:'BTC',hashrate:110,unit:'TH/s',status:'online',created_at:now-86400000*9},
+    {id:'mine-seed-2',code:'MINE-DEMO-2',name:'rig-02 (DEMO)',coin:'BTC',hashrate:95,unit:'TH/s',status:'online',created_at:now-86400000*6}],
+   pool:{name:'Linn Pool (DEMO)',hashrate:205,unit:'TH/s',workersOnline:2,feePercent:1.5,coin:'BTC'},
+   earnings:{unpaid:12.4,total:48.2,asset:'USDT'}},
+  otc:{quotes:[{id:'otc-seed-1',code:'OTC-DEMO-1',symbol:'BTCUSDT',side:'buy',amount:0.05,
+    quotePrice:97510,spreadPercent:0.09,total:4875.5,status:'quoted',
+    expiresAt:now+3600000,created_at:now-600000}],orders:[]},
+  giftCards:{cards:[{id:'gift-seed-1',code:'DEMO-GIFT-SEED25',amount:25,theme:'gold',
+    asset:'USDT',status:'active',created_at:now-86400000}]},
+  redPackets:{packets:[{id:'red-seed-1',code:'RED-DEMO-1',total:100,count:10,claimedCount:3,
+    claimedAmount:28.5,message:'Good luck! (DEMO)',status:'active',claimedByMe:false,
+    created_at:now-3600000}]},
+  square:{posts:[
+    {id:'sq-seed-1',code:'SQ-DEMO-1',author:'GoldenBull',text:'[DEMO] BTC grid bots love sideways markets. Range first, leverage last.',
+     likes:42,likedByMe:false,created_at:now-3600000*3},
+    {id:'sq-seed-2',code:'SQ-DEMO-2',author:'SteadyHands',text:'[DEMO] DCA small and often beats timing the top. Paper-trade it here first.',
+     likes:27,likedByMe:false,created_at:now-3600000*7},
+    {id:'sq-seed-3',code:'SQ-DEMO-3',author:'YangonQuant',text:'[DEMO] Backtested a 25-grid BTC range today — drawdown matters more than return.',
+     likes:15,likedByMe:false,created_at:now-86400000}],
+   following:['GoldenBull']},
+  announcements:{items:[
+    {id:'ann-seed-1',code:'ANN-DEMO-1',category:'listing',title:'[DEMO] New demo pairs listed',
+     body:'Fictional listing notice for this demo exchange. No real assets are listed.',read:false,created_at:now-3600000*2},
+    {id:'ann-seed-2',code:'ANN-DEMO-2',category:'maintenance',title:'[DEMO] Scheduled demo maintenance',
+     body:'Fictional maintenance window. Demo balances are unaffected.',read:false,created_at:now-86400000},
+    {id:'ann-seed-3',code:'ANN-DEMO-3',category:'promotion',title:'[DEMO] Paper-trading challenge',
+     body:'Fictional promotion: practise with demo USDT, win nothing real.',read:false,created_at:now-86400000*2},
+    {id:'ann-seed-4',code:'ANN-DEMO-4',category:'system',title:'[DEMO] Welcome to Linn Binance',
+     body:'This is a fictional exchange for learning. No real money, no real crypto.',read:true,created_at:now-86400000*4}],
+   unread:3},
  referral:{code:'LINN-DEMO',link:refLinkFor('LINN-DEMO'),
   stats:{totalReferrals:1,totalBonusUsdt:10,commissionRate:20},
   referrals:[{id:'ref-seed-1',name:'Aung (demo)',status:'joined',bonus:10,joined_at:now-86400000*5}]}};}
 function normalizeExtras(x){const s=seedExtras();if(!x||typeof x!=='object')return s;
  const sec=(k,arrs)=>{const v=(x[k]&&typeof x[k]==='object')?x[k]:s[k];
+  if(Array.isArray(v)){const o={...s[k]};o[arrs[0]]=v;return o;}
   const o={...s[k],...v};arrs.forEach(a=>{if(!Array.isArray(o[a]))o[a]=s[k][a]||[];});return o;};
  const out={futures:sec('futures',['positions']),earn:sec('earn',['products','positions']),
   p2p:sec('p2p',['offers','orders']),convert:sec('convert',['history']),nfts:sec('nfts',['listings','owned']),
@@ -867,7 +923,12 @@ function normalizeExtras(x){const s=seedExtras();if(!x||typeof x!=='object')retu
   loans:sec('loans',['loans']),pay:sec('pay',['transactions']),
   web3:sec('web3',['addresses','dapps','transactions']),academy:sec('academy',['lessons','completedLessons']),
   vip:sec('vip',['tiers']),apiKeys:sec('apiKeys',['keys']),
-  subAccounts:sec('subAccounts',['accounts']),tax:sec('tax',['records'])};
+  subAccounts:sec('subAccounts',['accounts']),tax:sec('tax',['records']),
+   advBots:sec('advBots',['bots']),futuresGrid:sec('futuresGrid',['bots']),
+   dual:sec('dual',['products','subscriptions']),sharkFin:sec('sharkFin',['products','subscriptions']),
+   mining:sec('mining',['workers']),otc:sec('otc',['quotes','orders']),
+   giftCards:sec('giftCards',['cards']),redPackets:sec('redPackets',['packets']),
+   square:sec('square',['posts','following']),announcements:sec('announcements',['items'])};
  if(!out.referral.stats||typeof out.referral.stats!=='object')out.referral.stats=s.referral.stats;
  if(!out.futures.stats||typeof out.futures.stats!=='object')out.futures.stats={};
  // Tolerate backend shapes: bare arrays, alternate list names, nested card/summary.
@@ -888,6 +949,37 @@ function normalizeExtras(x){const s=seedExtras();if(!x||typeof x!=='object')retu
  if(!Array.isArray(out.vip.tiers)||!out.vip.tiers.length)out.vip.tiers=s.vip.tiers;
  if(out.academy.points==null)out.academy.points=s.academy.points;
  if(out.academy.totalRewards==null)out.academy.totalRewards=s.academy.totalRewards;
+
+ // Tolerate alternate shapes for the newest extras (array or object, alt list names).
+ const altArr=(o,primary,names,seedArr)=>{ // seed-filled primary yields to a backend alt name
+  if(Array.isArray(o[primary])&&o[primary].length&&o[primary]!==seedArr)return;
+  for(const n of names){if(Array.isArray(o[n])){o[primary]=o[n];return;}}};
+ altArr(out.advBots,'bots',['list','items'],s.advBots.bots);
+ altArr(out.futuresGrid,'bots',['grids','positions','list','items'],s.futuresGrid.bots);
+ altArr(out.dual,'products',['items','list'],s.dual.products);
+ altArr(out.dual,'subscriptions',['positions','subs','mySubscriptions'],s.dual.subscriptions);
+ altArr(out.sharkFin,'products',['items','list'],s.sharkFin.products);
+ altArr(out.sharkFin,'subscriptions',['positions','subs','mySubscriptions'],s.sharkFin.subscriptions);
+ altArr(out.mining,'workers',['miners','list','items'],s.mining.workers);
+ altArr(out.otc,'quotes',['list','items'],s.otc.quotes);
+ altArr(out.otc,'orders',['trades','history'],s.otc.orders);
+ if(out.otc.quote&&typeof out.otc.quote==='object'&&(!out.otc.quotes.length||out.otc.quotes===s.otc.quotes))out.otc.quotes=[out.otc.quote];
+ altArr(out.giftCards,'cards',['list','items','myCards'],s.giftCards.cards);
+ altArr(out.redPackets,'packets',['list','items'],s.redPackets.packets);
+ altArr(out.square,'posts',['feed','list','items'],s.square.posts);
+ altArr(out.square,'following',['follows','followed'],s.square.following);
+ out.square.following=(out.square.following||[]).map(f=>typeof f==='string'?f:(f&&(f.author||f.name||f.username))||'').filter(Boolean);
+ altArr(out.announcements,'items',['list','announcements','notices'],s.announcements.items);
+ if(!out.dual.products.length)out.dual.products=s.dual.products;
+ if(!out.sharkFin.products.length)out.sharkFin.products=s.sharkFin.products;
+ out.mining.pool={...s.mining.pool,...((x.mining&&x.mining.pool)||{})};
+ if(typeof out.mining.earnings==='number')out.mining.earnings={unpaid:out.mining.earnings,total:out.mining.earnings,asset:'USDT'};
+ if(!out.mining.earnings||typeof out.mining.earnings!=='object')out.mining.earnings={...s.mining.earnings};
+ if(out.mining.earnings.unpaid==null)out.mining.earnings.unpaid=+out.mining.earnings.pending||0;
+ if(out.mining.earnings.total==null)out.mining.earnings.total=+out.mining.earnings.totalEarned||out.mining.earnings.unpaid||0;
+ out.announcements.items.forEach(a=>{if(a&&a.read==null&&a.isRead!=null)a.read=!!a.isRead;});
+ out.announcements.unread=out.announcements.items.some(a=>a&&'read' in a)
+  ?out.announcements.items.filter(a=>a&&!a.read).length:(+out.announcements.unread||0);
  // API secrets are shown once and must never be persisted to localStorage.
  out.apiKeys.keys=(out.apiKeys.keys||[]).map(k=>{
   if(!k||typeof k!=='object')return k;
@@ -905,7 +997,7 @@ async function loadExtras(){
  if(!state.extras)state.extras=normalizeExtras(load('lbx_extras',null));
  renderExtras();return false;}
 async function extrasWrite(action,body,localFn,msg){
- try{const d=await api(action,body);
+ try{const d=await api(action,body);state.lastExtrasResponse=d;
   if(d&&(d.secret||d.apiSecret||(d.apiKey&&d.apiKey.secret)||(d.data&&d.data.secret)))
    state.lastApiSecret=d.secret||d.apiSecret||(d.apiKey&&d.apiKey.secret)||(d.data&&d.data.secret);
   if(d&&d.extras){state.extras=normalizeExtras(d.extras);state.extrasLive=true;persistExtras();}
@@ -921,7 +1013,9 @@ function renderExtras(){if(!state.extras)return;
  renderFutures();renderEarn();renderP2p();renderConvert();renderNfts();
  renderLaunchpad();renderCopy();renderBots();renderReferral();
  renderOptions();renderMargin();renderLoans();renderPay();renderWeb3();
- renderAcademy();renderVip();renderApiKeys();renderSubAccounts();renderTax();}
+ renderAcademy();renderVip();renderApiKeys();renderSubAccounts();renderTax();
+ renderAdvBots();renderFuturesGrid();renderDual();renderSharkFin();renderMining();
+ renderOtc();renderGiftCards();renderRedPackets();renderSquare();renderAnnouncements();}
 
 // ----- futures -----
 function futMark(p){const m=state.markets.find(x=>x.symbol===p.symbol);
@@ -2081,6 +2175,490 @@ async function downloadTaxCsv(){
  setTimeout(()=>URL.revokeObjectURL(a.href),1000);
  toast(t('downloadCsv'));}
 
+// ----- extras 3: adv bots / futures grid / dual / shark fin / mining / otc /
+// gift cards / red packets / square / announcements (all DEMO) -----
+function preserveInputs(id){const box=$(id);const vals={};if(!box)return vals;
+ box.querySelectorAll('input').forEach(i=>{if(i.id)vals[i.id]=i.value;});return vals;}
+function restoreInputs(vals){Object.keys(vals||{}).forEach(id=>{const el=$(id);if(el)el.value=vals[id];});}
+function prefillRange(symId,loId,hiId){const sym=$(symId)&&$(symId).value;if(!sym)return;
+ const p=market(sym).price;if(!p)return;
+ const lo=$(loId),hi=$(hiId);
+ if(lo&&!lo.value)lo.value=String(+(p*0.9).toPrecision(6));
+ if(hi&&!hi.value)hi.value=String(+(p*1.1).toPrecision(6));}
+function rangeBotRow(b,stopAttr){const running=String(b.status).toLowerCase()==='running';
+ const detail=b.type==='dca'
+  ?t('dcaAmount')+': '+fmtNum(b.amount,2)+' USDT · '+t('intervalHours')+': '+esc(b.intervalHours||24)
+  :t('priceRange')+': '+fmtPrice(b.lowerPrice)+' – '+fmtPrice(b.upperPrice)+' · '+t('gridCount')+': '+esc(b.grids||'—');
+ const dir=b.direction?' · '+esc(String(b.direction).toUpperCase())+(b.leverage?' '+esc(b.leverage)+'x':''):'';
+ return '<div class="mini-row"><span><strong>'+esc(String(b.type||'grid').toUpperCase())+' · '+
+  esc(b.symbol||'')+dir+'</strong><br><small class="muted">'+esc(b.code||b.id||'')+' · '+detail+
+  '</small></span><span>'+t('investment')+': '+fmtNum(b.investment,2)+' USDT</span>'+
+  '<span class="'+((+b.profit||0)>=0?'up':'down')+'">'+t('profit')+': '+signed(+b.profit||0)+' USDT</span>'+
+  '<span>'+esc(statusLabel(b.status))+'</span>'+
+  (running?'<button type="button" class="ghost-btn small-btn" '+stopAttr+'="'+esc(b.code||b.id)+'">'+
+   t('stopBot')+'</button>':'')+'</div>';}
+
+// ----- advanced bots + backtest -----
+function renderAdvBots(){if(!$('advBotList'))return;
+ prefillRange('advGridSymbol','advLower','advUpper');prefillRange('btSymbol','btLower','btUpper');
+ const bots=state.extras.advBots.bots||[];
+ $('advBotList').innerHTML=bots.length?bots.map(b=>rangeBotRow(b,'data-stop-adv')).join('')
+  :'<p class="muted small">'+t('noAdvBots')+'</p>';
+ document.querySelectorAll('[data-stop-adv]').forEach(b=>b.onclick=()=>stopAdvBot(b.dataset.stopAdv));
+ if(state.backtestResult)renderBacktest(state.backtestResult);}
+async function createAdvBot(kind){
+ const symbol=$(kind==='dca'?'advDcaSymbol':'advGridSymbol').value||state.symbol;
+ const investment=parseFloat($(kind==='dca'?'advDcaInvestment':'advInvestment').value);
+ if(!investment||investment<=0)return toast(t('enterAmount'));
+ if(investment>(state.wallet.USDT||0)+1e-9)return toast(t('insufficient')+' (USDT)');
+ let body;
+ if(kind==='dca'){const amount=parseFloat($('advDcaAmount').value);
+  const intervalHours=parseFloat($('advDcaInterval').value)||24;
+  if(!amount||amount<=0)return toast(t('enterAmount'));
+  body={type:'dca',symbol,amount,intervalHours,investment,demo:true};}
+ else{const lowerPrice=parseFloat($('advLower').value),upperPrice=parseFloat($('advUpper').value);
+  const grids=Math.max(2,Math.round(parseFloat($('advGrids').value)||20));
+  if(!(lowerPrice>0)||!(upperPrice>lowerPrice))return toast(t('invalidRange'));
+  body={type:'grid',symbol,lowerPrice,upperPrice,grids,investment,demo:true};}
+ const ok=await extrasWrite('createAdvBot',body,()=>{
+  if(!debit('USDT',investment))return false;
+  state.extras.advBots.bots.unshift({id:uid('adv'),code:'ADV-'+Date.now().toString(36).toUpperCase(),
+   ...body,status:'running',profit:0,startPrice:market(symbol).price,created_at:Date.now()});
+  return true;},t('advBotCreated'));
+ if(ok)renderAdvBots();}
+async function stopAdvBot(key){const b=findBy(state.extras.advBots.bots,key);if(!b)return;
+ await extrasWrite('stopAdvBot',{id:b.id,code:b.code,demo:true},()=>{
+  const profit=(+b.profit||0)||(+b.investment||0)*0.015;
+  credit('USDT',Math.max(0,(+b.investment||0)+profit));
+  b.profit=profit;b.status='stopped';return true;},t('advBotStopped'));}
+function localBacktest(p){let seed=11;const key=p.symbol+p.lowerPrice+p.upperPrice+p.grids+p.days;
+ for(const ch of String(key))seed=seed*31+ch.charCodeAt(0);
+ const rnd=()=>{seed=(seed*1103515245+12345)%2147483648;return seed/2147483648;};
+ const steps=Math.max(20,Math.min(180,p.days*2));const start=market(p.symbol).price||p.lowerPrice;
+ let price=start,equity=p.investment,peak=equity,maxDd=0,trades=0,level=null;
+ const spacing=(p.upperPrice-p.lowerPrice)/Math.max(1,p.grids);
+ const curve=[equity];
+ for(let i=0;i<steps;i++){const prev=price;
+  price=Math.max(p.lowerPrice*0.92,Math.min(p.upperPrice*1.08,price*(1+(rnd()-0.492)*0.02)));
+  const lv=Math.floor((price-p.lowerPrice)/spacing);
+  if(level!=null&&lv!==level&&price>=p.lowerPrice&&price<=p.upperPrice){
+   trades+=Math.abs(lv-level);
+   equity+=Math.abs(lv-level)*(p.investment/Math.max(1,p.grids))*(spacing/Math.max(price,1e-9))*0.9;}
+  level=lv;
+  const marked=equity*(0.85+0.15*price/start);
+  peak=Math.max(peak,marked);maxDd=Math.max(maxDd,peak?(peak-marked)/peak*100:0);
+  curve.push(+marked.toFixed(2));}
+ const finalEquity=curve[curve.length-1];
+ return{symbol:p.symbol,returnPct:+((finalEquity-p.investment)/p.investment*100).toFixed(2),
+  trades,maxDrawdown:+maxDd.toFixed(2),finalEquity,investment:p.investment,equityCurve:curve};}
+function renderBacktest(r){const box=$('btResult');if(!box||!r)return;
+ const curve=Array.isArray(r.equityCurve)?r.equityCurve:(Array.isArray(r.curve)?r.curve:[]);
+ box.innerHTML=
+  '<div class="mini-row"><span>'+t('returnPct')+'</span><strong class="'+((+r.returnPct||0)>=0?'up':'down')+'">'+
+   signed(+r.returnPct||0)+'%</strong></div>'+
+  '<div class="mini-row"><span>'+t('tradesCount')+'</span><strong>'+fmtNum(r.trades||0,0)+'</strong></div>'+
+  '<div class="mini-row"><span>'+t('maxDrawdown')+'</span><strong class="down">'+
+   fmtNum(r.maxDrawdown||0,2)+'%</strong></div>'+
+  (r.finalEquity!=null?'<div class="mini-row"><span>'+t('payout')+'</span><strong>'+
+   fmtNum(r.finalEquity,2)+' USDT</strong></div>':'');
+ const cv=$('btCanvas');if(!cv||curve.length<2)return;
+ const dpr=window.devicePixelRatio||1;const w=cv.clientWidth||560,h=160;
+ cv.width=w*dpr;cv.height=h*dpr;const ctx=cv.getContext('2d');ctx.scale(dpr,dpr);
+ const min=Math.min(...curve),max=Math.max(...curve),span=(max-min)||1;
+ ctx.clearRect(0,0,w,h);ctx.beginPath();
+ curve.forEach((v,i)=>{const x=8+(w-16)*i/(curve.length-1);
+  const y=h-12-(h-24)*(v-min)/span;i?ctx.lineTo(x,y):ctx.moveTo(x,y);});
+ ctx.strokeStyle=(+r.returnPct||0)>=0?'#0ecb81':'#f6465d';ctx.lineWidth=2;ctx.stroke();
+ ctx.fillStyle='#848e9c';ctx.font='11px sans-serif';
+ ctx.fillText(t('equityCurve')+' · '+fmtNum(min,0)+' – '+fmtNum(max,0)+' USDT',8,14);}
+async function runBacktest(){const symbol=$('btSymbol').value||state.symbol;
+ const lowerPrice=parseFloat($('btLower').value),upperPrice=parseFloat($('btUpper').value);
+ const grids=Math.max(2,Math.round(parseFloat($('btGrids').value)||20));
+ const investment=parseFloat($('btInvestment').value)||1000;
+ const days=Math.max(1,Math.round(parseFloat($('btDays').value)||30));
+ if(!(lowerPrice>0)||!(upperPrice>lowerPrice))return toast(t('invalidRange'));
+ if(!(investment>0))return toast(t('enterAmount'));
+ const params={symbol,lowerPrice,upperPrice,grids,investment,days};
+ const local=localBacktest(params);state.backtestResult=local;
+ state.lastExtrasResponse=null;
+ await extrasWrite('backtestBot',{...params,demo:true},()=>{
+  state.extras.advBots.backtest=local;return true;},t('backtestDone'));
+ const d=state.lastExtrasResponse;
+ const remote=d&&(d.backtest||d.result||(d.data&&(d.data.backtest||d.data.result)));
+ if(remote&&(remote.returnPct!=null||remote.trades!=null))state.backtestResult=remote;
+ else if(state.extras.advBots.backtest&&state.extras.advBots.backtest.returnPct!=null)
+  state.backtestResult=state.extras.advBots.backtest;
+ renderBacktest(state.backtestResult);}
+
+// ----- futures grid -----
+function renderFuturesGrid(){if(!$('fgList'))return;
+ prefillRange('fgSymbol','fgLower','fgUpper');
+ $('fgLevVal').textContent=($('fgLeverage').value||1)+'x';
+ $('fgAvail').textContent=t('available')+': '+fmtNum(state.wallet.USDT||0,2)+' USDT';
+ const bots=state.extras.futuresGrid.bots||[];
+ $('fgList').innerHTML=bots.length?bots.map(b=>rangeBotRow(
+   {type:'futures grid',...b},'data-stop-fg')).join('')
+  :'<p class="muted small">'+t('noFuturesGrids')+'</p>';
+ document.querySelectorAll('[data-stop-fg]').forEach(b=>b.onclick=()=>stopFuturesGrid(b.dataset.stopFg));}
+async function createFuturesGrid(){const symbol=$('fgSymbol').value||state.symbol;
+ const direction=$('fgDirection').value||'neutral';
+ const leverage=Math.max(1,Math.min(50,+$('fgLeverage').value||1));
+ const lowerPrice=parseFloat($('fgLower').value),upperPrice=parseFloat($('fgUpper').value);
+ const grids=Math.max(2,Math.round(parseFloat($('fgGrids').value)||20));
+ const investment=parseFloat($('fgInvestment').value);
+ if(!(lowerPrice>0)||!(upperPrice>lowerPrice))return toast(t('invalidRange'));
+ if(!investment||investment<=0)return toast(t('enterAmount'));
+ if(investment>(state.wallet.USDT||0)+1e-9)return toast(t('insufficient')+' (USDT)');
+ const body={symbol,direction,leverage,lowerPrice,upperPrice,grids,investment,demo:true};
+ await extrasWrite('createFuturesGrid',body,()=>{
+  if(!debit('USDT',investment))return false;
+  state.extras.futuresGrid.bots.unshift({id:uid('fg'),code:'FG-'+Date.now().toString(36).toUpperCase(),
+   ...body,status:'running',profit:0,startPrice:market(symbol).price,created_at:Date.now()});
+  return true;},t('fgCreated'));}
+async function stopFuturesGrid(key){const b=findBy(state.extras.futuresGrid.bots,key);if(!b)return;
+ await extrasWrite('stopFuturesGrid',{id:b.id,code:b.code,demo:true},()=>{
+  const profit=(+b.profit||0)||(+b.investment||0)*0.02;
+  credit('USDT',Math.max(0,(+b.investment||0)+profit));
+  b.profit=profit;b.status='stopped';return true;},t('fgStopped'));}
+
+// ----- dual investment / shark fin -----
+function subRow(s,settleAttr){const active=String(s.status).toLowerCase()==='active';
+ return '<div class="mini-row"><span><strong>'+esc(s.asset||'')+'</strong><br><small class="muted">'+
+  esc(s.code||s.id||'')+' · '+t('apr')+': '+fmtNum(s.apr!=null?s.apr:(s.aprHigh||0),2)+'%'+
+  (s.targetPrice?' · '+t('targetPrice')+': '+fmtPrice(s.targetPrice):'')+
+  (s.lowerPrice?' · '+t('priceRange')+': '+fmtPrice(s.lowerPrice)+' – '+fmtPrice(s.upperPrice):'')+
+  '</small></span><span>'+fmtNum(s.amount,2)+' USDT</span>'+
+  '<span class="muted">'+t('settlementDate')+': '+(s.settlementDate?fmtTime(s.settlementDate):'—')+'</span>'+
+  (s.payout!=null?'<span class="up">'+t('payout')+': '+fmtNum(s.payout,2)+' USDT</span>':'')+
+  '<span>'+esc(statusLabel(s.status))+'</span>'+
+  (active?'<button type="button" class="ghost-btn small-btn" '+settleAttr+'="'+esc(s.code||s.id)+'">'+
+   t('settle')+'</button>':'')+'</div>';}
+function renderDual(){if(!$('dualProducts'))return;
+ const vals=preserveInputs('dualProducts');
+ $('dualProducts').innerHTML=(state.extras.dual.products||[]).map(p=>
+  '<div class="card"><span class="tag">DEMO</span><h3>'+esc(p.asset)+' / USDT</h3>'+
+  '<p class="muted small">'+t('targetPrice')+': <strong>'+fmtPrice(p.targetPrice)+'</strong><br>'+
+  t('apr')+': <strong class="up">'+fmtNum(p.apr,2)+'%</strong> · '+t('termDays')+': '+esc(p.termDays||'—')+'<br>'+
+  t('settlementDate')+': '+(p.settlementDate?fmtTime(p.settlementDate):'—')+'<br>'+
+  t('minAmount')+': '+fmtNum(p.minAmount||0,2)+' USDT</p>'+
+  '<label class="field"><span>'+t('amount')+' (USDT)</span>'+
+  '<input id="dualAmt-'+esc(p.id||p.code)+'" type="number" min="0" step="any" inputmode="decimal" placeholder="100"></label>'+
+  '<button type="button" class="yellow-btn wide" data-sub-dual="'+esc(p.code||p.id)+'">'+
+  t('subscribe')+' (DEMO)</button></div>').join('');
+ restoreInputs(vals);
+ document.querySelectorAll('[data-sub-dual]').forEach(b=>b.onclick=()=>subscribeDual(b.dataset.subDual));
+ const subs=state.extras.dual.subscriptions||[];
+ $('dualSubs').innerHTML=subs.length?subs.map(s=>subRow(s,'data-settle-dual')).join('')
+  :'<p class="muted small">'+t('noDualSubs')+'</p>';
+ document.querySelectorAll('[data-settle-dual]').forEach(b=>b.onclick=()=>settleDual(b.dataset.settleDual));}
+async function subscribeDual(key){const p=findBy(state.extras.dual.products,key);if(!p)return;
+ const input=$('dualAmt-'+(p.id||p.code));const amount=parseFloat(input&&input.value);
+ if(!amount||amount<=0)return toast(t('enterAmount'));
+ if(p.minAmount&&amount<+p.minAmount)return toast(t('minAmount')+': '+fmtNum(p.minAmount,2)+' USDT');
+ if(amount>(state.wallet.USDT||0)+1e-9)return toast(t('insufficient')+' (USDT)');
+ await extrasWrite('subscribeDual',{productId:p.id,code:p.code,asset:p.asset,amount,demo:true},()=>{
+  if(!debit('USDT',amount))return false;
+  state.extras.dual.subscriptions.unshift({id:uid('dual'),code:'DUALS-'+Date.now().toString(36).toUpperCase(),
+   productId:p.id,asset:p.asset,targetPrice:p.targetPrice,apr:p.apr,amount,termDays:p.termDays,
+   settlementDate:p.settlementDate||Date.now()+86400000*(+p.termDays||7),
+   status:'active',created_at:Date.now()});return true;},t('dualSubscribed'));}
+async function settleDual(key){const s=findBy(state.extras.dual.subscriptions,key);if(!s)return;
+ await extrasWrite('settleDual',{id:s.id,code:s.code,demo:true},()=>{
+  const payout=(+s.amount||0)*(1+(+s.apr||0)/100*(+s.termDays||7)/365);
+  credit('USDT',payout);s.payout=+payout.toFixed(2);s.status='settled';return true;},
+  t('dualSettled'));}
+function renderSharkFin(){if(!$('sharkProducts'))return;
+ const vals=preserveInputs('sharkProducts');
+ $('sharkProducts').innerHTML=(state.extras.sharkFin.products||[]).map(p=>
+  '<div class="card"><span class="tag">DEMO</span><h3>'+esc(p.asset)+' / USDT</h3>'+
+  '<p class="muted small">'+t('priceRange')+': <strong>'+fmtPrice(p.lowerPrice)+' – '+fmtPrice(p.upperPrice)+'</strong><br>'+
+  t('aprTiers')+': '+t('inRangeApr')+' <strong class="up">'+fmtNum(p.aprHigh,2)+'%</strong> · '+
+  t('outRangeApr')+' '+fmtNum(p.aprLow,2)+'%<br>'+
+  t('termDays')+': '+esc(p.termDays||'—')+' · '+t('settlementDate')+': '+
+  (p.settlementDate?fmtTime(p.settlementDate):'—')+'<br>'+
+  t('minAmount')+': '+fmtNum(p.minAmount||0,2)+' USDT</p>'+
+  '<label class="field"><span>'+t('amount')+' (USDT)</span>'+
+  '<input id="sharkAmt-'+esc(p.id||p.code)+'" type="number" min="0" step="any" inputmode="decimal" placeholder="100"></label>'+
+  '<button type="button" class="yellow-btn wide" data-sub-shark="'+esc(p.code||p.id)+'">'+
+  t('subscribe')+' (DEMO)</button></div>').join('');
+ restoreInputs(vals);
+ document.querySelectorAll('[data-sub-shark]').forEach(b=>b.onclick=()=>subscribeSharkFin(b.dataset.subShark));
+ const subs=state.extras.sharkFin.subscriptions||[];
+ $('sharkSubs').innerHTML=subs.length?subs.map(s=>subRow(s,'data-settle-shark')).join('')
+  :'<p class="muted small">'+t('noSharkSubs')+'</p>';
+ document.querySelectorAll('[data-settle-shark]').forEach(b=>b.onclick=()=>settleSharkFin(b.dataset.settleShark));}
+async function subscribeSharkFin(key){const p=findBy(state.extras.sharkFin.products,key);if(!p)return;
+ const input=$('sharkAmt-'+(p.id||p.code));const amount=parseFloat(input&&input.value);
+ if(!amount||amount<=0)return toast(t('enterAmount'));
+ if(p.minAmount&&amount<+p.minAmount)return toast(t('minAmount')+': '+fmtNum(p.minAmount,2)+' USDT');
+ if(amount>(state.wallet.USDT||0)+1e-9)return toast(t('insufficient')+' (USDT)');
+ await extrasWrite('subscribeSharkFin',{productId:p.id,code:p.code,asset:p.asset,amount,demo:true},()=>{
+  if(!debit('USDT',amount))return false;
+  state.extras.sharkFin.subscriptions.unshift({id:uid('shark'),code:'SHARKS-'+Date.now().toString(36).toUpperCase(),
+   productId:p.id,asset:p.asset,lowerPrice:p.lowerPrice,upperPrice:p.upperPrice,
+   aprLow:p.aprLow,aprHigh:p.aprHigh,apr:p.aprHigh,amount,termDays:p.termDays,
+   settlementDate:p.settlementDate||Date.now()+86400000*(+p.termDays||14),
+   status:'active',created_at:Date.now()});return true;},t('sharkSubscribed'));}
+async function settleSharkFin(key){const s=findBy(state.extras.sharkFin.subscriptions,key);if(!s)return;
+ await extrasWrite('settleSharkFin',{id:s.id,code:s.code,demo:true},()=>{
+  const spot=priceOf(s.asset);
+  const inRange=spot>=(+s.lowerPrice||0)&&spot<=(+s.upperPrice||Infinity);
+  const apr=inRange?(+s.aprHigh||0):(+s.aprLow||0);
+  const payout=(+s.amount||0)*(1+apr/100*(+s.termDays||14)/365);
+  credit('USDT',payout);s.apr=apr;s.payout=+payout.toFixed(2);s.status='settled';return true;},
+  t('sharkSettled'));}
+
+// ----- mining -----
+function renderMining(){if(!$('miningStats'))return;
+ const m=state.extras.mining;const pool=m.pool||{};const earn=m.earnings||{};
+ const workers=m.workers||[];
+ const myHash=workers.filter(w=>String(w.status).toLowerCase()==='online')
+  .reduce((a,w)=>a+(+w.hashrate||0),0);
+ $('miningStats').innerHTML=
+  '<div class="stat"><span>'+t('hashrate')+'</span><strong>'+fmtNum(myHash,1)+' '+esc(pool.unit||'TH/s')+'</strong></div>'+
+  '<div class="stat"><span>'+t('poolHashrate')+'</span><strong>'+fmtNum(pool.hashrate||myHash,1)+' '+esc(pool.unit||'TH/s')+'</strong></div>'+
+  '<div class="stat"><span>'+t('workersOnline')+'</span><strong>'+
+   fmtNum(pool.workersOnline!=null?pool.workersOnline:workers.length,0)+'</strong></div>'+
+  '<div class="stat"><span>'+t('unpaidEarnings')+'</span><strong class="up">'+
+   fmtNum(earn.unpaid||0,2)+' '+esc(earn.asset||'USDT')+'</strong></div>'+
+  '<div class="stat"><span>'+t('totalEarnings')+'</span><strong>'+
+   fmtNum(earn.total||0,2)+' '+esc(earn.asset||'USDT')+'</strong></div>';
+ $('miningPool').innerHTML='<div class="mini-row"><span><strong>'+esc(pool.name||t('miningPool'))+
+  '</strong><br><small class="muted">'+t('coin')+': '+esc(pool.coin||'BTC')+' · '+
+  t('fee')+': '+fmtNum(pool.feePercent||0,2)+'%</small></span><span class="tag">DEMO</span></div>';
+ $('miningWorkers').innerHTML=workers.length?workers.map(w=>
+  '<div class="mini-row"><span><strong>'+esc(w.name||w.code||w.id)+'</strong><br><small class="muted">'+
+  esc(w.code||w.id||'')+' · '+t('coin')+': '+esc(w.coin||'BTC')+'</small></span>'+
+  '<span>'+t('hashrate')+': '+fmtNum(w.hashrate||0,1)+' '+esc(w.unit||'TH/s')+'</span>'+
+  '<span class="'+(String(w.status).toLowerCase()==='online'?'up':'down')+'">'+
+  esc(statusLabel(w.status||'online'))+'</span></div>').join('')
+  :'<p class="muted small">'+t('noWorkers')+'</p>';}
+async function addMiner(){const name=$('minerName').value.trim()||('rig-'+Date.now().toString(36));
+ const hashrate=parseFloat($('minerHashrate').value);const coin=$('minerCoin').value||'BTC';
+ if(!hashrate||hashrate<=0)return toast(t('enterValid'));
+ const ok=await extrasWrite('addMiner',{name,hashrate,coin,demo:true},()=>{
+  const m=state.extras.mining;
+  m.workers.unshift({id:uid('mine'),code:'MINE-'+Date.now().toString(36).toUpperCase(),
+   name,coin,hashrate,unit:'TH/s',status:'online',created_at:Date.now()});
+  m.pool.hashrate=(+m.pool.hashrate||0)+hashrate;
+  m.pool.workersOnline=(+m.pool.workersOnline||0)+1;
+  m.earnings.unpaid=(+m.earnings.unpaid||0)+hashrate*0.01;return true;},t('workerAdded'));
+ if(ok)$('minerName').value='';}
+async function claimMining(){const earn=state.extras.mining.earnings||{};
+ if(!(earn.unpaid>0))return toast(t('noEarnings'));
+ await extrasWrite('claimMining',{demo:true},()=>{
+  const amt=+state.extras.mining.earnings.unpaid||0;if(!(amt>0))return false;
+  credit(state.extras.mining.earnings.asset||'USDT',amt);
+  state.extras.mining.earnings.total=(+state.extras.mining.earnings.total||0)+amt;
+  state.extras.mining.earnings.unpaid=0;return true;},t('miningClaimed'));}
+
+// ----- OTC -----
+function activeOtcQuote(){return (state.extras.otc.quotes||[])
+ .find(q=>String(q.status).toLowerCase()==='quoted'&&(!q.expiresAt||q.expiresAt>Date.now()))||null;}
+function renderOtc(){if(!$('otcQuoteBox'))return;
+ const q=activeOtcQuote();
+ $('otcQuoteBox').innerHTML=q?
+  '<div class="mini-row"><span>'+t('pair')+'</span><strong>'+esc(q.symbol)+' · '+
+   esc(String(q.side||'').toUpperCase())+'</strong></div>'+
+  '<div class="mini-row"><span>'+t('quotePrice')+'</span><strong>'+fmtPrice(q.quotePrice)+' USDT</strong></div>'+
+  '<div class="mini-row"><span>'+t('spread')+'</span><strong>'+fmtNum(q.spreadPercent||0,3)+'%</strong></div>'+
+  '<div class="mini-row"><span>'+t('amount')+'</span><strong>'+fmtQty(q.amount)+'</strong></div>'+
+  '<div class="mini-row"><span>'+t('total')+'</span><strong>'+
+   fmtNum(q.total!=null?q.total:(+q.amount||0)*(+q.quotePrice||0),2)+' USDT</strong></div>'+
+  '<div class="mini-row"><span>'+t('quoteExpiry')+'</span><strong>'+
+   (q.expiresAt?fmtTime(q.expiresAt):'—')+'</strong></div>'
+  :'<p class="muted small">'+t('noQuote')+'</p>';
+ $('otcAcceptBtn').classList.toggle('hidden',!q);
+ const rows=state.extras.otc.quotes||[];
+ $('otcHistory').innerHTML=rows.length?rows.map(x=>
+  '<div class="mini-row"><span><strong>'+esc(x.symbol)+' · '+esc(String(x.side||'').toUpperCase())+
+  '</strong><br><small class="muted">'+esc(x.code||x.id||'')+'</small></span>'+
+  '<span>'+fmtQty(x.amount)+' @ '+fmtPrice(x.quotePrice)+'</span>'+
+  '<span>'+esc(statusLabel(x.status))+'</span></div>').join('')
+  :'<p class="muted small">'+t('noQuote')+'</p>';}
+async function requestOtcQuote(){const symbol=$('otcPair').value||state.symbol;
+ const side=$('otcSide').value||'buy';const amount=parseFloat($('otcAmount').value);
+ if(!amount||amount<=0)return toast(t('enterAmount'));
+ const spot=market(symbol).price;const spreadPercent=0.09;
+ const quotePrice=+(spot*(side==='buy'?1+spreadPercent/100:1-spreadPercent/100)).toPrecision(10);
+ const quote={id:uid('otc'),code:'OTC-'+Date.now().toString(36).toUpperCase(),symbol,side,amount,
+  quotePrice,spreadPercent,total:+(amount*quotePrice).toFixed(2),status:'quoted',
+  expiresAt:Date.now()+120000,created_at:Date.now()};
+ await extrasWrite('requestOtcQuote',{symbol,side,amount,demo:true},()=>{
+  state.extras.otc.quotes.forEach(x=>{if(String(x.status).toLowerCase()==='quoted')x.status='expired';});
+  state.extras.otc.quotes.unshift(quote);return true;},t('otcQuoteReady'));}
+async function acceptOtcQuote(){const q=activeOtcQuote();if(!q)return toast(t('noQuote'));
+ const base=String(q.symbol||'').replace(/USDT$/,'');
+ const total=+q.total||(+q.amount||0)*(+q.quotePrice||0);
+ if(q.side==='buy'&&total>(state.wallet.USDT||0)+1e-9)return toast(t('insufficient')+' (USDT)');
+ if(q.side==='sell'&&(+q.amount||0)>(state.wallet[base]||0)+1e-12)
+  return toast(t('insufficient')+' ('+base+')');
+ await extrasWrite('acceptOtcQuote',{id:q.id,code:q.code,demo:true},()=>{
+  if(q.side==='buy'){if(!debit('USDT',total))return false;credit(base,+q.amount||0);}
+  else{if(!debit(base,+q.amount||0))return false;credit('USDT',total);}
+  q.status='accepted';
+  state.extras.otc.orders.unshift({...q,accepted_at:Date.now()});return true;},t('otcAccepted'));}
+
+// ----- gift cards -----
+function renderGiftCards(){if(!$('giftList'))return;
+ const cards=state.extras.giftCards.cards||[];
+ $('giftList').innerHTML=cards.length?cards.map(c=>
+  '<div class="card gift-card theme-'+esc(c.theme||'gold')+'"><span class="tag">DEMO</span>'+
+  '<h3>'+fmtNum(c.amount,2)+' '+esc(c.asset||'USDT')+'</h3>'+
+  '<p class="muted small">'+t('theme')+': '+esc(t('theme'+String(c.theme||'gold')[0].toUpperCase()+
+   String(c.theme||'gold').slice(1))) +'<br>'+t('status')+': '+esc(statusLabel(c.status))+'</p>'+
+  '<div class="demo-address"><code>'+esc(c.code||c.id)+'</code>'+
+  '<button type="button" class="ghost-btn small-btn" data-copy-gift="'+esc(c.code||c.id)+'">'+
+  t('copy')+'</button></div></div>').join('')
+  :'<p class="muted small">'+t('noGiftCards')+'</p>';
+ document.querySelectorAll('[data-copy-gift]').forEach(b=>b.onclick=()=>copyText(b.dataset.copyGift));}
+async function buyGiftCard(){const amount=parseFloat($('giftAmount').value);
+ const theme=$('giftTheme').value||'gold';
+ if(!amount||amount<=0)return toast(t('enterAmount'));
+ if(amount>(state.wallet.USDT||0)+1e-9)return toast(t('insufficient')+' (USDT)');
+ const code='DEMO-GIFT-'+Math.random().toString(36).slice(2,8).toUpperCase();
+ state.lastExtrasResponse=null;
+ const ok=await extrasWrite('buyGiftCard',{amount,theme,demo:true},()=>{
+  if(!debit('USDT',amount))return false;
+  state.extras.giftCards.cards.unshift({id:uid('gift'),code,amount,theme,asset:'USDT',
+   status:'active',created_at:Date.now()});return true;},t('giftBought'));
+ if(ok){const d=state.lastExtrasResponse;
+  const newest=(state.extras.giftCards.cards||[])[0];
+  const shown=(d&&(d.code||(d.card&&d.card.code)||(d.giftCard&&d.giftCard.code)))||
+   (newest&&newest.code)||code;
+  $('giftCodeResult').innerHTML='<span>'+t('giftCode')+'</span><code>'+esc(shown)+'</code>'+
+   '<button type="button" class="ghost-btn small-btn" id="giftCodeCopy">'+t('copy')+'</button>';
+  $('giftCodeResult').classList.remove('hidden');
+  const cb=$('giftCodeCopy');if(cb)cb.onclick=()=>copyText(shown);
+  $('giftAmount').value='';}}
+async function redeemGiftCard(){const code=$('giftRedeemCode').value.trim();
+ if(!code)return toast(t('invalidGiftCode'));
+ const card=findBy(state.extras.giftCards.cards,code);
+ if(!card||String(card.status).toLowerCase()!=='active')return toast(t('invalidGiftCode'));
+ const ok=await extrasWrite('redeemGiftCard',{code,demo:true},()=>{
+  credit(card.asset||'USDT',+card.amount||0);card.status='redeemed';
+  card.redeemed_at=Date.now();return true;},t('giftRedeemed'));
+ if(ok)$('giftRedeemCode').value='';}
+
+// ----- red packets -----
+function renderRedPackets(){if(!$('redList'))return;
+ const packets=state.extras.redPackets.packets||[];
+ $('redList').innerHTML=packets.length?packets.map(p=>{
+  const claimedCount=+p.claimedCount||0,count=+p.count||1;
+  const pct=Math.min(100,claimedCount/count*100);
+  const canClaim=!p.claimedByMe&&claimedCount<count&&String(p.status).toLowerCase()==='active';
+  return '<div class="card red-card"><span class="tag">DEMO</span><h3>🧧 '+
+   fmtNum(p.total,2)+' USDT</h3><p class="muted small">'+esc(p.message||'')+'<br>'+
+   t('claimedProgress')+': '+claimedCount+' / '+count+' · '+
+   fmtNum(p.claimedAmount||0,2)+' / '+fmtNum(p.total,2)+' USDT · '+
+   t('remaining')+': '+fmtNum(Math.max(0,(+p.total||0)-(+p.claimedAmount||0)),2)+' USDT</p>'+
+   '<div class="progress"><div class="progress-fill" style="width:'+pct+'%"></div></div>'+
+   '<p class="muted small">'+esc(p.code||p.id||'')+' · '+esc(statusLabel(p.status))+'</p>'+
+   (canClaim?'<button type="button" class="yellow-btn wide" data-claim-red="'+esc(p.code||p.id)+'">'+
+    t('claim')+' (DEMO)</button>':'')+'</div>';}).join('')
+  :'<p class="muted small">'+t('noRedPackets')+'</p>';
+ document.querySelectorAll('[data-claim-red]').forEach(b=>b.onclick=()=>claimRedPacket(b.dataset.claimRed));}
+async function createRedPacket(){const total=parseFloat($('redTotal').value);
+ const count=Math.max(1,Math.round(parseFloat($('redCount').value)||1));
+ const message=$('redMessage').value.trim();
+ if(!total||total<=0)return toast(t('enterAmount'));
+ if(total>(state.wallet.USDT||0)+1e-9)return toast(t('insufficient')+' (USDT)');
+ const ok=await extrasWrite('createRedPacket',{total,count,message,demo:true},()=>{
+  if(!debit('USDT',total))return false;
+  state.extras.redPackets.packets.unshift({id:uid('red'),code:'RED-'+Date.now().toString(36).toUpperCase(),
+   total,count,claimedCount:0,claimedAmount:0,message,status:'active',claimedByMe:false,
+   created_at:Date.now()});return true;},t('redCreated'));
+ if(ok){$('redTotal').value='';$('redMessage').value='';}}
+async function claimRedPacket(key){const p=findBy(state.extras.redPackets.packets,key);if(!p)return;
+ if(p.claimedByMe||(+p.claimedCount||0)>=(+p.count||1))return toast(t('alreadyClaimed'));
+ await extrasWrite('claimRedPacket',{id:p.id,code:p.code,demo:true},()=>{
+  const left=Math.max(0,(+p.total||0)-(+p.claimedAmount||0));
+  const slots=Math.max(1,(+p.count||1)-(+p.claimedCount||0));
+  const share=slots===1?left:+(left/slots*(0.6+Math.random()*0.8)).toFixed(2);
+  credit('USDT',share);p.claimedAmount=+( (+p.claimedAmount||0)+share).toFixed(2);
+  p.claimedCount=(+p.claimedCount||0)+1;p.claimedByMe=true;p.myShare=share;
+  if(p.claimedCount>=(+p.count||1))p.status='completed';return true;},t('redClaimed'));}
+
+// ----- square -----
+function renderSquare(){if(!$('squareFeed'))return;
+ const following=state.extras.square.following||[];
+ const posts=state.extras.square.posts||[];
+ $('squareFeed').innerHTML=posts.length?posts.map(p=>{
+  const isFollowing=following.includes(p.author);
+  return '<div class="card square-post"><div class="square-head"><strong>'+esc(p.author||'')+
+   '</strong><span class="tag">DEMO</span><span class="muted small">'+
+   (p.created_at?fmtTime(p.created_at):'')+'</span>'+
+   '<button type="button" class="ghost-btn small-btn" data-follow-square="'+esc(p.author||'')+'">'+
+   t(isFollowing?'following':'follow')+'</button></div>'+
+   '<p>'+esc(p.text||p.content||'')+'</p>'+
+   '<button type="button" class="ghost-btn small-btn'+(p.likedByMe?' liked':'')+
+   '" data-like-square="'+esc(p.code||p.id)+'">♥ '+t('like')+' · '+fmtNum(p.likes||0,0)+'</button></div>';}).join('')
+  :'<p class="muted small">'+t('noPosts')+'</p>';
+ document.querySelectorAll('[data-like-square]').forEach(b=>b.onclick=()=>likeSquarePost(b.dataset.likeSquare));
+ document.querySelectorAll('[data-follow-square]').forEach(b=>b.onclick=()=>followSquareUser(b.dataset.followSquare));}
+async function createSquarePost(){const text=$('squareText').value.trim();if(!text)return;
+ const ok=await extrasWrite('createSquarePost',{text,author:'You (DEMO)',demo:true},()=>{
+  state.extras.square.posts.unshift({id:uid('sq'),code:'SQ-'+Date.now().toString(36).toUpperCase(),
+   author:'You (DEMO)',text,likes:0,likedByMe:false,created_at:Date.now()});return true;},
+  t('postCreated'));
+ if(ok)$('squareText').value='';}
+async function likeSquarePost(key){const p=findBy(state.extras.square.posts,key);if(!p)return;
+ await extrasWrite('likeSquarePost',{id:p.id,code:p.code,demo:true},()=>{
+  p.likedByMe=!p.likedByMe;p.likes=Math.max(0,(+p.likes||0)+(p.likedByMe?1:-1));return true;},
+  t('like'));}
+async function followSquareUser(author){if(!author)return;
+ await extrasWrite('followSquareUser',{author,demo:true},()=>{
+  const f=state.extras.square.following;const i=f.indexOf(author);
+  if(i>=0)f.splice(i,1);else f.push(author);return true;},t('following'));}
+
+// ----- announcements -----
+function annUnreadCount(){const a=state.extras&&state.extras.announcements;
+ if(!a)return 0;const items=a.items||[];
+ return items.some(x=>x&&'read' in x)?items.filter(x=>x&&!x.read).length:(+a.unread||0);}
+function updateAnnBadge(){const badge=$('annUnreadBadge');if(!badge)return;
+ const n=annUnreadCount();badge.textContent=n;badge.classList.toggle('hidden',!n);}
+function renderAnnouncements(){updateAnnBadge();if(!$('annList'))return;
+ const cat=$('annCategory')?$('annCategory').value:'all';
+ const items=(state.extras.announcements.items||[])
+  .filter(a=>cat==='all'||String(a.category||'system')===cat);
+ $('annList').innerHTML=items.length?items.map(a=>
+  '<div class="panel ann-item'+(a.read?'':' unread')+'"><div class="square-head">'+
+  '<span class="tag">'+esc(t('cat'+String(a.category||'system')[0].toUpperCase()+
+   String(a.category||'system').slice(1)))+'</span>'+
+  '<span class="tag">DEMO</span><span class="muted small">'+
+  (a.created_at?fmtTime(a.created_at):'')+'</span>'+
+  '<span class="'+(a.read?'muted':'up')+' small"><strong>'+
+  t(a.read?'read':'unread')+'</strong></span></div>'+
+  '<h3>'+esc(a.title||'')+'</h3><p class="muted">'+esc(a.body||a.content||'')+'</p>'+
+  (a.read?'':'<button type="button" class="ghost-btn small-btn" data-read-ann="'+
+   esc(a.code||a.id)+'">'+t('markRead')+'</button>')+'</div>').join('')
+  :'<p class="muted small">'+t('noAnnouncements')+'</p>';
+ document.querySelectorAll('[data-read-ann]').forEach(b=>b.onclick=()=>markAnnouncementRead(b.dataset.readAnn));}
+async function markAnnouncementRead(key){const a=findBy(state.extras.announcements.items,key);if(!a)return;
+ await extrasWrite('markAnnouncementRead',{id:a.id,code:a.code,demo:true},()=>{
+  a.read=true;state.extras.announcements.unread=annUnreadCount();return true;},
+  t('announcementRead'));updateAnnBadge();}
+
+// ----- extras 3 events -----
+function bindExtras3(){const on=(id,ev,fn)=>{const el=$(id);if(el)el[ev]=fn;};
+ on('advGridForm','onsubmit',e=>{e.preventDefault();createAdvBot('grid');});
+ on('advDcaForm','onsubmit',e=>{e.preventDefault();createAdvBot('dca');});
+ on('advGridSymbol','onchange',()=>{$('advLower').value='';$('advUpper').value='';renderAdvBots();});
+ on('btSymbol','onchange',()=>{$('btLower').value='';$('btUpper').value='';renderAdvBots();});
+ on('btRunBtn','onclick',runBacktest);
+ on('fgForm','onsubmit',e=>{e.preventDefault();createFuturesGrid();});
+ on('fgLeverage','oninput',renderFuturesGrid);
+ on('fgSymbol','onchange',()=>{$('fgLower').value='';$('fgUpper').value='';renderFuturesGrid();});
+ on('minerForm','onsubmit',e=>{e.preventDefault();addMiner();});
+ on('miningClaimBtn','onclick',claimMining);
+ on('otcForm','onsubmit',e=>{e.preventDefault();requestOtcQuote();});
+ on('otcAcceptBtn','onclick',acceptOtcQuote);
+ on('giftBuyForm','onsubmit',e=>{e.preventDefault();buyGiftCard();});
+ on('giftRedeemForm','onsubmit',e=>{e.preventDefault();redeemGiftCard();});
+ on('redForm','onsubmit',e=>{e.preventDefault();createRedPacket();});
+ on('squareForm','onsubmit',e=>{e.preventDefault();createSquarePost();});
+ on('annCategory','onchange',renderAnnouncements);}
+
 // ----- new extras events -----
 function bindNewExtras(){
  const on=(id,ev,fn)=>{const el=$(id);if(el)el[ev]=fn;};
@@ -2141,11 +2719,11 @@ function bindExtras(){
  $('refCodeForm').onsubmit=e=>{e.preventDefault();setReferralCode();};
  $('refCopyCode').onclick=()=>copyText($('refCode').textContent);
  $('refCopyLink').onclick=()=>copyText($('refLink').textContent);
- bindNewExtras();}
+ bindNewExtras();bindExtras3();}
 
 
 // ---------- admin ----------
-const SECTION_KEYS=['hero','markets','trade','portfolio','history','watchlist','alerts','news','futures','earn','p2p','convert','nft','launchpad','copy','bots','referral','options','margin','loans','pay','web3','academy','vip','apikeys','subaccounts','tax'];
+const SECTION_KEYS=['hero','markets','trade','portfolio','history','watchlist','alerts','news','futures','earn','p2p','convert','nft','launchpad','copy','bots','referral','options','margin','loans','pay','web3','academy','vip','apikeys','subaccounts','tax','advbots','futuresgrid','dual','sharkfin','mining','otc','giftcards','redpackets','square','announcements'];
 function fillAdminForm(){const s=state.site;
  $('admSiteName').value=s.siteName;$('admLogoText').value=s.logoText;
  $('admHeroTitle').value=s.heroTitle;$('admHeroSubtitle').value=s.heroSubtitle;
@@ -2167,7 +2745,9 @@ async function adminLogin(pw){state.adminPw=pw;sessionStorage.setItem('lbx_admin
 async function saveSiteFromForm(){const sections={hero:true,markets:true,trade:true,portfolio:true,
   history:true,watchlist:true,alerts:true,news:true,futures:true,earn:true,p2p:true,convert:true,
   nft:true,launchpad:true,copy:true,bots:true,referral:true,options:true,margin:true,loans:true,
-  pay:true,web3:true,academy:true,vip:true,apikeys:true,subaccounts:true,tax:true,...state.site.sections};
+  pay:true,web3:true,academy:true,vip:true,apikeys:true,subaccounts:true,tax:true,
+  advbots:true,futuresgrid:true,dual:true,sharkfin:true,mining:true,otc:true,giftcards:true,
+  redpackets:true,square:true,announcements:true,...state.site.sections};
  document.querySelectorAll('[data-section]').forEach(c=>{sections[c.dataset.section]=c.checked;});
  const site=mergeSite({...state.site,siteName:$('admSiteName').value.trim()||DEFAULT_SITE.siteName,
   logoText:$('admLogoText').value.trim(),heroTitle:$('admHeroTitle').value.trim(),

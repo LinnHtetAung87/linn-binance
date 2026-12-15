@@ -93,7 +93,7 @@ const DEFAULT_SITE = {
   font: 'system-ui',
   footerText: '© Linn Binance (DEMO) — fictional exchange software. ' + DISCLAIMER,
   disclaimer: DISCLAIMER,
-  sections: { hero: true, ticker: true, markets: true, trade: true, orderbook: true, chart: true, wallet: true, watchlist: true, alerts: true, news: true, futures: true, earn: true, p2p: true, convert: true, nft: true, launchpad: true, copy: true, bots: true, referral: true, options: true, margin: true, loans: true, pay: true, web3: true, academy: true, vip: true, apikeys: true, subaccounts: true, tax: true, footer: true },
+  sections: { hero: true, ticker: true, markets: true, trade: true, orderbook: true, chart: true, wallet: true, watchlist: true, alerts: true, news: true, futures: true, earn: true, p2p: true, convert: true, nft: true, launchpad: true, copy: true, bots: true, referral: true, options: true, margin: true, loans: true, pay: true, web3: true, academy: true, vip: true, apikeys: true, subaccounts: true, tax: true, advbots: true, futuresgrid: true, dual: true, sharkfin: true, mining: true, otc: true, giftcards: true, redpackets: true, square: true, announcements: true, footer: true },
   featuredSymbols: ['BTCUSDT', 'ETHUSDT', 'BNBUSDT', 'SOLUSDT'],
   defaultSymbol: 'BTCUSDT',
   feeRate: 0.001, // 0.10% simulated fee
@@ -122,10 +122,13 @@ function seedState() {
     site: mergeSite(null),
     wallet: [
       // USDT locked: 1,401.40 seed ETH limit buy + 1,000 futures margin + 5,000 earn stake + 2,000 bot
-      //   + 1,500 margin collateral + 7,000 sub-account balances (seed extras).
+      //   + 1,500 margin collateral + 7,000 sub-account balances (seed extras)
+      //   + 1,500 adv bot + 1,000 futures-grid bot + 1,000 dual + 800 shark fin
+      //   + 50 gift card + 65 red-packet remainder (new seed extras).
       // USDT available also reflects seed extras: -185 option premiums -145 Pay/card spend
-      //   +8,000 loan proceeds +10 Academy reward (all DEMO).
-      { asset: 'USDT', available: 89778.6, locked: 17901.4 },
+      //   +8,000 loan proceeds +10 Academy reward -4,350 new locks -100 red packet
+      //   (35 already claimed by demo claimants, 65 still locked; all DEMO).
+      { asset: 'USDT', available: 85328.6, locked: 22316.4 },
       { asset: 'BTC', available: 0.2, locked: 0.3 }, // locked: 0.2 loan collateral + 0.1 sub-account
       { asset: 'ETH', available: 4, locked: 1 }, // locked: 1 sub-account
       { asset: 'BNB', available: 20, locked: 0 },
@@ -160,7 +163,7 @@ function seedState() {
     ],
     logs: [],
     ...seedExtrasState(now),
-    seq: { order: 4, trade: 2, transaction: 2, alert: 3, news: 7, log: 1, futures: 2, earn: 2, p2pOffer: 7, p2pOrder: 3, conversion: 2, nft: 10, launchpadProject: 5, launchpadSubscription: 2, copyTrader: 7, copyFollow: 1, bot: 2, referral: 4, option: 3, margin: 2, loan: 2, payCard: 2, payTx: 3, web3Wallet: 4, web3Tx: 3, academyLesson: 4, academyProgress: 2, apiKey: 3, subAccount: 3 }
+    seq: { order: 4, trade: 2, transaction: 2, alert: 3, news: 7, log: 1, futures: 2, earn: 2, p2pOffer: 7, p2pOrder: 3, conversion: 2, nft: 10, launchpadProject: 5, launchpadSubscription: 2, copyTrader: 7, copyFollow: 1, bot: 2, referral: 4, option: 3, margin: 2, loan: 2, payCard: 2, payTx: 3, web3Wallet: 4, web3Tx: 3, academyLesson: 4, academyProgress: 2, apiKey: 3, subAccount: 3, advBot: 2, futuresGridBot: 2, dualProduct: 5, dualSubscription: 2, sharkFinProduct: 4, sharkFinSubscription: 2, miningWorker: 3, miningClaim: 2, otcQuote: 2, giftCard: 2, redPacket: 2, squarePost: 5, squareFollow: 2, announcement: 6 }
   };
 }
 let mem = seedState();
@@ -952,7 +955,48 @@ const EXTRA_ENTITIES = {
     json: ['permissions'] },
   subAccounts: { table: 'bin_sub_accounts', seq: 'subAccount', order: 'asc',
     cols: { code: 'code', name: 'name', email: 'email', status: 'status', balances: 'balances', created_at: 'created_at' },
-    json: ['balances'] }
+    json: ['balances'] },
+  advBots: { table: 'bin_adv_bots', seq: 'advBot', order: 'desc',
+    cols: { code: 'code', type: 'type', symbol: 'symbol', investment: 'investment', lowerPrice: 'lower_price', upperPrice: 'upper_price', grids: 'grids', dcaAmount: 'dca_amount', dcaInterval: 'dca_interval', status: 'status', profit: 'profit', startPrice: 'start_price', params: 'params', created_at: 'created_at', stopped_at: 'stopped_at' },
+    numeric: ['investment', 'lowerPrice', 'upperPrice', 'grids', 'dcaAmount', 'profit', 'startPrice'], json: ['params'] },
+  futuresGridBots: { table: 'bin_futures_grid_bots', seq: 'futuresGridBot', order: 'desc',
+    cols: { code: 'code', symbol: 'symbol', direction: 'direction', leverage: 'leverage', lowerPrice: 'lower_price', upperPrice: 'upper_price', grids: 'grids', investment: 'investment', status: 'status', profit: 'profit', entryPrice: 'entry_price', params: 'params', created_at: 'created_at', stopped_at: 'stopped_at' },
+    numeric: ['leverage', 'lowerPrice', 'upperPrice', 'grids', 'investment', 'profit', 'entryPrice'], json: ['params'] },
+  dualProducts: { table: 'bin_dual_products', seq: 'dualProduct', order: 'asc',
+    cols: { code: 'code', asset: 'asset', symbol: 'symbol', direction: 'direction', subscribeAsset: 'subscribe_asset', targetPrice: 'target_price', apr: 'apr', termDays: 'term_days', settlementAt: 'settlement_at', minAmount: 'min_amount', status: 'status', created_at: 'created_at' },
+    numeric: ['targetPrice', 'apr', 'termDays', 'minAmount'] },
+  dualSubscriptions: { table: 'bin_dual_subscriptions', seq: 'dualSubscription', order: 'desc',
+    cols: { code: 'code', productCode: 'product_code', asset: 'asset', symbol: 'symbol', direction: 'direction', subscribeAsset: 'subscribe_asset', amount: 'amount', targetPrice: 'target_price', apr: 'apr', termDays: 'term_days', settlementAt: 'settlement_at', status: 'status', outcome: 'outcome', settlePrice: 'settle_price', yieldAmount: 'yield_amount', settlementAsset: 'settlement_asset', settlementAmount: 'settlement_amount', created_at: 'created_at', settled_at: 'settled_at' },
+    numeric: ['amount', 'targetPrice', 'apr', 'termDays', 'settlePrice', 'yieldAmount', 'settlementAmount'] },
+  sharkFinProducts: { table: 'bin_shark_fin_products', seq: 'sharkFinProduct', order: 'asc',
+    cols: { code: 'code', asset: 'asset', symbol: 'symbol', lowerPrice: 'lower_price', upperPrice: 'upper_price', baseApr: 'base_apr', enhancedApr: 'enhanced_apr', aprTiers: 'apr_tiers', termDays: 'term_days', settlementAt: 'settlement_at', minAmount: 'min_amount', status: 'status', created_at: 'created_at' },
+    numeric: ['lowerPrice', 'upperPrice', 'baseApr', 'enhancedApr', 'termDays', 'minAmount'], json: ['aprTiers'] },
+  sharkFinSubscriptions: { table: 'bin_shark_fin_subscriptions', seq: 'sharkFinSubscription', order: 'desc',
+    cols: { code: 'code', productCode: 'product_code', asset: 'asset', symbol: 'symbol', amount: 'amount', lowerPrice: 'lower_price', upperPrice: 'upper_price', baseApr: 'base_apr', enhancedApr: 'enhanced_apr', aprTiers: 'apr_tiers', termDays: 'term_days', settlementAt: 'settlement_at', status: 'status', outcome: 'outcome', settlePrice: 'settle_price', appliedApr: 'applied_apr', yieldAmount: 'yield_amount', settlementAmount: 'settlement_amount', created_at: 'created_at', settled_at: 'settled_at' },
+    numeric: ['amount', 'lowerPrice', 'upperPrice', 'baseApr', 'enhancedApr', 'termDays', 'settlePrice', 'appliedApr', 'yieldAmount', 'settlementAmount'], json: ['aprTiers'] },
+  miningWorkers: { table: 'bin_mining_workers', seq: 'miningWorker', order: 'asc',
+    cols: { code: 'code', name: 'name', algorithm: 'algorithm', hashrate: 'hashrate', status: 'status', pendingEarnings: 'pending_earnings', totalEarned: 'total_earned', lastAccrualAt: 'last_accrual_at', created_at: 'created_at' },
+    numeric: ['hashrate', 'pendingEarnings', 'totalEarned'] },
+  miningClaims: { table: 'bin_mining_claims', seq: 'miningClaim', order: 'desc',
+    cols: { code: 'code', asset: 'asset', amount: 'amount', amountUsdt: 'amount_usdt', status: 'status', created_at: 'created_at' },
+    numeric: ['amount', 'amountUsdt'] },
+  otcQuotes: { table: 'bin_otc_quotes', seq: 'otcQuote', order: 'desc',
+    cols: { code: 'code', pair: 'pair', symbol: 'symbol', asset: 'asset', side: 'side', amount: 'amount', spotPrice: 'spot_price', quotePrice: 'quote_price', spreadBps: 'spread_bps', totalUsdt: 'total_usdt', status: 'status', expiresAt: 'expires_at', created_at: 'created_at', settled_at: 'settled_at' },
+    numeric: ['amount', 'spotPrice', 'quotePrice', 'spreadBps', 'totalUsdt'] },
+  giftCards: { table: 'bin_gift_cards', seq: 'giftCard', order: 'desc',
+    cols: { code: 'code', giftCode: 'gift_code', amount: 'amount', asset: 'asset', design: 'design', message: 'message', recipient: 'recipient', owner: 'owner', status: 'status', redeemedBy: 'redeemed_by', created_at: 'created_at', redeemed_at: 'redeemed_at' },
+    numeric: ['amount'] },
+  redPackets: { table: 'bin_red_packets', seq: 'redPacket', order: 'desc',
+    cols: { code: 'code', totalAmount: 'total_amount', count: 'count', message: 'message', asset: 'asset', claimedCount: 'claimed_count', claimedAmount: 'claimed_amount', remainingAmount: 'remaining_amount', claims: 'claims', status: 'status', created_at: 'created_at', completed_at: 'completed_at' },
+    numeric: ['totalAmount', 'count', 'claimedCount', 'claimedAmount', 'remainingAmount'], json: ['claims'] },
+  squarePosts: { table: 'bin_square_posts', seq: 'squarePost', order: 'desc',
+    cols: { code: 'code', author: 'author', authorName: 'author_name', content: 'content', symbol: 'symbol', tag: 'tag', likes: 'likes', liked: 'liked', comments: 'comments', created_at: 'created_at' },
+    numeric: ['likes', 'comments'], boolean: ['liked'] },
+  squareFollows: { table: 'bin_square_follows', seq: 'squareFollow', order: 'desc',
+    cols: { code: 'code', author: 'author', status: 'status', created_at: 'created_at' } },
+  announcements: { table: 'bin_announcements', seq: 'announcement', order: 'desc',
+    cols: { code: 'code', category: 'category', title: 'title', body: 'body', isRead: 'is_read', pinned: 'pinned', published_at: 'published_at', created_at: 'created_at' },
+    boolean: ['isRead', 'pinned'] }
 };
 const EXTRA_TABLES = Object.values(EXTRA_ENTITIES).map(e => e.table)
   .concat(['bin_earn_products', 'bin_referral_profile']);
@@ -1182,6 +1226,119 @@ function seedExtrasState(now) {
       { id: 2, code: 'SUB-SEED0002', name: 'Savings Sub (demo)', email: 'savings-sub@demo.local', status: 'active',
         balances: { USDT: 2000, ETH: 1 }, created_at: iso(now - 18 * 864e5) }
     ],
+    advBots: [
+      { id: 1, code: 'ADVBOT-SEED0001', type: 'grid', symbol: 'BTCUSDT', investment: 1500,
+        lowerPrice: 85000, upperPrice: 110000, grids: 25, dcaAmount: null, dcaInterval: null,
+        status: 'running', profit: 0, startPrice: 96000,
+        params: { type: 'grid', symbol: 'BTCUSDT', lowerPrice: 85000, upperPrice: 110000, grids: 25, investment: 1500 },
+        created_at: iso(now - 2 * 864e5), stopped_at: null }
+    ],
+    futuresGridBots: [
+      { id: 1, code: 'FGRID-SEED0001', symbol: 'ETHUSDT', direction: 'neutral', leverage: 5,
+        lowerPrice: 3000, upperPrice: 3800, grids: 20, investment: 1000, status: 'running',
+        profit: 0, entryPrice: 3350,
+        params: { symbol: 'ETHUSDT', direction: 'neutral', leverage: 5, lowerPrice: 3000, upperPrice: 3800, grids: 20, investment: 1000 },
+        created_at: iso(now - 864e5), stopped_at: null }
+    ],
+    dualProducts: [
+      { id: 1, code: 'DUALP-SEED0001', asset: 'BTC', symbol: 'BTCUSDT', direction: 'buy_low', subscribeAsset: 'USDT',
+        targetPrice: round(btc * 0.95, 2), apr: 42.5, termDays: 7, settlementAt: iso(now + 7 * 864e5), minAmount: 10, status: 'active', created_at: iso(now - 864e5) },
+      { id: 2, code: 'DUALP-SEED0002', asset: 'BTC', symbol: 'BTCUSDT', direction: 'sell_high', subscribeAsset: 'BTC',
+        targetPrice: round(btc * 1.08, 2), apr: 38.2, termDays: 7, settlementAt: iso(now + 7 * 864e5), minAmount: 0.001, status: 'active', created_at: iso(now - 864e5) },
+      { id: 3, code: 'DUALP-SEED0003', asset: 'ETH', symbol: 'ETHUSDT', direction: 'buy_low', subscribeAsset: 'USDT',
+        targetPrice: round(COINS[1].seedPrice * 0.94, 2), apr: 55.8, termDays: 14, settlementAt: iso(now + 14 * 864e5), minAmount: 10, status: 'active', created_at: iso(now - 864e5) },
+      { id: 4, code: 'DUALP-SEED0004', asset: 'ETH', symbol: 'ETHUSDT', direction: 'sell_high', subscribeAsset: 'ETH',
+        targetPrice: round(COINS[1].seedPrice * 1.1, 2), apr: 47.6, termDays: 14, settlementAt: iso(now + 14 * 864e5), minAmount: 0.01, status: 'active', created_at: iso(now - 864e5) }
+    ],
+    dualSubscriptions: [
+      { id: 1, code: 'DUAL-SEED0001', productCode: 'DUALP-SEED0001', asset: 'BTC', symbol: 'BTCUSDT', direction: 'buy_low',
+        subscribeAsset: 'USDT', amount: 1000, targetPrice: round(btc * 0.95, 2), apr: 42.5, termDays: 7,
+        settlementAt: iso(now + 6 * 864e5), status: 'active', outcome: null, settlePrice: null,
+        yieldAmount: null, settlementAsset: null, settlementAmount: null,
+        created_at: iso(now - 864e5), settled_at: null }
+    ],
+    sharkFinProducts: [
+      { id: 1, code: 'SHARKP-SEED0001', asset: 'BTC', symbol: 'BTCUSDT', lowerPrice: round(btc * 0.9, 2), upperPrice: round(btc * 1.1, 2),
+        baseApr: 3.5, enhancedApr: 18.8, termDays: 14, settlementAt: iso(now + 14 * 864e5), minAmount: 10, status: 'active',
+        aprTiers: [{ condition: 'in_range', label: 'Price inside range at settlement (demo)', apr: 18.8 }, { condition: 'out_of_range', label: 'Price outside range at settlement (demo)', apr: 3.5 }],
+        created_at: iso(now - 864e5) },
+      { id: 2, code: 'SHARKP-SEED0002', asset: 'ETH', symbol: 'ETHUSDT', lowerPrice: round(COINS[1].seedPrice * 0.88, 2), upperPrice: round(COINS[1].seedPrice * 1.12, 2),
+        baseApr: 4.2, enhancedApr: 24.5, termDays: 21, settlementAt: iso(now + 21 * 864e5), minAmount: 10, status: 'active',
+        aprTiers: [{ condition: 'in_range', label: 'Price inside range at settlement (demo)', apr: 24.5 }, { condition: 'out_of_range', label: 'Price outside range at settlement (demo)', apr: 4.2 }],
+        created_at: iso(now - 864e5) },
+      { id: 3, code: 'SHARKP-SEED0003', asset: 'BNB', symbol: 'BNBUSDT', lowerPrice: round(COINS[2].seedPrice * 0.92, 2), upperPrice: round(COINS[2].seedPrice * 1.08, 2),
+        baseApr: 3.1, enhancedApr: 15.6, termDays: 7, settlementAt: iso(now + 7 * 864e5), minAmount: 10, status: 'active',
+        aprTiers: [{ condition: 'in_range', label: 'Price inside range at settlement (demo)', apr: 15.6 }, { condition: 'out_of_range', label: 'Price outside range at settlement (demo)', apr: 3.1 }],
+        created_at: iso(now - 864e5) }
+    ],
+    sharkFinSubscriptions: [
+      { id: 1, code: 'SHARK-SEED0001', productCode: 'SHARKP-SEED0001', asset: 'BTC', symbol: 'BTCUSDT', amount: 800,
+        lowerPrice: round(btc * 0.9, 2), upperPrice: round(btc * 1.1, 2), baseApr: 3.5, enhancedApr: 18.8,
+        aprTiers: [{ condition: 'in_range', label: 'Price inside range at settlement (demo)', apr: 18.8 }, { condition: 'out_of_range', label: 'Price outside range at settlement (demo)', apr: 3.5 }],
+        termDays: 14, settlementAt: iso(now + 13 * 864e5), status: 'active', outcome: null, settlePrice: null,
+        appliedApr: null, yieldAmount: null, settlementAmount: null, created_at: iso(now - 864e5), settled_at: null }
+    ],
+    miningWorkers: [
+      { id: 1, code: 'MINER-SEED0001', name: 'demo-worker-01', algorithm: 'SHA-256 (demo)', hashrate: 110,
+        status: 'online', pendingEarnings: 0.00125, totalEarned: 0.0184, lastAccrualAt: iso(now), created_at: iso(now - 20 * 864e5) },
+      { id: 2, code: 'MINER-SEED0002', name: 'demo-worker-02', algorithm: 'SHA-256 (demo)', hashrate: 95,
+        status: 'online', pendingEarnings: 0.00086, totalEarned: 0.0112, lastAccrualAt: iso(now), created_at: iso(now - 15 * 864e5) }
+    ],
+    miningClaims: [
+      { id: 1, code: 'MCLAIM-SEED0001', asset: 'BTC', amount: 0.0042, amountUsdt: round(0.0042 * btc, 2),
+        status: 'completed (demo)', created_at: iso(now - 3 * 864e5) }
+    ],
+    otcQuotes: [
+      { id: 1, code: 'OTC-SEED0001', pair: 'BTC/USDT', symbol: 'BTCUSDT', asset: 'BTC', side: 'buy', amount: 0.01,
+        spotPrice: btc, quotePrice: round(btc * 1.001, 2), spreadBps: 20, totalUsdt: round(0.01 * btc * 1.001, 2),
+        status: 'quoted', expiresAt: iso(now + 864e5), created_at: iso(now - 36e5), settled_at: null }
+    ],
+    giftCards: [
+      { id: 1, code: 'GCARD-SEED0001', giftCode: 'GIFT-DEMO-2026', amount: 50, asset: 'USDT', design: 'gold',
+        message: 'DEMO gift card — fictional USDT, redeem to credit your demo wallet.', recipient: 'you', owner: 'you',
+        status: 'active', redeemedBy: null, created_at: iso(now - 864e5), redeemed_at: null }
+    ],
+    redPackets: [
+      { id: 1, code: 'RED-SEED0001', totalAmount: 100, count: 5, message: 'DEMO red packet — good luck! (fictional USDT)',
+        asset: 'USDT', claimedCount: 2, claimedAmount: 35, remainingAmount: 65,
+        claims: [{ claimant: 'DemoUser_A', amount: 18.5, claimed_at: iso(now - 5 * 36e5) },
+                 { claimant: 'DemoUser_B', amount: 16.5, claimed_at: iso(now - 4 * 36e5) }],
+        status: 'active', created_at: iso(now - 6 * 36e5), completed_at: null }
+    ],
+    squarePosts: [
+      { id: 1, code: 'SQ-SEED0001', author: 'AlphaDemoTrader', authorName: 'Alpha Demo Trader',
+        content: 'DEMO Square post: watching BTC grid levels this week. Fictional community content, not financial advice.',
+        symbol: 'BTCUSDT', tag: 'BTC', likes: 128, liked: false, comments: 14, created_at: iso(now - 3 * 36e5) },
+      { id: 2, code: 'SQ-SEED0002', author: 'SteadyDemoBTC', authorName: 'Steady Demo BTC',
+        content: 'DEMO Square post: DCA reminder — small regular demo buys beat timing the market in practice mode.',
+        symbol: 'BTCUSDT', tag: 'DCA', likes: 86, liked: true, comments: 9, created_at: iso(now - 7 * 36e5) },
+      { id: 3, code: 'SQ-SEED0003', author: 'GridDemoMaster', authorName: 'Grid Demo Master',
+        content: 'DEMO Square post: grid bots work best in ranging demo markets. Backtest before you start one (demo).',
+        symbol: 'ETHUSDT', tag: 'Grid', likes: 54, liked: false, comments: 6, created_at: iso(now - 26 * 36e5) },
+      { id: 4, code: 'SQ-SEED0004', author: 'SafeDemoYield', authorName: 'Safe Demo Yield',
+        content: 'DEMO Square post: structured products explained — dual investment and shark fin, simulated here with fictional funds.',
+        symbol: null, tag: 'Learn', likes: 41, liked: false, comments: 4, created_at: iso(now - 50 * 36e5) }
+    ],
+    squareFollows: [
+      { id: 1, code: 'SQF-SEED0001', author: 'SteadyDemoBTC', status: 'following', created_at: iso(now - 5 * 864e5) }
+    ],
+    announcements: [
+      { id: 1, code: 'ANN-SEED0001', category: 'product', title: 'DEMO: Advanced grid/DCA bots and backtesting are live',
+        body: 'Fictional demo announcement: try spot grid and DCA bots with simulated funds and a labelled demo backtest. No real trading.',
+        isRead: false, pinned: true, published_at: iso(now - 2 * 36e5), created_at: iso(now - 2 * 36e5) },
+      { id: 2, code: 'ANN-SEED0002', category: 'product', title: 'DEMO: Dual investment and shark fin structured products added',
+        body: 'Fictional demo announcement: subscribe with demo USDT and settle early in demo mode to see simulated yield/conversion.',
+        isRead: false, pinned: false, published_at: iso(now - 9 * 36e5), created_at: iso(now - 9 * 36e5) },
+      { id: 3, code: 'ANN-SEED0003', category: 'listing', title: 'DEMO listing notice: practice pairs refreshed',
+        body: 'Fictional demo announcement: demo market list uses public prices; all orders remain simulated.',
+        isRead: false, pinned: false, published_at: iso(now - 30 * 36e5), created_at: iso(now - 30 * 36e5) },
+      { id: 4, code: 'ANN-SEED0004', category: 'maintenance', title: 'DEMO maintenance window (fictional)',
+        body: 'Fictional demo announcement: no real maintenance is scheduled; this notice exists to demo the announcements center.',
+        isRead: true, pinned: false, published_at: iso(now - 3 * 864e5), created_at: iso(now - 3 * 864e5) },
+      { id: 5, code: 'ANN-SEED0005', category: 'promotion', title: 'DEMO: Gift cards and red packets now available',
+        body: 'Fictional demo announcement: buy a demo gift card or send a demo red packet with fictional USDT.',
+        isRead: true, pinned: false, published_at: iso(now - 5 * 864e5), created_at: iso(now - 5 * 864e5) }
+    ],
     referralProfile: { code: 'LINNDEMO2026', commissionRate: 20 }
   };
 }
@@ -1213,6 +1370,13 @@ async function seedExtrasDb(db, opts) {
     if (key === 'academyProgress') adjustments.push({ creditAsset: 'USDT', creditAmount: 10 }); // seed quiz reward
     if (key === 'subAccounts') adjustments.push(
       { lockAsset: 'USDT', lockAmount: 7000 }, { lockAsset: 'BTC', lockAmount: 0.1 }, { lockAsset: 'ETH', lockAmount: 1 });
+    if (key === 'advBots') adjustments.push({ lockAsset: 'USDT', lockAmount: 1500 }); // seed adv grid bot
+    if (key === 'futuresGridBots') adjustments.push({ lockAsset: 'USDT', lockAmount: 1000 }); // seed futures grid bot
+    if (key === 'dualSubscriptions') adjustments.push({ lockAsset: 'USDT', lockAmount: 1000 }); // seed dual subscription
+    if (key === 'sharkFinSubscriptions') adjustments.push({ lockAsset: 'USDT', lockAmount: 800 }); // seed shark fin subscription
+    if (key === 'giftCards') adjustments.push({ lockAsset: 'USDT', lockAmount: 50 }); // seed active gift card
+    if (key === 'redPackets') adjustments.push(
+      { lockAsset: 'USDT', lockAmount: 65, debitAsset: 'USDT', debitAmount: 35, debitRequiresLock: true }); // 65 unclaimed locked, 35 paid to demo claimants
   }
   const pc = await db.query('SELECT count(*)::int AS n FROM bin_earn_products');
   if (pc.rows[0].n === 0)
@@ -1234,12 +1398,13 @@ async function seedExtrasDb(db, opts) {
       if (adj.lockAsset) {
         lockOk = false;
         const w = await walletRow(adj.lockAsset);
-        if (w && w.available >= adj.lockAmount) {
+        const need = adj.lockAmount + (adj.debitRequiresLock && adj.debitAsset === adj.lockAsset ? adj.debitAmount : 0);
+        if (w && w.available >= need) {
           await writeWallet(adj.lockAsset, w.available - adj.lockAmount, w.locked + adj.lockAmount);
           lockOk = true;
         }
       }
-      if (adj.debitAsset) {
+      if (adj.debitAsset && (!adj.debitRequiresLock || lockOk)) {
         const w = await walletRow(adj.debitAsset);
         if (w && w.available >= adj.debitAmount)
           await writeWallet(adj.debitAsset, w.available - adj.debitAmount, w.locked);
@@ -2510,6 +2675,744 @@ async function getFearGreed(opts) {
     return { ...data, cached: false };
   }
 }
+// ---- Advanced bots / structured / mining / OTC / gift / red packet / square / announcements (all DEMO) ----
+function cleanText(v, fallback, max) {
+  const s = String(v == null ? '' : v).trim().slice(0, max || 200);
+  return s || fallback || '';
+}
+function clampNum(v, def, min, max) {
+  const n = Number(v);
+  if (!isFinite(n)) return def;
+  return Math.min(max, Math.max(min, n));
+}
+function elapsedDays(iso, nowMs) {
+  const t = new Date(iso || 0).getTime();
+  if (!isFinite(t) || t <= 0) return 0;
+  return Math.max(0, ((nowMs || Date.now()) - t) / 864e5);
+}
+function rangeParams(input, spot) {
+  const lower = Number(input.lowerPrice != null ? input.lowerPrice : (input.lower != null ? input.lower : spot * 0.85));
+  const upper = Number(input.upperPrice != null ? input.upperPrice : (input.upper != null ? input.upper : spot * 1.15));
+  if (!(lower > 0) || !(upper > lower)) throw httpError('lowerPrice must be positive and below upperPrice');
+  return { lowerPrice: round(lower, 6), upperPrice: round(upper, 6) };
+}
+function simBotProfit(investment, startPrice, mark, createdAt, factor) {
+  const days = Math.min(30, elapsedDays(createdAt));
+  let pct = days * 0.0015; // simulated grid/DCA harvest (demo)
+  if (mark > 0 && startPrice > 0) pct += (mark / startPrice - 1) * (factor == null ? 0.5 : factor);
+  pct = Math.max(-0.2, Math.min(0.5, pct));
+  return round(Math.max(-investment, investment * pct), 2);
+}
+// 1. Advanced spot grid / DCA bots
+function enrichAdvBot(b, markets) {
+  const coin = coinBySymbol(b.symbol);
+  const currentPrice = coin ? priceOf(markets, coin.base) : b.startPrice;
+  const simulatedProfit = b.status === 'running'
+    ? simBotProfit(b.investment, b.startPrice, currentPrice, b.created_at, b.type === 'dca' ? 0.8 : 0.5)
+    : (b.profit || 0);
+  return { ...b, currentPrice: round(currentPrice, 6), simulatedProfit,
+    profit: b.status === 'running' ? simulatedProfit : (b.profit || 0),
+    totalValue: round(Math.max(0, b.investment + simulatedProfit), 2),
+    runtimeDays: round(elapsedDays(b.created_at), 2), demo: true };
+}
+async function listAdvBots(db, markets) {
+  if (db) await ensureDb(db);
+  const bots = (await listEntity(db, 'advBots')).map(b => enrichAdvBot(b, markets));
+  const running = bots.filter(b => b.status === 'running');
+  return { bots, stats: { total: bots.length, running: running.length,
+      stopped: bots.filter(b => b.status === 'stopped').length,
+      totalInvestment: round(running.reduce((s, b) => s + b.investment, 0), 2),
+      totalSimulatedProfit: round(running.reduce((s, b) => s + b.simulatedProfit, 0), 2) },
+    demo: true, note: 'DEMO advanced spot grid/DCA bots — simulated only, investment locked in demo wallet, no real orders.' };
+}
+async function createAdvBot(db, input, markets) {
+  if (db) await ensureDb(db);
+  input = input || {};
+  const type = /dca/i.test(String(input.type || input.botType || 'grid')) ? 'dca' : 'grid';
+  const coin = coinBySymbol(input.symbol || 'BTCUSDT');
+  if (!coin) throw httpError('Unknown symbol: ' + (input.symbol || ''), 404);
+  const spot = priceOf(markets, coin.base);
+  const dcaAmount = input.dcaAmount != null ? posAmount(input.dcaAmount, 'dcaAmount')
+    : (type === 'dca' && input.amount != null && input.investment == null ? posAmount(input.amount, 'dcaAmount') : null);
+  const periods = Math.round(clampNum(input.periods, 10, 1, 365));
+  const investment = input.investment != null ? posAmount(input.investment, 'investment')
+    : (dcaAmount ? round(dcaAmount * periods, 2) : posAmount(input.amount, 'investment'));
+  const { lowerPrice, upperPrice } = rangeParams(input, spot);
+  const grids = Math.round(clampNum(input.grids != null ? input.grids : input.gridCount, 20, 2, 200));
+  const dcaInterval = type === 'dca' ? cleanText(input.dcaInterval || input.interval, 'daily', 20) : null;
+  const finalDcaAmount = type === 'dca' ? (dcaAmount || round(investment / periods, 2)) : null;
+  await lockAvailable(db, 'USDT', investment);
+  const bot = await saveEntity(db, 'advBots', {
+    code: newCode('ADVBOT'), type, symbol: symbolOf(coin), investment, lowerPrice, upperPrice, grids,
+    dcaAmount: finalDcaAmount, dcaInterval, status: 'running', profit: 0,
+    startPrice: round(spot, 6),
+    params: { type, symbol: symbolOf(coin), lowerPrice, upperPrice, grids, investment, dcaAmount: finalDcaAmount, dcaInterval },
+    created_at: new Date().toISOString(), stopped_at: null
+  });
+  const out = enrichAdvBot(bot, markets);
+  return { bot: out, advBot: out, demo: true, note: 'DEMO ' + type.toUpperCase() + ' bot started; investment locked in demo wallet. No real orders.' };
+}
+async function stopAdvBot(db, idOrCode, markets) {
+  if (db) await ensureDb(db);
+  const bot = await findEntity(db, 'advBots', idOrCode);
+  if (!bot) throw httpError('Advanced bot not found', 404);
+  if (bot.status !== 'running') throw httpError('Bot is not running (status: ' + bot.status + ')', 409);
+  const coin = coinBySymbol(bot.symbol);
+  const mark = coin ? priceOf(markets, coin.base) : bot.startPrice;
+  const profit = simBotProfit(bot.investment, bot.startPrice, mark, bot.created_at, bot.type === 'dca' ? 0.8 : 0.5);
+  bot.profit = profit; bot.status = 'stopped'; bot.stopped_at = new Date().toISOString();
+  const saved = enrichAdvBot(await saveEntity(db, 'advBots', bot), markets);
+  await unlockToAvailable(db, 'USDT', bot.investment, Math.max(0, bot.investment + profit));
+  return { bot: saved, advBot: saved, profit, returnedAmount: round(Math.max(0, bot.investment + profit), 2),
+    demo: true, note: 'DEMO bot stopped; investment + simulated profit returned to demo wallet.' };
+}
+function syntheticCandles(coin, spot, n, interval) {
+  const r = rng(hashStr(coin.base + ':' + interval + ':backtest'));
+  const stepMs = (INTERVALS[interval] || 1440) * 60 * 1000;
+  const start = Math.floor(Date.now() / stepMs) * stepMs - (n - 1) * stepMs;
+  let p = spot * (1 - (r() - 0.5) * 0.12);
+  const candles = [];
+  for (let i = 0; i < n; i++) {
+    const open = p;
+    const drift = (spot - p) / Math.max(1, n - i) * 0.5;
+    const close = i === n - 1 ? spot : Math.max(open * 0.5, open + drift + open * (r() - 0.5) * 0.02);
+    candles.push({ time: Math.floor((start + i * stepMs) / 1000), open: round(open, 6),
+      high: round(Math.max(open, close) * (1 + r() * 0.004), 6),
+      low: round(Math.min(open, close) * (1 - r() * 0.004), 6), close: round(close, 6), volume: null });
+    p = close;
+  }
+  return candles;
+}
+async function backtestBot(db, input, markets, opts) {
+  input = input || {}; opts = opts || {};
+  const type = /dca/i.test(String(input.type || input.botType || 'grid')) ? 'dca' : 'grid';
+  const coin = coinBySymbol(input.symbol || 'BTCUSDT');
+  if (!coin) throw httpError('Unknown symbol: ' + (input.symbol || ''), 404);
+  const spot = priceOf(markets, coin.base);
+  const investment = input.investment != null ? posAmount(input.investment, 'investment') : 1000;
+  const { lowerPrice, upperPrice } = rangeParams(input, spot);
+  const grids = Math.round(clampNum(input.grids != null ? input.grids : input.gridCount, 20, 2, 200));
+  const interval = INTERVALS[input.interval] ? input.interval : '1d';
+  const limit = Math.round(clampNum(input.limit != null ? input.limit : input.days, 100, 10, 500));
+  const dcaAmount = input.dcaAmount != null ? posAmount(input.dcaAmount, 'dcaAmount') : round(investment / 20, 2);
+  let candles, source, synthetic = false;
+  if (input.synthetic === true || input.forceSynthetic === true || opts.forceSynthetic) {
+    candles = syntheticCandles(coin, spot, limit, interval);
+    synthetic = true;
+    source = 'Synthetic demo candles (labelled synthetic fallback — requested/forced for demo backtest)';
+  } else {
+    try {
+      const k = await getKlines(symbolOf(coin), interval, limit, markets, { fetchImpl: opts.fetchImpl });
+      candles = k.candles; source = k.source;
+      synthetic = /synthetic/i.test(String(source || ''));
+      if (synthetic) source = 'Synthetic demo candles (labelled synthetic fallback — ' + source + ')';
+    } catch (e) {
+      candles = syntheticCandles(coin, spot, limit, interval);
+      synthetic = true;
+      source = 'Synthetic demo candles (labelled synthetic fallback — klines unreachable: ' + e.message + ')';
+    }
+  }
+  let cash = investment, holdingsQty = 0, trades = 0;
+  const lots = [];
+  const equityCurve = [];
+  let peak = investment, maxDrawdown = 0;
+  const levels = [];
+  for (let i = 0; i <= grids; i++) levels.push(lowerPrice + (upperPrice - lowerPrice) * i / grids);
+  const perGrid = investment / grids;
+  let prev = candles.length ? candles[0].close : spot;
+  candles.forEach((c, idx) => {
+    const price = Number(c.close) || prev;
+    if (type === 'dca') {
+      const spend = Math.min(dcaAmount, cash);
+      if (spend > 0 && price > 0) { cash -= spend; holdingsQty += spend / price; trades++; }
+    } else if (idx > 0) {
+      const crossed = levels.filter(l => (prev > l && price <= l) || (prev < l && price >= l));
+      for (const level of crossed) {
+        if (price < prev && cash >= perGrid * 0.999) { // crossed down: grid buy
+          const spend = Math.min(perGrid, cash);
+          const qty = spend / level;
+          cash -= spend; holdingsQty += qty; lots.push({ qty, price: level }); trades++;
+        } else if (price > prev && lots.length) { // crossed up: grid sell oldest lot
+          const lot = lots.shift();
+          cash += lot.qty * level; holdingsQty = Math.max(0, holdingsQty - lot.qty); trades++;
+        }
+      }
+    }
+    const equity = cash + holdingsQty * price;
+    peak = Math.max(peak, equity);
+    if (peak > 0) maxDrawdown = Math.max(maxDrawdown, (peak - equity) / peak * 100);
+    equityCurve.push({ time: c.time, price: round(price, 6), equity: round(equity, 2) });
+    prev = price;
+  });
+  const finalEquity = equityCurve.length ? equityCurve[equityCurve.length - 1].equity : investment;
+  const backtest = {
+    type, symbol: symbolOf(coin), investment, lowerPrice, upperPrice, grids,
+    dcaAmount: type === 'dca' ? dcaAmount : null,
+    dcaInterval: type === 'dca' ? cleanText(input.dcaInterval || input.interval, 'daily', 20) : null,
+    interval, candles: candles.length, source, dataSource: source, synthetic,
+    returnPct: round((finalEquity / investment - 1) * 100, 2),
+    totalReturn: round(finalEquity - investment, 2), finalEquity: round(finalEquity, 2),
+    trades, maxDrawdown: round(maxDrawdown, 2), equityCurve,
+    startPrice: candles.length ? round(candles[0].close, 6) : spot,
+    endPrice: candles.length ? round(candles[candles.length - 1].close, 6) : spot,
+    demo: true,
+    note: synthetic
+      ? 'DEMO backtest on SYNTHETIC labelled demo candles — not real market history, not financial advice.'
+      : 'DEMO backtest on real public mirror klines (read-only market data); simulated fills, no real trading, not financial advice.'
+  };
+  return { backtest, demo: true, note: backtest.note };
+}
+// 2. Futures grid bot
+function enrichFuturesGrid(b, markets) {
+  const coin = coinBySymbol(b.symbol);
+  const currentPrice = coin ? priceOf(markets, coin.base) : b.entryPrice;
+  let pnl = b.profit || 0;
+  if (b.status === 'running' && b.entryPrice > 0) {
+    const move = currentPrice / b.entryPrice - 1;
+    const harvest = Math.min(30, elapsedDays(b.created_at)) * 0.0015;
+    let pct;
+    if (b.direction === 'long') pct = move * b.leverage * 0.5 + harvest;
+    else if (b.direction === 'short') pct = -move * b.leverage * 0.5 + harvest;
+    else pct = Math.abs(move) * b.leverage * 0.25 + harvest;
+    pnl = round(Math.max(-b.investment, Math.min(b.investment * 2, b.investment * pct)), 2);
+  }
+  return { ...b, currentPrice: round(currentPrice, 6), unrealizedPnl: b.status === 'running' ? pnl : 0,
+    pnl, profit: b.status === 'running' ? pnl : (b.profit || 0),
+    totalValue: round(Math.max(0, b.investment + pnl), 2),
+    runtimeDays: round(elapsedDays(b.created_at), 2), demo: true };
+}
+async function listFuturesGrid(db, markets) {
+  if (db) await ensureDb(db);
+  const bots = (await listEntity(db, 'futuresGridBots')).map(b => enrichFuturesGrid(b, markets));
+  const running = bots.filter(b => b.status === 'running');
+  return { bots, stats: { total: bots.length, running: running.length,
+      stopped: bots.filter(b => b.status === 'stopped').length,
+      totalInvestment: round(running.reduce((s, b) => s + b.investment, 0), 2),
+      totalUnrealizedPnl: round(running.reduce((s, b) => s + b.unrealizedPnl, 0), 2) },
+    demo: true, note: 'DEMO futures grid bots (long/short/neutral) — simulated PnL, investment locked in demo wallet, no real trading.' };
+}
+async function createFuturesGrid(db, input, markets) {
+  if (db) await ensureDb(db);
+  input = input || {};
+  const direction = ['long', 'short', 'neutral'].includes(String(input.direction || input.side || 'neutral').toLowerCase())
+    ? String(input.direction || input.side || 'neutral').toLowerCase() : null;
+  if (!direction) throw httpError('direction must be long, short or neutral');
+  const coin = coinBySymbol(input.symbol || 'BTCUSDT');
+  if (!coin) throw httpError('Unknown symbol: ' + (input.symbol || ''), 404);
+  const spot = priceOf(markets, coin.base);
+  const investment = posAmount(input.investment != null ? input.investment : input.amount, 'investment');
+  const leverage = Math.round(clampNum(input.leverage, 5, 1, 50));
+  const { lowerPrice, upperPrice } = rangeParams(input, spot);
+  const grids = Math.round(clampNum(input.grids != null ? input.grids : input.gridCount, 20, 2, 200));
+  await lockAvailable(db, 'USDT', investment);
+  const bot = await saveEntity(db, 'futuresGridBots', {
+    code: newCode('FGRID'), symbol: symbolOf(coin), direction, leverage, lowerPrice, upperPrice, grids,
+    investment, status: 'running', profit: 0, entryPrice: round(spot, 6),
+    params: { symbol: symbolOf(coin), direction, leverage, lowerPrice, upperPrice, grids, investment },
+    created_at: new Date().toISOString(), stopped_at: null
+  });
+  const out = enrichFuturesGrid(bot, markets);
+  return { bot: out, futuresGridBot: out, demo: true, note: 'DEMO futures grid bot started; investment locked in demo wallet. No real trading.' };
+}
+async function stopFuturesGrid(db, idOrCode, markets) {
+  if (db) await ensureDb(db);
+  const bot = await findEntity(db, 'futuresGridBots', idOrCode);
+  if (!bot) throw httpError('Futures grid bot not found', 404);
+  if (bot.status !== 'running') throw httpError('Bot is not running (status: ' + bot.status + ')', 409);
+  const pnl = enrichFuturesGrid(bot, markets).unrealizedPnl;
+  bot.profit = pnl; bot.status = 'stopped'; bot.stopped_at = new Date().toISOString();
+  const saved = enrichFuturesGrid(await saveEntity(db, 'futuresGridBots', bot), markets);
+  await unlockToAvailable(db, 'USDT', bot.investment, Math.max(0, bot.investment + pnl));
+  return { bot: saved, futuresGridBot: saved, pnl, profit: pnl,
+    returnedAmount: round(Math.max(0, bot.investment + pnl), 2),
+    demo: true, note: 'DEMO futures grid bot stopped; investment + simulated PnL returned to demo wallet.' };
+}
+// 3. Dual investment
+function enrichDualProduct(p) {
+  return { ...p, settlementDate: p.settlementAt,
+    daysToSettlement: round(Math.max(0, (new Date(p.settlementAt).getTime() - Date.now()) / 864e5), 2), demo: true };
+}
+function enrichDualSub(s) {
+  const estimatedYield = round(s.amount * s.apr / 100 * (s.termDays || 7) / 365);
+  return { ...s, settlementDate: s.settlementAt, estimatedYield, demo: true };
+}
+async function listDual(db) {
+  if (db) await ensureDb(db);
+  const products = (await listEntity(db, 'dualProducts')).map(enrichDualProduct);
+  const subscriptions = (await listEntity(db, 'dualSubscriptions')).map(enrichDualSub);
+  const active = subscriptions.filter(s => s.status === 'active');
+  return { products, subscriptions, stats: { productCount: products.length, activeSubscriptions: active.length,
+      settledSubscriptions: subscriptions.filter(s => s.status === 'settled').length,
+      totalSubscribedUsdt: round(active.filter(s => s.subscribeAsset === 'USDT').reduce((sum, s) => sum + s.amount, 0), 2) },
+    demo: true, note: 'DEMO dual investment — fictional products/APR, subscribed funds locked in demo wallet, simulated settlement.' };
+}
+async function subscribeDual(db, input, markets) {
+  if (db) await ensureDb(db);
+  input = input || {};
+  const products = await listEntity(db, 'dualProducts');
+  let product = null;
+  const ref = input.productId != null ? input.productId : (input.productCode != null ? input.productCode : (input.id != null ? input.id : input.code));
+  if (ref != null) product = products.find(p => String(p.id) === String(ref) || p.code === String(ref)) || null;
+  if (!product && (input.asset || input.symbol)) {
+    const asset = validAsset(input.asset || (coinBySymbol(input.symbol) || {}).base);
+    const dir = input.direction ? String(input.direction).toLowerCase() : null;
+    product = products.find(p => p.asset === asset && p.status === 'active' && (!dir || p.direction === dir)) || null;
+  }
+  if (!product) throw httpError('Dual investment product not found (pass productId/productCode or asset)', 404);
+  if (product.status !== 'active') throw httpError('Dual product is not active', 409);
+  const amount = posAmount(input.amount, 'amount');
+  if (product.minAmount && amount < product.minAmount)
+    throw httpError('Minimum subscription is ' + product.minAmount + ' ' + product.subscribeAsset);
+  await lockAvailable(db, product.subscribeAsset, amount);
+  const sub = await saveEntity(db, 'dualSubscriptions', {
+    code: newCode('DUAL'), productCode: product.code, asset: product.asset, symbol: product.symbol,
+    direction: product.direction, subscribeAsset: product.subscribeAsset, amount,
+    targetPrice: product.targetPrice, apr: product.apr, termDays: product.termDays,
+    settlementAt: product.settlementAt, status: 'active', outcome: null, settlePrice: null,
+    yieldAmount: null, settlementAsset: null, settlementAmount: null,
+    created_at: new Date().toISOString(), settled_at: null
+  });
+  const out = enrichDualSub(sub);
+  return { subscription: out, dualSubscription: out, product: enrichDualProduct(product),
+    demo: true, note: 'DEMO dual investment subscribed; ' + amount + ' ' + product.subscribeAsset + ' locked in demo wallet.' };
+}
+async function settleDual(db, idOrCode, markets) {
+  if (db) await ensureDb(db);
+  const sub = await findEntity(db, 'dualSubscriptions', idOrCode);
+  if (!sub) throw httpError('Dual subscription not found', 404);
+  if (sub.status !== 'active') throw httpError('Dual subscription is not active (status: ' + sub.status + ')', 409);
+  const spot = priceOf(markets, sub.asset);
+  const yieldAmount = round(sub.amount * sub.apr / 100 * (sub.termDays || 7) / 365);
+  const total = sub.amount + yieldAmount;
+  let outcome, settlementAsset, settlementAmount;
+  if (sub.subscribeAsset === 'USDT') { // buy_low
+    if (spot <= sub.targetPrice) {
+      outcome = 'converted'; settlementAsset = sub.asset; settlementAmount = round(total / sub.targetPrice);
+      await unlockToAvailable(db, 'USDT', sub.amount, 0);
+      await creditAvailable(db, settlementAsset, settlementAmount);
+    } else {
+      outcome = 'yield_in_usdt'; settlementAsset = 'USDT'; settlementAmount = round(total, 2);
+      await unlockToAvailable(db, 'USDT', sub.amount, settlementAmount);
+    }
+  } else { // sell_high, subscribed in the asset
+    if (spot >= sub.targetPrice) {
+      outcome = 'converted'; settlementAsset = 'USDT'; settlementAmount = round(total * sub.targetPrice, 2);
+      await unlockToAvailable(db, sub.subscribeAsset, sub.amount, 0);
+      await creditAvailable(db, 'USDT', settlementAmount);
+    } else {
+      outcome = 'yield_in_asset'; settlementAsset = sub.subscribeAsset; settlementAmount = round(total);
+      await unlockToAvailable(db, sub.subscribeAsset, sub.amount, settlementAmount);
+    }
+  }
+  Object.assign(sub, { status: 'settled', outcome, settlePrice: round(spot, 6), yieldAmount,
+    settlementAsset, settlementAmount, settled_at: new Date().toISOString() });
+  const saved = enrichDualSub(await saveEntity(db, 'dualSubscriptions', sub));
+  return { subscription: saved, dualSubscription: saved, outcome, settlementAsset, settlementAmount, yieldAmount,
+    demo: true, note: 'DEMO dual investment settled (simulated early settlement allowed in demo): ' +
+      settlementAmount + ' ' + settlementAsset + ' credited to demo wallet.' };
+}
+// 4. Shark fin structured products
+function enrichSharkProduct(p) {
+  return { ...p, settlementDate: p.settlementAt,
+    aprTiers: Array.isArray(p.aprTiers) ? p.aprTiers : [], demo: true };
+}
+function enrichSharkSub(s, markets) {
+  const spot = markets ? priceOf(markets, s.asset) : null;
+  return { ...s, settlementDate: s.settlementAt,
+    aprTiers: Array.isArray(s.aprTiers) ? s.aprTiers : [],
+    currentPrice: spot == null ? null : round(spot, 6),
+    inRangeNow: spot == null ? null : (spot >= s.lowerPrice && spot <= s.upperPrice),
+    estimatedYieldInRange: round(s.amount * s.enhancedApr / 100 * (s.termDays || 14) / 365, 2),
+    estimatedYieldOutOfRange: round(s.amount * s.baseApr / 100 * (s.termDays || 14) / 365, 2), demo: true };
+}
+async function listSharkFin(db, markets) {
+  if (db) await ensureDb(db);
+  const products = (await listEntity(db, 'sharkFinProducts')).map(enrichSharkProduct);
+  const subscriptions = (await listEntity(db, 'sharkFinSubscriptions')).map(s => enrichSharkSub(s, markets));
+  const active = subscriptions.filter(s => s.status === 'active');
+  return { products, subscriptions, stats: { productCount: products.length, activeSubscriptions: active.length,
+      settledSubscriptions: subscriptions.filter(s => s.status === 'settled').length,
+      totalSubscribedUsdt: round(active.reduce((sum, s) => sum + s.amount, 0), 2) },
+    demo: true, note: 'DEMO shark fin structured products — fictional ranges/APR tiers, USDT locked in demo wallet, simulated settlement.' };
+}
+async function subscribeSharkFin(db, input, markets) {
+  if (db) await ensureDb(db);
+  input = input || {};
+  const products = await listEntity(db, 'sharkFinProducts');
+  let product = null;
+  const ref = input.productId != null ? input.productId : (input.productCode != null ? input.productCode : (input.id != null ? input.id : input.code));
+  if (ref != null) product = products.find(p => String(p.id) === String(ref) || p.code === String(ref)) || null;
+  if (!product && (input.asset || input.symbol)) {
+    const asset = validAsset(input.asset || (coinBySymbol(input.symbol) || {}).base);
+    product = products.find(p => p.asset === asset && p.status === 'active') || null;
+  }
+  if (!product) throw httpError('Shark fin product not found (pass productId/productCode or asset)', 404);
+  if (product.status !== 'active') throw httpError('Shark fin product is not active', 409);
+  const amount = posAmount(input.amount, 'amount');
+  if (product.minAmount && amount < product.minAmount)
+    throw httpError('Minimum subscription is ' + product.minAmount + ' USDT');
+  await lockAvailable(db, 'USDT', amount);
+  const sub = await saveEntity(db, 'sharkFinSubscriptions', {
+    code: newCode('SHARK'), productCode: product.code, asset: product.asset, symbol: product.symbol, amount,
+    lowerPrice: product.lowerPrice, upperPrice: product.upperPrice, baseApr: product.baseApr,
+    enhancedApr: product.enhancedApr, aprTiers: product.aprTiers, termDays: product.termDays,
+    settlementAt: product.settlementAt, status: 'active', outcome: null, settlePrice: null,
+    appliedApr: null, yieldAmount: null, settlementAmount: null,
+    created_at: new Date().toISOString(), settled_at: null
+  });
+  const out = enrichSharkSub(sub, markets);
+  return { subscription: out, sharkFinSubscription: out, product: enrichSharkProduct(product),
+    demo: true, note: 'DEMO shark fin subscribed; ' + amount + ' USDT locked in demo wallet.' };
+}
+async function settleSharkFin(db, idOrCode, markets) {
+  if (db) await ensureDb(db);
+  const sub = await findEntity(db, 'sharkFinSubscriptions', idOrCode);
+  if (!sub) throw httpError('Shark fin subscription not found', 404);
+  if (sub.status !== 'active') throw httpError('Shark fin subscription is not active (status: ' + sub.status + ')', 409);
+  const spot = priceOf(markets, sub.asset);
+  const inRange = spot >= sub.lowerPrice && spot <= sub.upperPrice;
+  const appliedApr = inRange ? sub.enhancedApr : sub.baseApr;
+  const yieldAmount = round(sub.amount * appliedApr / 100 * (sub.termDays || 14) / 365, 2);
+  const settlementAmount = round(sub.amount + yieldAmount, 2);
+  await unlockToAvailable(db, 'USDT', sub.amount, settlementAmount);
+  Object.assign(sub, { status: 'settled', outcome: inRange ? 'in_range' : 'out_of_range',
+    settlePrice: round(spot, 6), appliedApr, yieldAmount, settlementAmount,
+    settled_at: new Date().toISOString() });
+  const saved = enrichSharkSub(await saveEntity(db, 'sharkFinSubscriptions', sub), markets);
+  return { subscription: saved, sharkFinSubscription: saved, outcome: saved.outcome, appliedApr,
+    yieldAmount, settlementAmount, demo: true,
+    note: 'DEMO shark fin settled (simulated early settlement allowed in demo) at ' + appliedApr +
+      '% APR (' + saved.outcome + '); ' + settlementAmount + ' USDT credited to demo wallet.' };
+}
+// 5. Mining pool dashboard
+const MINING_BTC_PER_TH_DAY = 0.00000045; // simulated demo accrual rate
+function enrichMiner(w) {
+  return { ...w, dailyEarnings: round(w.status === 'online' ? w.hashrate * MINING_BTC_PER_TH_DAY : 0),
+    earningsAsset: 'BTC', demo: true };
+}
+async function listMining(db, markets) {
+  if (db) await ensureDb(db);
+  let workers = await listEntity(db, 'miningWorkers');
+  const now = Date.now();
+  for (const w of workers) { // simulated earnings accrual since last check (capped 30d)
+    if (w.status !== 'online') continue;
+    const days = Math.min(30, elapsedDays(w.lastAccrualAt, now));
+    const accrued = w.hashrate * MINING_BTC_PER_TH_DAY * days;
+    if (accrued > 1e-10) {
+      w.pendingEarnings = round((w.pendingEarnings || 0) + accrued);
+      w.totalEarned = round((w.totalEarned || 0) + accrued);
+      w.lastAccrualAt = new Date(now).toISOString();
+      await saveEntity(db, 'miningWorkers', w);
+    }
+  }
+  workers = (await listEntity(db, 'miningWorkers')).map(enrichMiner);
+  const claims = await listEntity(db, 'miningClaims');
+  const online = workers.filter(w => w.status === 'online');
+  const totalHashrate = round(online.reduce((s, w) => s + w.hashrate, 0), 2);
+  const pending = round(workers.reduce((s, w) => s + (w.pendingEarnings || 0), 0));
+  const dailyEstimate = round(online.reduce((s, w) => s + w.dailyEarnings, 0));
+  const btcPrice = priceOf(markets, 'BTC');
+  const poolHashrateTh = 650000000; // fictional demo pool size (650 EH/s)
+  const earnings = { asset: 'BTC', pending, pendingUsdt: round(pending * btcPrice, 2),
+    dailyEstimate, dailyEstimateUsdt: round(dailyEstimate * btcPrice, 2),
+    totalClaimed: round(claims.reduce((s, c) => s + (c.amount || 0), 0)),
+    totalEarned: round(workers.reduce((s, w) => s + (w.totalEarned || 0), 0)) };
+  return { workers, claims,
+    pool: { name: 'Linn Demo Mining Pool', algorithm: 'SHA-256 (demo)', demo: true,
+      poolHashrateTh, poolHashrateEh: 650, yourHashrateTh: totalHashrate,
+      sharePercent: round(totalHashrate / poolHashrateTh * 100, 8),
+      activeWorkers: online.length, totalWorkers: workers.length,
+      estimatedDailyEarningsBtc: dailyEstimate, payoutAsset: 'BTC' },
+    earnings, stats: { totalWorkers: workers.length, activeWorkers: online.length,
+      totalHashrateTh: totalHashrate, pendingEarningsBtc: pending, pendingEarningsUsdt: earnings.pendingUsdt },
+    demo: true, note: 'DEMO mining pool — fictional workers/hashrate, simulated BTC earnings accrual, claim credits demo wallet.' };
+}
+async function addMiner(db, input) {
+  if (db) await ensureDb(db);
+  input = input || {};
+  const name = cleanText(input.name, 'demo-worker-' + crypto.randomBytes(2).toString('hex'), 60);
+  const hashrate = clampNum(input.hashrate, 100, 1, 10000);
+  const worker = await saveEntity(db, 'miningWorkers', {
+    code: newCode('MINER'), name, algorithm: cleanText(input.algorithm, 'SHA-256 (demo)', 40),
+    hashrate: round(hashrate, 2), status: 'online', pendingEarnings: 0, totalEarned: 0,
+    lastAccrualAt: new Date().toISOString(), created_at: new Date().toISOString()
+  });
+  const out = enrichMiner(worker);
+  return { worker: out, miner: out, demo: true, note: 'DEMO mining worker added (fictional hardware, no cost); simulated earnings start accruing.' };
+}
+async function claimMining(db, markets) {
+  if (db) await ensureDb(db);
+  const before = await listMining(db, markets); // accrues first
+  const amount = before.earnings.pending;
+  if (!(amount > 0)) throw httpError('No mining earnings to claim (demo)', 409);
+  const workers = await listEntity(db, 'miningWorkers');
+  for (const w of workers) {
+    if (w.pendingEarnings > 0) { w.pendingEarnings = 0; w.lastAccrualAt = new Date().toISOString(); await saveEntity(db, 'miningWorkers', w); }
+  }
+  await creditAvailable(db, 'BTC', amount);
+  const claim = await saveEntity(db, 'miningClaims', {
+    code: newCode('MCLAIM'), asset: 'BTC', amount,
+    amountUsdt: round(amount * priceOf(markets, 'BTC'), 2), status: 'completed (demo)',
+    created_at: new Date().toISOString()
+  });
+  return { claim, claimedAmount: amount, asset: 'BTC', amountUsdt: claim.amountUsdt,
+    demo: true, note: 'DEMO mining earnings claimed: ' + amount + ' BTC credited to demo wallet.' };
+}
+// 6. OTC desk
+function enrichOtc(q) {
+  const expired = q.status === 'quoted' && new Date(q.expiresAt).getTime() < Date.now();
+  return { ...q, expired, demo: true };
+}
+async function listOtc(db) {
+  if (db) await ensureDb(db);
+  const quotes = (await listEntity(db, 'otcQuotes')).map(enrichOtc);
+  return { quotes, supportedPairs: COINS.map(c => c.base + '/USDT'),
+    stats: { total: quotes.length, quoted: quotes.filter(q => q.status === 'quoted' && !q.expired).length,
+      settled: quotes.filter(q => q.status === 'settled').length },
+    demo: true, note: 'DEMO OTC desk — quotes use live public mirror spot price plus a simulated spread; settlement is fictional.' };
+}
+async function requestOtcQuote(db, input, markets) {
+  if (db) await ensureDb(db);
+  input = input || {};
+  const coin = coinBySymbol(input.symbol || input.pair || input.asset || 'BTCUSDT');
+  if (!coin) throw httpError('Unknown pair: ' + (input.pair || input.symbol || input.asset || ''), 404);
+  const side = String(input.side || 'buy').toLowerCase();
+  if (!['buy', 'sell'].includes(side)) throw httpError('side must be buy or sell');
+  const spot = priceOf(markets, coin.base);
+  let amount;
+  if (input.amount != null) amount = posAmount(input.amount, 'amount');
+  else if (input.amountUsdt != null) amount = round(posAmount(input.amountUsdt, 'amountUsdt') / spot);
+  else throw httpError('amount (base asset) or amountUsdt is required');
+  const spreadBps = clampNum(input.spreadBps, 20, 0, 500);
+  const quotePrice = round(spot * (side === 'buy' ? 1 + spreadBps / 20000 : 1 - spreadBps / 20000), 6);
+  const quote = await saveEntity(db, 'otcQuotes', {
+    code: newCode('OTC'), pair: coin.base + '/USDT', symbol: symbolOf(coin), asset: coin.base, side,
+    amount, spotPrice: round(spot, 6), quotePrice, spreadBps, totalUsdt: round(amount * quotePrice, 2),
+    status: 'quoted', expiresAt: new Date(Date.now() + 5 * 60e3).toISOString(),
+    created_at: new Date().toISOString(), settled_at: null
+  });
+  const out = enrichOtc(quote);
+  return { quote: out, otcQuote: out, demo: true,
+    note: 'DEMO OTC quote (' + spreadBps + ' bps simulated spread on live mirror spot); accept within 5 minutes to settle vs demo wallet.' };
+}
+async function acceptOtcQuote(db, idOrCode, markets) {
+  if (db) await ensureDb(db);
+  const quote = await findEntity(db, 'otcQuotes', idOrCode);
+  if (!quote) throw httpError('OTC quote not found', 404);
+  if (quote.status !== 'quoted') throw httpError('OTC quote is not open (status: ' + quote.status + ')', 409);
+  if (new Date(quote.expiresAt).getTime() < Date.now()) {
+    quote.status = 'expired'; await saveEntity(db, 'otcQuotes', quote);
+    throw httpError('OTC quote expired (demo) — request a fresh quote', 409);
+  }
+  if (quote.side === 'buy') {
+    await debitAvailable(db, 'USDT', quote.totalUsdt);
+    await creditAvailable(db, quote.asset, quote.amount);
+  } else {
+    await debitAvailable(db, quote.asset, quote.amount);
+    await creditAvailable(db, 'USDT', quote.totalUsdt);
+  }
+  quote.status = 'settled'; quote.settled_at = new Date().toISOString();
+  const saved = enrichOtc(await saveEntity(db, 'otcQuotes', quote));
+  return { quote: saved, otcQuote: saved,
+    settlement: { side: saved.side, asset: saved.asset, amount: saved.amount, totalUsdt: saved.totalUsdt, quotePrice: saved.quotePrice },
+    demo: true, note: 'DEMO OTC trade settled vs demo wallet at the quoted price. No real trading.' };
+}
+// 7. Gift cards
+async function listGiftCards(db) {
+  if (db) await ensureDb(db);
+  const cards = await listEntity(db, 'giftCards');
+  return { cards, giftCards: cards,
+    stats: { total: cards.length, active: cards.filter(c => c.status === 'active').length,
+      redeemed: cards.filter(c => c.status === 'redeemed').length,
+      activeValueUsdt: round(cards.filter(c => c.status === 'active').reduce((s, c) => s + c.amount, 0), 2) },
+    demo: true, note: 'DEMO gift cards — buying locks fictional USDT; redeeming a code credits the demo wallet.' };
+}
+async function buyGiftCard(db, input) {
+  if (db) await ensureDb(db);
+  input = input || {};
+  const amount = posAmount(input.amount, 'amount');
+  await lockAvailable(db, 'USDT', amount);
+  let giftCode;
+  const existing = await listEntity(db, 'giftCards');
+  do {
+    giftCode = 'GIFT-' + crypto.randomBytes(2).toString('hex').toUpperCase() + '-' + crypto.randomBytes(2).toString('hex').toUpperCase();
+  } while (existing.some(c => c.giftCode === giftCode));
+  const card = await saveEntity(db, 'giftCards', {
+    code: newCode('GCARD'), giftCode, amount, asset: 'USDT',
+    design: cleanText(input.design, 'gold', 30),
+    message: cleanText(input.message, 'DEMO gift card — fictional USDT.', 200),
+    recipient: cleanText(input.recipient, 'you', 60), owner: 'you', status: 'active',
+    redeemedBy: null, created_at: new Date().toISOString(), redeemed_at: null
+  });
+  return { giftCard: card, card, giftCode, demo: true,
+    note: 'DEMO gift card bought; ' + amount + ' USDT locked. Share code ' + giftCode + ' (demo) to redeem.' };
+}
+async function redeemGiftCard(db, input) {
+  if (db) await ensureDb(db);
+  input = input || {};
+  const ref = input.giftCode || input.code || input.id;
+  if (ref == null || ref === '') throw httpError('giftCode is required');
+  const cards = await listEntity(db, 'giftCards');
+  const card = cards.find(c => c.giftCode === String(ref).toUpperCase() || c.code === String(ref) || String(c.id) === String(ref));
+  if (!card) throw httpError('Gift card code not found (demo)', 404);
+  if (card.status !== 'active') throw httpError('Gift card already ' + card.status + ' (demo)', 409);
+  await unlockToAvailable(db, 'USDT', card.amount, card.amount);
+  card.status = 'redeemed'; card.redeemedBy = 'you'; card.redeemed_at = new Date().toISOString();
+  const saved = await saveEntity(db, 'giftCards', card);
+  return { giftCard: saved, card: saved, redeemedAmount: saved.amount, asset: 'USDT',
+    demo: true, note: 'DEMO gift card redeemed: ' + saved.amount + ' USDT credited to demo wallet.' };
+}
+// 8. Red packets (crypto angpao)
+function enrichRedPacket(p) {
+  return { ...p, claims: Array.isArray(p.claims) ? p.claims : [],
+    remainingCount: Math.max(0, p.count - p.claimedCount), demo: true };
+}
+async function listRedPackets(db) {
+  if (db) await ensureDb(db);
+  const packets = (await listEntity(db, 'redPackets')).map(enrichRedPacket);
+  return { packets, redPackets: packets,
+    stats: { total: packets.length, active: packets.filter(p => p.status === 'active').length,
+      completed: packets.filter(p => p.status === 'completed').length,
+      remainingUsdt: round(packets.filter(p => p.status === 'active').reduce((s, p) => s + p.remainingAmount, 0), 2) },
+    demo: true, note: 'DEMO red packets — creating locks fictional USDT; each claim pays a random share.' };
+}
+async function createRedPacket(db, input) {
+  if (db) await ensureDb(db);
+  input = input || {};
+  const totalAmount = posAmount(input.totalAmount != null ? input.totalAmount : (input.total != null ? input.total : input.amount), 'totalAmount');
+  const count = Math.round(clampNum(input.count, 5, 1, 100));
+  if (totalAmount < count * 0.01) throw httpError('totalAmount must allow at least 0.01 USDT per packet');
+  await lockAvailable(db, 'USDT', totalAmount);
+  const packet = await saveEntity(db, 'redPackets', {
+    code: newCode('RED'), totalAmount: round(totalAmount, 2), count,
+    message: cleanText(input.message, 'DEMO red packet — good luck! (fictional USDT)', 200),
+    asset: 'USDT', claimedCount: 0, claimedAmount: 0, remainingAmount: round(totalAmount, 2),
+    claims: [], status: 'active', created_at: new Date().toISOString(), completed_at: null
+  });
+  const out = enrichRedPacket(packet);
+  return { redPacket: out, packet: out, demo: true,
+    note: 'DEMO red packet created; ' + out.totalAmount + ' USDT locked for ' + count + ' claim(s).' };
+}
+async function claimRedPacket(db, input) {
+  if (db) await ensureDb(db);
+  input = input || {};
+  const ref = input.id != null ? input.id : input.code;
+  const packet = await findEntity(db, 'redPackets', ref);
+  if (!packet) throw httpError('Red packet not found', 404);
+  if (packet.status !== 'active' || packet.claimedCount >= packet.count || packet.remainingAmount <= 0)
+    throw httpError('Red packet is fully claimed (demo)', 409);
+  const remainingCount = packet.count - packet.claimedCount;
+  let share;
+  if (remainingCount === 1) share = round(packet.remainingAmount, 2);
+  else {
+    const maxShare = Math.min(packet.remainingAmount - 0.01 * (remainingCount - 1),
+      packet.remainingAmount * 2 / remainingCount);
+    share = round(Math.max(0.01, Math.min(maxShare, 0.01 + Math.random() * Math.max(0.01, maxShare - 0.01))), 2);
+  }
+  const claimant = cleanText(input.claimant, 'you', 60);
+  const claim = { claimant, amount: share, claimed_at: new Date().toISOString() };
+  packet.claims = (Array.isArray(packet.claims) ? packet.claims : []).concat([claim]);
+  packet.claimedCount += 1;
+  packet.claimedAmount = round(packet.claimedAmount + share, 2);
+  packet.remainingAmount = round(Math.max(0, packet.totalAmount - packet.claimedAmount), 2);
+  if (packet.claimedCount >= packet.count) { packet.status = 'completed'; packet.completed_at = new Date().toISOString(); }
+  const saved = enrichRedPacket(await saveEntity(db, 'redPackets', packet));
+  // 'you' claiming credits your demo wallet; a demo claimant is paid out of the lock.
+  await unlockToAvailable(db, 'USDT', share, claimant === 'you' ? share : 0);
+  return { redPacket: saved, packet: saved, claim, claimedAmount: share, claimant,
+    demo: true, note: claimant === 'you'
+      ? 'DEMO red packet claimed: ' + share + ' USDT credited to demo wallet.'
+      : 'DEMO red packet claimed by ' + claimant + ': ' + share + ' USDT paid out of the locked demo funds.' };
+}
+// 9. Square feed
+async function listSquare(db) {
+  if (db) await ensureDb(db);
+  const follows = (await listEntity(db, 'squareFollows')).filter(f => f.status === 'following');
+  const following = follows.map(f => f.author);
+  const posts = (await listEntity(db, 'squarePosts')).map(p => ({ ...p, isFollowing: following.includes(p.author), demo: true }));
+  return { posts, following, follows,
+    stats: { postCount: posts.length, followingCount: following.length,
+      totalLikes: posts.reduce((s, p) => s + (p.likes || 0), 0) },
+    demo: true, note: 'DEMO Square feed — fictional community posts, not financial advice.' };
+}
+async function createSquarePost(db, input) {
+  if (db) await ensureDb(db);
+  input = input || {};
+  const content = cleanText(input.content || input.text, '', 500);
+  if (!content) throw httpError('content is required');
+  const coin = input.symbol ? coinBySymbol(input.symbol) : null;
+  const post = await saveEntity(db, 'squarePosts', {
+    code: newCode('SQ'), author: 'you', authorName: 'Linn (demo)', content,
+    symbol: coin ? symbolOf(coin) : null, tag: cleanText(input.tag, coin ? coin.base : 'Demo', 30),
+    likes: 0, liked: false, comments: 0, created_at: new Date().toISOString()
+  });
+  const out = { ...post, isFollowing: false, demo: true };
+  return { post: out, squarePost: out, demo: true, note: 'DEMO Square post published (fictional community).' };
+}
+async function likeSquarePost(db, idOrCode) {
+  if (db) await ensureDb(db);
+  const post = await findEntity(db, 'squarePosts', idOrCode);
+  if (!post) throw httpError('Square post not found', 404);
+  post.liked = !post.liked;
+  post.likes = Math.max(0, (post.likes || 0) + (post.liked ? 1 : -1));
+  const saved = await saveEntity(db, 'squarePosts', post);
+  const square = await listSquare(db);
+  const out = square.posts.find(p => p.code === saved.code) || { ...saved, demo: true };
+  return { post: out, squarePost: out, liked: out.liked, likes: out.likes,
+    demo: true, note: out.liked ? 'DEMO Square post liked.' : 'DEMO Square post unliked.' };
+}
+async function followSquareUser(db, input) {
+  if (db) await ensureDb(db);
+  input = input || {};
+  const author = cleanText(input.author || input.username || input.user, '', 60);
+  if (!author) throw httpError('author is required');
+  const all = await listEntity(db, 'squareFollows');
+  let follow = all.find(f => f.author === author);
+  const wantUnfollow = input.unfollow === true || (input.toggle === true && follow && follow.status === 'following');
+  if (!follow) {
+    follow = await saveEntity(db, 'squareFollows', {
+      code: newCode('SQF'), author, status: 'following', created_at: new Date().toISOString() });
+  } else {
+    follow.status = wantUnfollow ? 'unfollowed' : 'following';
+    follow = await saveEntity(db, 'squareFollows', follow);
+  }
+  const square = await listSquare(db);
+  return { follow, following: square.following, author, isFollowing: follow.status === 'following',
+    demo: true, note: follow.status === 'following'
+      ? 'DEMO Square: now following ' + author + '.' : 'DEMO Square: unfollowed ' + author + '.' };
+}
+// 10. Announcements center
+function enrichAnnouncement(a) { return { ...a, read: !!a.isRead, content: a.body, demo: true }; }
+async function listAnnouncements(db) {
+  if (db) await ensureDb(db);
+  const items = (await listEntity(db, 'announcements')).map(enrichAnnouncement);
+  const categories = [...new Set(items.map(a => a.category))];
+  return { items, announcements: items, categories,
+    unread: items.filter(a => !a.isRead).length,
+    stats: { total: items.length, unread: items.filter(a => !a.isRead).length,
+      read: items.filter(a => a.isRead).length },
+    demo: true, note: 'DEMO announcements center — fictional notices.' };
+}
+async function markAnnouncementRead(db, input) {
+  if (db) await ensureDb(db);
+  input = input || {};
+  if (input.all === true || input.all === 'true') {
+    const items = await listEntity(db, 'announcements');
+    for (const a of items) if (!a.isRead) { a.isRead = true; await saveEntity(db, 'announcements', a); }
+    const after = await listAnnouncements(db);
+    return { announcement: null, item: null, unread: after.unread, items: after.items,
+      demo: true, note: 'DEMO announcements: all marked read.' };
+  }
+  const ref = input.id != null ? input.id : input.code;
+  const item = await findEntity(db, 'announcements', ref);
+  if (!item) throw httpError('Announcement not found', 404);
+  item.isRead = true;
+  const saved = enrichAnnouncement(await saveEntity(db, 'announcements', item));
+  const after = await listAnnouncements(db);
+  return { announcement: saved, item: saved, unread: after.unread,
+    demo: true, note: 'DEMO announcement marked read.' };
+}
+
 // ---- Combined extras ----
 async function getExtras(db, markets) {
   if (db) await ensureDb(db);
@@ -2525,7 +3428,14 @@ async function getExtras(db, markets) {
     listLoans(db, markets), listPay(db), listWeb3(db, markets), listAcademy(db),
     getVip(db), listApiKeys(db), listSubAccounts(db, markets), getTaxReport(db, markets)
   ]);
+  const [advBots, futuresGrid, dual, sharkFin, mining, otc, giftCards, redPackets, square, announcements] =
+    await Promise.all([
+      listAdvBots(db, markets), listFuturesGrid(db, markets), listDual(db),
+      listSharkFin(db, markets), listMining(db, markets), listOtc(db),
+      listGiftCards(db), listRedPackets(db), listSquare(db), listAnnouncements(db)
+    ]);
   return {
+    advBots, futuresGrid, dual, sharkFin, mining, otc, giftCards, redPackets, square, announcements,
     futures: { positions: futures.positions, stats: futures.stats },
     earn: { products: earn.products, positions: earn.positions },
     p2p: { offers: p2p.offers, orders: p2p.orders },
@@ -2576,5 +3486,15 @@ module.exports = {
   listAcademy, completeQuiz,
   getVip, listApiKeys, createApiKey, revokeApiKey,
   listSubAccounts, createSubAccount, transferSubAccount,
-  getTaxReport
+  getTaxReport,
+  listAdvBots, createAdvBot, stopAdvBot, backtestBot,
+  listFuturesGrid, createFuturesGrid, stopFuturesGrid,
+  listDual, subscribeDual, settleDual,
+  listSharkFin, subscribeSharkFin, settleSharkFin,
+  listMining, addMiner, claimMining,
+  listOtc, requestOtcQuote, acceptOtcQuote,
+  listGiftCards, buyGiftCard, redeemGiftCard,
+  listRedPackets, createRedPacket, claimRedPacket,
+  listSquare, createSquarePost, likeSquarePost, followSquareUser,
+  listAnnouncements, markAnnouncementRead
 };

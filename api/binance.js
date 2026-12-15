@@ -2,7 +2,8 @@
 /* Linn Binance (DEMO) API — fictional exchange, simulated orders, no real trading.
    GET  /api/binance?action=status|site|bootstrap|markets|orderbook|klines|recentTrades|orders|trades|wallet|transactions|watchlist|alerts|news|
                        extras|futures|earn|p2p|convertQuote|convertHistory|nfts|launchpad|copyTrading|bots|referral|fearGreed|
-                       options|margin|loans|pay|web3|academy|vip|apiKeys|subAccounts|taxReport
+                       options|margin|loans|pay|web3|academy|vip|apiKeys|subAccounts|taxReport|
+                       advBots|futuresGrid|dual|sharkFin|mining|otc|giftCards|redPackets|square|announcements
    POST /api/binance  {action: createOrder|cancelOrder|updateOrder|deleteOrder|deposit|withdraw|
                        addWatchlist|removeWatchlist|toggleWatchlist|createAlert|updateAlert|deleteAlert|
                        updateSite|adminCheck|apiLogs|resetSeed|
@@ -11,7 +12,10 @@
                        followTrader|unfollowTrader|createBot|stopBot|inviteReferral|setReferralCode|
                        buyOption|settleOption|openMargin|closeMargin|borrowLoan|repayLoan|payMerchant|
                        updateCard|web3Send|web3Receive|completeQuiz|createApiKey|revokeApiKey|
-                       createSubAccount|transferSubAccount, ...}
+                       createSubAccount|transferSubAccount|createAdvBot|stopAdvBot|backtestBot|createFuturesGrid|
+                       stopFuturesGrid|subscribeDual|settleDual|subscribeSharkFin|settleSharkFin|addMiner|
+                       claimMining|requestOtcQuote|acceptOtcQuote|buyGiftCard|redeemGiftCard|createRedPacket|
+                       claimRedPacket|createSquarePost|likeSquarePost|followSquareUser|markAnnouncementRead}
    Market data: Binance public data mirror data-api.binance.vision primary
    (Singapore route, public data only, read-only) -> api.binance.com ->
    CoinGecko -> seed. No VPN/proxy evasion, no keys/orders.
@@ -38,7 +42,11 @@ const WRITE_ACTIONS = new Set([
   'inviteReferral', 'setReferralCode',
   'buyOption', 'settleOption', 'openMargin', 'closeMargin', 'borrowLoan', 'repayLoan',
   'payMerchant', 'updateCard', 'web3Send', 'web3Receive', 'completeQuiz',
-  'createApiKey', 'revokeApiKey', 'createSubAccount', 'transferSubAccount'
+  'createApiKey', 'revokeApiKey', 'createSubAccount', 'transferSubAccount',
+  'createAdvBot', 'stopAdvBot', 'backtestBot', 'createFuturesGrid', 'stopFuturesGrid',
+  'subscribeDual', 'settleDual', 'subscribeSharkFin', 'settleSharkFin', 'addMiner', 'claimMining',
+  'requestOtcQuote', 'acceptOtcQuote', 'buyGiftCard', 'redeemGiftCard', 'createRedPacket',
+  'claimRedPacket', 'createSquarePost', 'likeSquarePost', 'followSquareUser', 'markAnnouncementRead'
 ]);
 module.exports = async (req, res) => {
   const url = new URL(req.url, 'http://x');
@@ -500,6 +508,109 @@ module.exports = async (req, res) => {
         break;
       case 'setReferralCode':
         out = await extrasWrite(await B.setReferralCode(db, input));
+        break;
+      case 'advBots':
+      case 'futuresGrid':
+      case 'dual':
+      case 'sharkFin':
+      case 'mining':
+      case 'otc':
+      case 'giftCards':
+      case 'redPackets':
+      case 'square':
+      case 'announcements': {
+        const data = await marketsData();
+        const extras = await B.getExtras(db, data.markets);
+        out = { ok: true, demo: true, disclaimer: B.DISCLAIMER, [act]: extras[act],
+          extras, wallet: await B.getWallet(db, data.markets) };
+        break;
+      }
+      case 'createAdvBot': {
+        const data = await marketsData();
+        out = await extrasWrite(await B.createAdvBot(db, input, data.markets));
+        break;
+      }
+      case 'stopAdvBot': {
+        const data = await marketsData();
+        out = await extrasWrite(await B.stopAdvBot(db, input.id != null ? input.id : input.code, data.markets));
+        break;
+      }
+      case 'backtestBot': {
+        const data = await marketsData();
+        out = await extrasWrite(await B.backtestBot(db, input, data.markets));
+        break;
+      }
+      case 'createFuturesGrid': {
+        const data = await marketsData();
+        out = await extrasWrite(await B.createFuturesGrid(db, input, data.markets));
+        break;
+      }
+      case 'stopFuturesGrid': {
+        const data = await marketsData();
+        out = await extrasWrite(await B.stopFuturesGrid(db, input.id != null ? input.id : input.code, data.markets));
+        break;
+      }
+      case 'subscribeDual': {
+        const data = await marketsData();
+        out = await extrasWrite(await B.subscribeDual(db, input, data.markets));
+        break;
+      }
+      case 'settleDual': {
+        const data = await marketsData();
+        out = await extrasWrite(await B.settleDual(db, input.id != null ? input.id : input.code, data.markets));
+        break;
+      }
+      case 'subscribeSharkFin': {
+        const data = await marketsData();
+        out = await extrasWrite(await B.subscribeSharkFin(db, input, data.markets));
+        break;
+      }
+      case 'settleSharkFin': {
+        const data = await marketsData();
+        out = await extrasWrite(await B.settleSharkFin(db, input.id != null ? input.id : input.code, data.markets));
+        break;
+      }
+      case 'addMiner':
+        out = await extrasWrite(await B.addMiner(db, input));
+        break;
+      case 'claimMining': {
+        const data = await marketsData();
+        out = await extrasWrite(await B.claimMining(db, data.markets));
+        break;
+      }
+      case 'requestOtcQuote': {
+        const data = await marketsData();
+        out = await extrasWrite(await B.requestOtcQuote(db, input, data.markets));
+        break;
+      }
+      case 'acceptOtcQuote': {
+        const data = await marketsData();
+        out = await extrasWrite(await B.acceptOtcQuote(db, input.id != null ? input.id : input.code, data.markets));
+        break;
+      }
+      case 'buyGiftCard':
+        out = await extrasWrite(await B.buyGiftCard(db, input));
+        break;
+      case 'redeemGiftCard':
+        out = await extrasWrite(await B.redeemGiftCard(db, input));
+        break;
+      case 'createRedPacket':
+        out = await extrasWrite(await B.createRedPacket(db, input));
+        break;
+      case 'claimRedPacket':
+        out = await extrasWrite(await B.claimRedPacket(db, input));
+        break;
+      case 'createSquarePost':
+        out = await extrasWrite(await B.createSquarePost(db, input));
+        break;
+      case 'likeSquarePost':
+        out = await extrasWrite(await B.likeSquarePost(db, input.id != null ? input.id : input.code));
+        break;
+      case 'followSquareUser':
+        out = await extrasWrite(await B.followSquareUser(db, input));
+        break;
+      case 'markAnnouncementRead':
+        out = await extrasWrite(await B.markAnnouncementRead(db, input));
         break;
       default:
         throw Object.assign(new Error('Unknown action: ' + act), { status: 400 });

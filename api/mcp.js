@@ -65,14 +65,50 @@ const TOOLS = [
   { name: 'get_sub_accounts', description: 'DEMO sub-accounts with per-asset balances and USD totals, plus stats', inputSchema: { type: 'object', properties: {} } },
   { name: 'create_sub_account', description: '(admin) Create a DEMO sub-account: name, optional fictional email; starts with zero balance', inputSchema: { type: 'object', properties: { name: { type: 'string' }, email: { type: 'string' } }, required: ['name'] } },
   { name: 'transfer_sub_account', description: '(admin) Transfer demo funds main wallet <-> sub-account: subAccountId or subAccountCode, direction main_to_sub/sub_to_main, asset, amount', inputSchema: { type: 'object', properties: { subAccountId: { type: 'number' }, subAccountCode: { type: 'string' }, direction: { type: 'string', enum: ['main_to_sub', 'sub_to_main'] }, asset: { type: 'string' }, amount: { type: 'number' } }, required: ['amount'] } },
-  { name: 'get_tax_report', description: 'DEMO tax report: realized PnL summary (FIFO spot sells + closed futures/margin/options + demo income), by-asset totals, event rows and CSV string; optional year filter. Not tax advice.', inputSchema: { type: 'object', properties: { year: { type: 'number' } } } }
+  { name: 'get_tax_report', description: 'DEMO tax report: realized PnL summary (FIFO spot sells + closed futures/margin/options + demo income), by-asset totals, event rows and CSV string; optional year filter. Not tax advice.', inputSchema: { type: 'object', properties: { year: { type: 'number' } } } },
+  { name: 'get_adv_bots', description: 'DEMO advanced spot grid/DCA bots (range, grids, DCA amount/interval, investment, simulated profit) and stats', inputSchema: { type: 'object', properties: {} } },
+  { name: 'create_adv_bot', description: '(admin) Create a DEMO advanced spot grid or DCA bot: type grid/dca, symbol, lowerPrice/upperPrice, grids, investment USDT locked (or dcaAmount + dcaInterval/periods). No real orders.', inputSchema: { type: 'object', properties: { type: { type: 'string', enum: ['grid', 'dca'] }, symbol: { type: 'string' }, lowerPrice: { type: 'number' }, upperPrice: { type: 'number' }, grids: { type: 'number' }, investment: { type: 'number' }, dcaAmount: { type: 'number' }, dcaInterval: { type: 'string' }, periods: { type: 'number' } } } },
+  { name: 'stop_adv_bot', description: '(admin) Stop a running DEMO advanced bot by id or code; investment + simulated profit returned to demo wallet', inputSchema: { type: 'object', properties: { id: { type: 'number' }, code: { type: 'string' } } } },
+  { name: 'backtest_bot', description: '(admin) DEMO grid/DCA backtest on real public mirror klines if reachable, else labelled synthetic candles; returns returnPct, trades, maxDrawdown, equityCurve, source and synthetic flag', inputSchema: { type: 'object', properties: { type: { type: 'string', enum: ['grid', 'dca'] }, symbol: { type: 'string' }, lowerPrice: { type: 'number' }, upperPrice: { type: 'number' }, grids: { type: 'number' }, investment: { type: 'number' }, dcaAmount: { type: 'number' }, interval: { type: 'string' }, limit: { type: 'number' }, synthetic: { type: 'boolean' } } } },
+  { name: 'get_futures_grid', description: 'DEMO futures grid bots (long/short/neutral, leverage, range, grids, investment, unrealized PnL) and stats', inputSchema: { type: 'object', properties: {} } },
+  { name: 'create_futures_grid', description: '(admin) Create a DEMO futures grid bot: symbol, direction long/short/neutral, leverage 1-50, lowerPrice/upperPrice, grids, investment USDT locked. No real trading.', inputSchema: { type: 'object', properties: { symbol: { type: 'string' }, direction: { type: 'string', enum: ['long', 'short', 'neutral'] }, leverage: { type: 'number' }, lowerPrice: { type: 'number' }, upperPrice: { type: 'number' }, grids: { type: 'number' }, investment: { type: 'number' } }, required: ['investment'] } },
+  { name: 'stop_futures_grid', description: '(admin) Stop a running DEMO futures grid bot by id or code; investment + simulated PnL returned to demo wallet', inputSchema: { type: 'object', properties: { id: { type: 'number' }, code: { type: 'string' } } } },
+  { name: 'get_dual', description: 'DEMO dual investment products (asset, direction buy_low/sell_high, target price, APR, settlement date) and subscriptions', inputSchema: { type: 'object', properties: {} } },
+  { name: 'subscribe_dual', description: '(admin) Subscribe to a DEMO dual investment product (productId/productCode or asset, amount); subscribe asset locked in demo wallet', inputSchema: { type: 'object', properties: { productId: { type: 'number' }, productCode: { type: 'string' }, asset: { type: 'string' }, direction: { type: 'string', enum: ['buy_low', 'sell_high'] }, amount: { type: 'number' } }, required: ['amount'] } },
+  { name: 'settle_dual', description: '(admin) Settle a DEMO dual subscription by id or code at current spot (simulated early settlement): pays yield or converts at target price', inputSchema: { type: 'object', properties: { id: { type: 'number' }, code: { type: 'string' } } } },
+  { name: 'get_shark_fin', description: 'DEMO shark fin structured products (asset, price range, base/enhanced APR tiers, settlement date) and subscriptions', inputSchema: { type: 'object', properties: {} } },
+  { name: 'subscribe_shark_fin', description: '(admin) Subscribe USDT to a DEMO shark fin product (productId/productCode or asset, amount); USDT locked in demo wallet', inputSchema: { type: 'object', properties: { productId: { type: 'number' }, productCode: { type: 'string' }, asset: { type: 'string' }, amount: { type: 'number' } }, required: ['amount'] } },
+  { name: 'settle_shark_fin', description: '(admin) Settle a DEMO shark fin subscription by id or code: enhanced APR if price in range, else base APR (simulated early settlement)', inputSchema: { type: 'object', properties: { id: { type: 'number' }, code: { type: 'string' } } } },
+  { name: 'get_mining', description: 'DEMO mining pool dashboard: fictional workers/hashrate, pool stats, simulated BTC earnings accrual and claims', inputSchema: { type: 'object', properties: {} } },
+  { name: 'add_miner', description: '(admin) Add a DEMO mining worker (name, hashrate TH/s, algorithm); fictional hardware, simulated earnings accrue', inputSchema: { type: 'object', properties: { name: { type: 'string' }, hashrate: { type: 'number' }, algorithm: { type: 'string' } } } },
+  { name: 'claim_mining', description: '(admin) Claim accrued DEMO mining earnings (BTC) to the demo wallet', inputSchema: { type: 'object', properties: {} } },
+  { name: 'get_otc', description: 'DEMO OTC desk quotes (pair, side, amount, spot/quote price, spread, status) and supported pairs', inputSchema: { type: 'object', properties: {} } },
+  { name: 'request_otc_quote', description: '(admin) Request a DEMO OTC quote: pair/symbol, side buy/sell, amount of base asset (or amountUsdt); quote uses live mirror spot plus simulated spread, valid 5 minutes', inputSchema: { type: 'object', properties: { pair: { type: 'string' }, symbol: { type: 'string' }, side: { type: 'string', enum: ['buy', 'sell'] }, amount: { type: 'number' }, amountUsdt: { type: 'number' }, spreadBps: { type: 'number' } } } },
+  { name: 'accept_otc_quote', description: '(admin) Accept/settle a DEMO OTC quote by id or code vs the demo wallet', inputSchema: { type: 'object', properties: { id: { type: 'number' }, code: { type: 'string' } } } },
+  { name: 'get_gift_cards', description: 'DEMO gift cards (code, amount USDT, design, status) and stats', inputSchema: { type: 'object', properties: {} } },
+  { name: 'buy_gift_card', description: '(admin) Buy a DEMO gift card: amount USDT locked, generates a redeemable gift code; optional design/message/recipient', inputSchema: { type: 'object', properties: { amount: { type: 'number' }, design: { type: 'string' }, message: { type: 'string' }, recipient: { type: 'string' } }, required: ['amount'] } },
+  { name: 'redeem_gift_card', description: '(admin) Redeem a DEMO gift card code; credits the demo wallet', inputSchema: { type: 'object', properties: { giftCode: { type: 'string' }, code: { type: 'string' }, id: { type: 'number' } } } },
+  { name: 'get_red_packets', description: 'DEMO red packets / crypto angpao (total, count, claimed/remaining, claims) and stats', inputSchema: { type: 'object', properties: {} } },
+  { name: 'create_red_packet', description: '(admin) Create a DEMO red packet: totalAmount USDT locked, count of shares, optional message', inputSchema: { type: 'object', properties: { totalAmount: { type: 'number' }, count: { type: 'number' }, message: { type: 'string' } }, required: ['totalAmount'] } },
+  { name: 'claim_red_packet', description: '(admin) Claim a random share of a DEMO red packet by id or code; claimant defaults to you (credited), a named demo claimant is paid out of the lock', inputSchema: { type: 'object', properties: { id: { type: 'number' }, code: { type: 'string' }, claimant: { type: 'string' } } } },
+  { name: 'get_square', description: 'DEMO Square feed: fictional posts (author, content, likes, liked), following list and stats. Not financial advice.', inputSchema: { type: 'object', properties: {} } },
+  { name: 'create_square_post', description: '(admin) Create a DEMO Square post: content, optional symbol/tag', inputSchema: { type: 'object', properties: { content: { type: 'string' }, symbol: { type: 'string' }, tag: { type: 'string' } }, required: ['content'] } },
+  { name: 'like_square_post', description: '(admin) Like/unlike (toggle) a DEMO Square post by id or code', inputSchema: { type: 'object', properties: { id: { type: 'number' }, code: { type: 'string' } } } },
+  { name: 'follow_square_user', description: '(admin) Follow a DEMO Square author (author); unfollow/toggle supported; returns following list', inputSchema: { type: 'object', properties: { author: { type: 'string' }, unfollow: { type: 'boolean' }, toggle: { type: 'boolean' } }, required: ['author'] } },
+  { name: 'get_announcements', description: 'DEMO announcements center: seeded notices by category, read state and unread count', inputSchema: { type: 'object', properties: {} } },
+  { name: 'mark_announcement_read', description: '(admin) Mark a DEMO announcement read by id or code, or all=true for all; returns unread count', inputSchema: { type: 'object', properties: { id: { type: 'number' }, code: { type: 'string' }, all: { type: 'boolean' } } } }
 ];
 const ADMIN_TOOLS = new Set(['create_order', 'cancel_order', 'deposit_demo', 'withdraw_demo', 'update_site_content',
   'open_futures_position', 'close_futures_position', 'stake_earn', 'unstake_earn', 'place_p2p_order',
   'convert', 'buy_nft', 'subscribe_launchpad', 'follow_trader', 'create_bot', 'stop_bot',
   'buy_option', 'settle_option', 'open_margin_position', 'close_margin_position',
   'borrow_loan', 'repay_loan', 'pay_merchant', 'update_card', 'web3_send', 'web3_receive',
-  'complete_quiz', 'create_api_key', 'revoke_api_key', 'create_sub_account', 'transfer_sub_account']);
+  'complete_quiz', 'create_api_key', 'revoke_api_key', 'create_sub_account', 'transfer_sub_account',
+  'create_adv_bot', 'stop_adv_bot', 'backtest_bot', 'create_futures_grid', 'stop_futures_grid',
+  'subscribe_dual', 'settle_dual', 'subscribe_shark_fin', 'settle_shark_fin', 'add_miner',
+  'claim_mining', 'request_otc_quote', 'accept_otc_quote', 'buy_gift_card', 'redeem_gift_card',
+  'create_red_packet', 'claim_red_packet', 'create_square_post', 'like_square_post',
+  'follow_square_user', 'mark_announcement_read']);
 function send(res, obj) { res.statusCode = 200; res.setHeader('Content-Type', 'application/json'); res.end(JSON.stringify(obj)); }
 function rpcError(id, code, message) { return { jsonrpc: '2.0', id: id ?? null, error: { code, message } }; }
 function ok(res, id, result) {
@@ -105,6 +141,14 @@ module.exports = async (req, res) => {
     const reqArg = k => {
       if (args[k] == null || args[k] === '') throw Object.assign(new Error('Missing required argument: ' + k), { rpc: -32602 });
       return args[k];
+    };
+    const withExtras = async result => {
+      const data = await B.getMarkets();
+      return { ...result, extras: await B.getExtras(db, data.markets), wallet: await B.getWallet(db, data.markets) };
+    };
+    const idOrCode = () => {
+      if (args.id == null && !args.code) throw Object.assign(new Error('id or code required'), { rpc: -32602 });
+      return args.id != null ? args.id : args.code;
     };
     let result;
     switch (name) {
@@ -472,6 +516,138 @@ module.exports = async (req, res) => {
           summary: r.summary, byAsset: r.byAsset, rows: r.rows, csv: r.csv, note: r.note };
         break;
       }
+      case 'get_adv_bots': {
+        const data = await B.getMarkets();
+        result = { demo: true, disclaimer: B.DISCLAIMER, advBots: await B.listAdvBots(db, data.markets) };
+        break;
+      }
+      case 'create_adv_bot': {
+        const data = await B.getMarkets();
+        result = await withExtras(await B.createAdvBot(db, args, data.markets));
+        break;
+      }
+      case 'stop_adv_bot': {
+        const data = await B.getMarkets();
+        result = await withExtras(await B.stopAdvBot(db, idOrCode(), data.markets));
+        break;
+      }
+      case 'backtest_bot': {
+        const data = await B.getMarkets();
+        result = await withExtras(await B.backtestBot(db, args, data.markets));
+        break;
+      }
+      case 'get_futures_grid': {
+        const data = await B.getMarkets();
+        result = { demo: true, disclaimer: B.DISCLAIMER, futuresGrid: await B.listFuturesGrid(db, data.markets) };
+        break;
+      }
+      case 'create_futures_grid': {
+        reqArg('investment');
+        const data = await B.getMarkets();
+        result = await withExtras(await B.createFuturesGrid(db, args, data.markets));
+        break;
+      }
+      case 'stop_futures_grid': {
+        const data = await B.getMarkets();
+        result = await withExtras(await B.stopFuturesGrid(db, idOrCode(), data.markets));
+        break;
+      }
+      case 'get_dual':
+        result = { demo: true, disclaimer: B.DISCLAIMER, dual: await B.listDual(db) };
+        break;
+      case 'subscribe_dual': {
+        reqArg('amount');
+        const data = await B.getMarkets();
+        result = await withExtras(await B.subscribeDual(db, args, data.markets));
+        break;
+      }
+      case 'settle_dual': {
+        const data = await B.getMarkets();
+        result = await withExtras(await B.settleDual(db, idOrCode(), data.markets));
+        break;
+      }
+      case 'get_shark_fin': {
+        const data = await B.getMarkets();
+        result = { demo: true, disclaimer: B.DISCLAIMER, sharkFin: await B.listSharkFin(db, data.markets) };
+        break;
+      }
+      case 'subscribe_shark_fin': {
+        reqArg('amount');
+        const data = await B.getMarkets();
+        result = await withExtras(await B.subscribeSharkFin(db, args, data.markets));
+        break;
+      }
+      case 'settle_shark_fin': {
+        const data = await B.getMarkets();
+        result = await withExtras(await B.settleSharkFin(db, idOrCode(), data.markets));
+        break;
+      }
+      case 'get_mining': {
+        const data = await B.getMarkets();
+        result = { demo: true, disclaimer: B.DISCLAIMER, mining: await B.listMining(db, data.markets) };
+        break;
+      }
+      case 'add_miner':
+        result = await withExtras(await B.addMiner(db, args));
+        break;
+      case 'claim_mining': {
+        const data = await B.getMarkets();
+        result = await withExtras(await B.claimMining(db, data.markets));
+        break;
+      }
+      case 'get_otc':
+        result = { demo: true, disclaimer: B.DISCLAIMER, otc: await B.listOtc(db) };
+        break;
+      case 'request_otc_quote': {
+        const data = await B.getMarkets();
+        result = await withExtras(await B.requestOtcQuote(db, args, data.markets));
+        break;
+      }
+      case 'accept_otc_quote': {
+        const data = await B.getMarkets();
+        result = await withExtras(await B.acceptOtcQuote(db, idOrCode(), data.markets));
+        break;
+      }
+      case 'get_gift_cards':
+        result = { demo: true, disclaimer: B.DISCLAIMER, giftCards: await B.listGiftCards(db) };
+        break;
+      case 'buy_gift_card':
+        reqArg('amount');
+        result = await withExtras(await B.buyGiftCard(db, args));
+        break;
+      case 'redeem_gift_card':
+        result = await withExtras(await B.redeemGiftCard(db, args));
+        break;
+      case 'get_red_packets':
+        result = { demo: true, disclaimer: B.DISCLAIMER, redPackets: await B.listRedPackets(db) };
+        break;
+      case 'create_red_packet':
+        reqArg('totalAmount');
+        result = await withExtras(await B.createRedPacket(db, args));
+        break;
+      case 'claim_red_packet':
+        result = await withExtras(await B.claimRedPacket(db, args));
+        break;
+      case 'get_square':
+        result = { demo: true, disclaimer: B.DISCLAIMER, square: await B.listSquare(db) };
+        break;
+      case 'create_square_post':
+        reqArg('content');
+        result = await withExtras(await B.createSquarePost(db, args));
+        break;
+      case 'like_square_post':
+        result = await withExtras(await B.likeSquarePost(db, idOrCode()));
+        break;
+      case 'follow_square_user':
+        reqArg('author');
+        result = await withExtras(await B.followSquareUser(db, args));
+        break;
+      case 'get_announcements':
+        result = { demo: true, disclaimer: B.DISCLAIMER, announcements: await B.listAnnouncements(db) };
+        break;
+      case 'mark_announcement_read':
+        result = await withExtras(await B.markAnnouncementRead(db, args));
+        break;
     }
     await B.logApi(db, 'POST', '/api/mcp', name, 200, '');
     return ok(res, id, result);

@@ -198,3 +198,24 @@ button:disabled{opacity:.55;cursor:not-allowed}
   .pay-card-number{font-size:1.05rem}
   .pay-card{min-height:165px;padding:16px}
 }
+
+/* extras views 3: adv bots / futures grid / dual / shark fin / mining / otc /
+   gift cards / red packets / square / announcements */
+.nav-badge{display:inline-block;min-width:20px;text-align:center;background:var(--red);color:#fff;
+  font-size:.7rem;font-weight:800;border-radius:999px;padding:1px 6px;margin-left:6px;vertical-align:2px}
+.bt-canvas{width:100%;display:block;background:var(--surface2);border:1px solid var(--border);
+  border-radius:8px;margin-top:12px}
+.gift-card{border-top:5px solid var(--accent)}
+.gift-card.theme-birthday{border-top-color:#e6007a}
+.gift-card.theme-thankYou{border-top-color:var(--green)}
+.gift-card.theme-festival{border-top-color:#9945ff}
+.red-card{border-top:5px solid var(--red)}
+.square-feed{display:flex;flex-direction:column;gap:14px;max-width:760px}
+.square-post p{margin:.6rem 0}
+.square-head{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.square-head .ghost-btn{margin-left:auto}
+button.liked{border-color:var(--red);color:var(--red)}
+.ann-item{margin-bottom:12px}
+.ann-item.unread{border-left:5px solid var(--accent)}
+.ann-item h3{margin:.5rem 0 .3rem}
+@media(max-width:820px){.square-feed{max-width:none}.nav-badge{margin-left:4px}}
