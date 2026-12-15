@@ -48,7 +48,8 @@ const WRITE_ACTIONS = new Set([
   'requestOtcQuote', 'acceptOtcQuote', 'buyGiftCard', 'redeemGiftCard', 'createRedPacket',
   'claimRedPacket', 'createSquarePost', 'likeSquarePost', 'followSquareUser', 'markAnnouncementRead',
   'claimAirdrop', 'createSupportTicket', 'updateSupportTicket', 'addAddress', 'removeAddress',
-  'addJournalEntry', 'updateJournalEntry', 'createDcaPlan', 'updateDcaPlan', 'runDcaPlan'
+  'addJournalEntry', 'updateJournalEntry', 'createDcaPlan', 'updateDcaPlan', 'runDcaPlan',
+  'createAlgoOrder', 'runAlgoSlice', 'cancelAlgoOrder'
 ]);
 module.exports = async (req, res) => {
   const url = new URL(req.url, 'http://x');
@@ -672,6 +673,35 @@ module.exports = async (req, res) => {
         out = await extrasWrite(await B.runDcaPlan(db, input.id != null ? input.id : input.code, data.markets));
         break;
       }
+      case 'screener': {
+        const data = await marketsData();
+        out = { ok: true, demo: true, disclaimer: B.DISCLAIMER, screener: B.marketScreener(data.markets, input), source: data.source };
+        break;
+      }
+      case 'correlation': {
+        const data = await marketsData();
+        out = { ok: true, demo: true, disclaimer: B.DISCLAIMER, correlation: B.correlationMatrix(data.markets, input), source: data.source };
+        break;
+      }
+      case 'stressTest': { // calculator only: places no orders, not admin-gated
+        const data = await marketsData();
+        out = { ok: true, demo: true, disclaimer: B.DISCLAIMER, stressTest: await B.portfolioStressTest(db, data.markets, input) };
+        break;
+      }
+      case 'algoOrders':
+        out = { ok: true, demo: true, disclaimer: B.DISCLAIMER, algoOrders: await B.listAlgoOrders(db) };
+        break;
+      case 'createAlgoOrder':
+        out = await extrasWrite(await B.createAlgoOrder(db, input));
+        break;
+      case 'runAlgoSlice': {
+        const data = await marketsData();
+        out = await extrasWrite(await B.runAlgoSlice(db, input.id != null ? input.id : input.code, data.markets));
+        break;
+      }
+      case 'cancelAlgoOrder':
+        out = await extrasWrite(await B.cancelAlgoOrder(db, input.id != null ? input.id : input.code));
+        break;
       default:
         throw Object.assign(new Error('Unknown action: ' + act), { status: 400 });
     }

@@ -163,7 +163,7 @@ function seedState() {
     ],
     logs: [],
     ...seedExtrasState(now),
-    seq: { order: 4, trade: 2, transaction: 2, alert: 3, news: 7, log: 1, futures: 2, earn: 2, p2pOffer: 7, p2pOrder: 3, conversion: 2, nft: 10, launchpadProject: 5, launchpadSubscription: 2, copyTrader: 7, copyFollow: 1, bot: 2, referral: 4, option: 3, margin: 2, loan: 2, payCard: 2, payTx: 3, web3Wallet: 4, web3Tx: 3, academyLesson: 4, academyProgress: 2, apiKey: 3, subAccount: 3, advBot: 2, futuresGridBot: 2, dualProduct: 5, dualSubscription: 2, sharkFinProduct: 4, sharkFinSubscription: 2, miningWorker: 3, miningClaim: 2, otcQuote: 2, giftCard: 2, redPacket: 2, squarePost: 5, squareFollow: 2, announcement: 6, airdrop: 5, supportTicket: 3, addressBook: 3, tradeJournal: 3, dcaPlan: 2 }
+    seq: { order: 4, trade: 2, transaction: 2, alert: 3, news: 7, log: 1, futures: 2, earn: 2, p2pOffer: 7, p2pOrder: 3, conversion: 2, nft: 10, launchpadProject: 5, launchpadSubscription: 2, copyTrader: 7, copyFollow: 1, bot: 2, referral: 4, option: 3, margin: 2, loan: 2, payCard: 2, payTx: 3, web3Wallet: 4, web3Tx: 3, academyLesson: 4, academyProgress: 2, apiKey: 3, subAccount: 3, advBot: 2, futuresGridBot: 2, dualProduct: 5, dualSubscription: 2, sharkFinProduct: 4, sharkFinSubscription: 2, miningWorker: 3, miningClaim: 2, otcQuote: 2, giftCard: 2, redPacket: 2, squarePost: 5, squareFollow: 2, announcement: 6, airdrop: 5, supportTicket: 3, addressBook: 3, tradeJournal: 3, dcaPlan: 2, algoOrder: 2 }
   };
 }
 let mem = seedState();
@@ -1009,7 +1009,10 @@ const EXTRA_ENTITIES = {
     numeric: ['rating', 'pnlUsdt'] },
   dcaPlans: { table: 'bin_dca_plans', seq: 'dcaPlan', order: 'desc',
     cols: { code: 'code', asset: 'asset', symbol: 'symbol', amountUsdt: 'amount_usdt', frequency: 'frequency', status: 'status', nextRunAt: 'next_run_at', lastRunAt: 'last_run_at', runs: 'runs', totalInvested: 'total_invested', totalAcquired: 'total_acquired', avgPrice: 'avg_price', created_at: 'created_at' },
-    numeric: ['amountUsdt', 'runs', 'totalInvested', 'totalAcquired', 'avgPrice'] }
+    numeric: ['amountUsdt', 'runs', 'totalInvested', 'totalAcquired', 'avgPrice'] },
+  algoOrders: { table: 'bin_algo_orders', seq: 'algoOrder', order: 'desc',
+    cols: { code: 'code', symbol: 'symbol', asset: 'asset', side: 'side', algoType: 'algo_type', totalUsdt: 'total_usdt', slices: 'slices', executedSlices: 'executed_slices', intervalMins: 'interval_mins', executedUsdt: 'executed_usdt', executedQty: 'executed_qty', avgPrice: 'avg_price', status: 'status', nextRunAt: 'next_run_at', created_at: 'created_at', updated_at: 'updated_at' },
+    numeric: ['totalUsdt', 'slices', 'executedSlices', 'intervalMins', 'executedUsdt', 'executedQty', 'avgPrice'] }
 };
 const EXTRA_TABLES = Object.values(EXTRA_ENTITIES).map(e => e.table)
   .concat(['bin_earn_products', 'bin_referral_profile']);
@@ -1387,6 +1390,9 @@ function seedExtrasState(now) {
     ],
     dcaPlans: [
       { id: 1, code: 'DCA-SEED0001', asset: 'BTC', symbol: 'BTCUSDT', amountUsdt: 100, frequency: 'weekly', status: 'active', nextRunAt: iso(now - 36e5), lastRunAt: iso(now - 8 * 864e5), runs: 2, totalInvested: 200, totalAcquired: round(200 / btc), avgPrice: btc, created_at: iso(now - 15 * 864e5) }
+    ],
+    algoOrders: [
+      { id: 1, code: 'ALGO-SEED0001', symbol: 'ETHUSDT', asset: 'ETH', side: 'buy', algoType: 'twap', totalUsdt: 1000, slices: 5, executedSlices: 0, intervalMins: 60, executedUsdt: 0, executedQty: 0, avgPrice: null, status: 'active', nextRunAt: iso(now - 36e5), created_at: iso(now - 2 * 36e5), updated_at: iso(now - 36e5) }
     ],
     referralProfile: { code: 'LINNDEMO2026', commissionRate: 20 }
   };
@@ -3781,6 +3787,154 @@ async function runDcaPlan(db, idOrCode, markets) {
     demo: true, note: 'DEMO DCA run: fictional USDT spent, no real order placed.' };
 }
 
+// ---- Screener, correlation, stress test, TWAP algo orders (DEMO) ----
+function marketScreener(markets, input) {
+  input = input || {};
+  const sort = ['momentum', 'volatility', 'volume', 'change7d'].includes(String(input.sort)) ? String(input.sort) : 'momentum';
+  const minChange = input.minChange24h != null && input.minChange24h !== '' ? Number(input.minChange24h) : null;
+  const minVolume = input.minVolume24h != null && input.minVolume24h !== '' ? Number(input.minVolume24h) : null;
+  const rows = (markets || []).filter(m => m && isFinite(Number(m.price))).map(m => {
+    const rangePct = m.price ? Math.abs((Number(m.high24h) || m.price) - (Number(m.low24h) || m.price)) / m.price * 100 : 0;
+    const momentum = round((Number(m.change1h) || 0) * 2 + (Number(m.change24h) || 0) + (Number(m.change7d) || 0) / 3, 3);
+    return { symbol: m.symbol, base: m.base, name: m.name, price: m.price, change1h: m.change1h, change24h: m.change24h,
+      change7d: m.change7d, volume24h: m.volume24h, marketCap: m.marketCap, range24hPct: round(rangePct, 3),
+      volatilityScore: round(rangePct + Math.abs(Number(m.change24h) || 0), 3), momentumScore: momentum, demo: true };
+  }).filter(r => (minChange == null || !isFinite(minChange) || r.change24h >= minChange) &&
+    (minVolume == null || !isFinite(minVolume) || r.volume24h >= minVolume));
+  const key = { momentum: 'momentumScore', volatility: 'volatilityScore', volume: 'volume24h', change7d: 'change7d' }[sort];
+  rows.sort((a, b) => (Number(b[key]) || 0) - (Number(a[key]) || 0));
+  const limit = Math.min(15, Math.max(1, parseInt(input.limit, 10) || 15));
+  return { demo: true, sort, count: Math.min(rows.length, limit), totalMatched: rows.length, rows: rows.slice(0, limit),
+    note: 'DEMO screener from public/seed prices. Momentum = 2×1h + 24h + 7d/3; volatility = 24h range% + |24h change|. Educational only, not financial advice.' };
+}
+function pearson(a, b) {
+  const n = Math.min(a.length, b.length); if (n < 3) return null;
+  const ma = a.slice(0, n).reduce((s, x) => s + x, 0) / n, mb = b.slice(0, n).reduce((s, x) => s + x, 0) / n;
+  let num = 0, da = 0, db = 0;
+  for (let i = 0; i < n; i++) { num += (a[i] - ma) * (b[i] - mb); da += (a[i] - ma) ** 2; db += (b[i] - mb) ** 2; }
+  return da && db ? round(num / Math.sqrt(da * db), 3) : null;
+}
+function correlationMatrix(markets, input) {
+  input = input || {};
+  let bases = Array.isArray(input.assets) ? input.assets : String(input.assets || 'BTC,ETH,BNB,SOL,XRP').split(',');
+  bases = [...new Set(bases.map(x => String(x).trim().toUpperCase().replace(/USDT$/, '')).filter(Boolean))].slice(0, 8);
+  if (bases.length < 2) bases = ['BTC', 'ETH', 'BNB', 'SOL', 'XRP'];
+  const series = {};
+  for (const base of bases) {
+    const m = (markets || []).find(x => x.base === base);
+    if (!m) throw httpError('Unknown asset: ' + base, 404);
+    const pts = (m.sparkline || []).map(Number).filter(x => x > 0);
+    series[base] = pts.slice(1).map((p, i) => (p / pts[i] - 1) * 100);
+  }
+  const matrix = bases.map(a => bases.map(b => a === b ? 1 : pearson(series[a], series[b])));
+  const pairs = [];
+  bases.forEach((a, i) => bases.forEach((b, j) => { if (j > i) pairs.push({ pair: a + '/' + b, correlation: matrix[i][j] }); }));
+  pairs.sort((x, y) => Math.abs(y.correlation || 0) - Math.abs(x.correlation || 0));
+  return { demo: true, assets: bases, matrix, pairs,
+    mostCorrelated: pairs[0] || null, leastCorrelated: pairs[pairs.length - 1] || null,
+    samplePoints: Math.min(...bases.map(b => series[b].length)),
+    note: 'DEMO correlation of sparkline returns (public/seed sample, small window) — indicative only, not financial advice.' };
+}
+async function portfolioStressTest(db, markets, input) {
+  input = input || {};
+  const alloc = await portfolioAllocation(db, markets);
+  let shocks = input.shocks;
+  if (typeof shocks === 'string') { try { shocks = JSON.parse(shocks); } catch (e) { throw httpError('shocks must be a JSON object like {"BTC":-30,"ETH":-40}'); } }
+  const scenarios = [];
+  const run = (name, shockFor) => {
+    const rows = alloc.holdings.map(h => {
+      const pct = h.asset === 'USDT' ? 0 : shockFor(h.asset);
+      const stressed = round(h.valueUsd * (1 + pct / 100), 2);
+      return { asset: h.asset, weightPct: h.weightPct, valueUsd: h.valueUsd, shockPct: pct, stressedUsd: stressed, changeUsd: round(stressed - h.valueUsd, 2) };
+    });
+    const total = round(rows.reduce((s, r) => s + r.stressedUsd, 0), 2);
+    scenarios.push({ name, totalUsd: total, changeUsd: round(total - alloc.totalUsd, 2),
+      changePct: alloc.totalUsd ? round((total - alloc.totalUsd) / alloc.totalUsd * 100, 2) : 0, rows });
+  };
+  run('Mild dip (non-stable -10%)', () => -10);
+  run('Crash (non-stable -30%)', () => -30);
+  run('Severe crash (non-stable -50%)', () => -50);
+  run('Rally (non-stable +25%)', () => 25);
+  if (shocks && typeof shocks === 'object' && Object.keys(shocks).length) {
+    const clean = {};
+    for (const [k, v] of Object.entries(shocks)) { const a = validAsset(k); const pct = Number(v);
+      if (!isFinite(pct) || pct < -100 || pct > 1000) throw httpError('Shock for ' + a + ' must be -100 to 1000'); clean[a] = pct; }
+    run('Custom shocks', a => clean[a] != null ? clean[a] : 0);
+  }
+  return { demo: true, totalUsd: alloc.totalUsd, stablecoinPct: alloc.stablecoinPct, scenarios,
+    note: 'DEMO stress test on fictional wallet at current prices. USDT held flat; no orders placed. Not financial advice.' };
+}
+function enrichAlgo(o) {
+  return { ...o, demo: true, sliceUsdt: o.slices ? round(o.totalUsdt / o.slices, 2) : 0,
+    remainingSlices: Math.max(0, (Number(o.slices) || 0) - (Number(o.executedSlices) || 0)),
+    progressPct: o.slices ? round((Number(o.executedSlices) || 0) / o.slices * 100, 1) : 0,
+    due: o.status === 'active' && o.nextRunAt && new Date(o.nextRunAt).getTime() <= Date.now() };
+}
+async function listAlgoOrders(db) {
+  if (db) await ensureDb(db);
+  const orders = (await listEntity(db, 'algoOrders')).map(enrichAlgo);
+  return { orders, items: orders, stats: { total: orders.length,
+      active: orders.filter(o => o.status === 'active').length, due: orders.filter(o => o.due).length,
+      executedUsdt: round(orders.reduce((s, o) => s + (Number(o.executedUsdt) || 0), 0), 2) },
+    demo: true, note: 'DEMO TWAP algo orders — slices execute only when run, against fictional balances. No real orders.' };
+}
+async function createAlgoOrder(db, input) {
+  if (db) await ensureDb(db); input = input || {};
+  const coin = coinBySymbol(input.symbol || ((input.asset || 'BTC') + 'USDT'));
+  if (!coin) throw httpError('Unknown symbol: ' + input.symbol, 404);
+  const side = String(input.side || 'buy').toLowerCase();
+  if (!['buy', 'sell'].includes(side)) throw httpError('side must be buy or sell');
+  const totalUsdt = posAmount(input.totalUsdt != null ? input.totalUsdt : input.amount, 'totalUsdt');
+  const slices = Math.round(Number(input.slices) || 5);
+  if (!(slices >= 2 && slices <= 50)) throw httpError('slices must be 2-50');
+  const intervalMins = Math.round(Number(input.intervalMins) || 60);
+  if (!(intervalMins >= 1 && intervalMins <= 10080)) throw httpError('intervalMins must be 1-10080');
+  const nowIso = new Date().toISOString();
+  const saved = await saveEntity(db, 'algoOrders', { code: newCode('ALGO'), symbol: symbolOf(coin), asset: coin.base,
+    side, algoType: 'twap', totalUsdt, slices, executedSlices: 0, intervalMins,
+    executedUsdt: 0, executedQty: 0, avgPrice: null, status: 'active', nextRunAt: nowIso,
+    created_at: nowIso, updated_at: nowIso });
+  return { order: enrichAlgo(saved), algoOrders: await listAlgoOrders(db), demo: true,
+    note: 'DEMO TWAP created and due now — run a slice to simulate the first execution. Funds are checked per slice, not locked.' };
+}
+async function runAlgoSlice(db, idOrCode, markets) {
+  if (db) await ensureDb(db);
+  const o = await findEntity(db, 'algoOrders', idOrCode);
+  if (!o) throw httpError('Algo order not found', 404);
+  if (o.status !== 'active') throw httpError('Algo order is ' + o.status, 409);
+  const price = priceOf(markets, o.asset);
+  if (!(price > 0)) throw httpError('No demo price for ' + o.asset, 409);
+  const remaining = Math.max(0, o.slices - o.executedSlices);
+  if (!remaining) { o.status = 'completed'; const s = await saveEntity(db, 'algoOrders', o);
+    return { order: enrichAlgo(s), demo: true, note: 'DEMO TWAP already fully executed.' }; }
+  const sliceUsdt = remaining === 1 ? round(o.totalUsdt - o.executedUsdt, 2) : round(o.totalUsdt / o.slices, 2);
+  const qty = round(sliceUsdt / price, 8);
+  if (o.side === 'buy') { await debitAvailable(db, 'USDT', sliceUsdt); await creditAvailable(db, o.asset, qty); }
+  else { await debitAvailable(db, o.asset, qty); await creditAvailable(db, 'USDT', sliceUsdt); }
+  o.executedSlices += 1; o.executedUsdt = round(o.executedUsdt + sliceUsdt, 2);
+  o.executedQty = round(o.executedQty + qty, 8);
+  o.avgPrice = o.executedQty ? round(o.executedUsdt / o.executedQty, 6) : price;
+  o.updated_at = new Date().toISOString();
+  o.status = o.executedSlices >= o.slices ? 'completed' : 'active';
+  o.nextRunAt = o.status === 'active' ? new Date(Date.now() + o.intervalMins * 60000).toISOString() : null;
+  const saved = await saveEntity(db, 'algoOrders', o);
+  await addTransaction(db, { kind: 'algo_twap_' + o.side, asset: o.asset, amount: qty,
+    address: 'DEMO TWAP ' + saved.code + ' slice ' + o.executedSlices + '/' + o.slices + ' (' + sliceUsdt + ' USDT @ ' + round(price, 6) + ')',
+    network: 'DEMO', status: 'completed (demo)' });
+  return { order: enrichAlgo(saved), slice: { sliceUsdt, quantity: qty, price, side: o.side },
+    algoOrders: await listAlgoOrders(db), demo: true, note: 'DEMO TWAP slice simulated against fictional balances.' };
+}
+async function cancelAlgoOrder(db, idOrCode) {
+  if (db) await ensureDb(db);
+  const o = await findEntity(db, 'algoOrders', idOrCode);
+  if (!o) throw httpError('Algo order not found', 404);
+  if (o.status !== 'active') throw httpError('Algo order is ' + o.status, 409);
+  o.status = 'cancelled'; o.nextRunAt = null; o.updated_at = new Date().toISOString();
+  const saved = await saveEntity(db, 'algoOrders', o);
+  return { order: enrichAlgo(saved), algoOrders: await listAlgoOrders(db), demo: true,
+    note: 'DEMO TWAP cancelled; executed slices stay in the fictional wallet, remaining slices will not run.' };
+}
+
 // ---- Combined extras ----
 async function getExtras(db, markets) {
   if (db) await ensureDb(db);
@@ -3797,17 +3951,19 @@ async function getExtras(db, markets) {
     getVip(db), listApiKeys(db), listSubAccounts(db, markets), getTaxReport(db, markets)
   ]);
   const [advBots, futuresGrid, dual, sharkFin, mining, otc, giftCards, redPackets, square, announcements,
-    airdrops, support, addressBook, tradeJournal, dcaPlans, allocation] =
+    airdrops, support, addressBook, tradeJournal, dcaPlans, allocation, algoOrders] =
     await Promise.all([
       listAdvBots(db, markets), listFuturesGrid(db, markets), listDual(db),
       listSharkFin(db, markets), listMining(db, markets), listOtc(db),
       listGiftCards(db), listRedPackets(db), listSquare(db), listAnnouncements(db),
       listAirdrops(db), listSupportTickets(db), listAddressBook(db),
-      listTradeJournal(db), listDcaPlans(db, markets), portfolioAllocation(db, markets)
+      listTradeJournal(db), listDcaPlans(db, markets), portfolioAllocation(db, markets), listAlgoOrders(db)
     ]);
   return {
     advBots, futuresGrid, dual, sharkFin, mining, otc, giftCards, redPackets, square, announcements,
-    airdrops, support, addressBook, tradeJournal, dcaPlans, allocation, marketOverview: marketOverview(markets),
+    airdrops, support, addressBook, tradeJournal, dcaPlans, allocation, algoOrders,
+    screener: marketScreener(markets), correlation: correlationMatrix(markets),
+    marketOverview: marketOverview(markets),
     futures: { positions: futures.positions, stats: futures.stats },
     earn: { products: earn.products, positions: earn.positions },
     p2p: { offers: p2p.offers, orders: p2p.orders },
@@ -3872,5 +4028,7 @@ module.exports = {
   listAirdrops, claimAirdrop, listSupportTickets, createSupportTicket, updateSupportTicket,
   listAddressBook, addAddress, removeAddress, calculateRisk, marketOverview,
   portfolioAllocation, planRebalance, listTradeJournal, addJournalEntry, updateJournalEntry,
-  listDcaPlans, createDcaPlan, updateDcaPlan, runDcaPlan
+  listDcaPlans, createDcaPlan, updateDcaPlan, runDcaPlan,
+  marketScreener, correlationMatrix, portfolioStressTest,
+  listAlgoOrders, createAlgoOrder, runAlgoSlice, cancelAlgoOrder
 };

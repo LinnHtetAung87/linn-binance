@@ -115,7 +115,14 @@ const TOOLS = [
   { name: 'get_dca_plans', description: 'DEMO recurring-buy (DCA) plans: amount, frequency, next run/due, runs, invested, acquired, avg price, current value/PnL', inputSchema: { type: 'object', properties: {} } },
   { name: 'create_dca_plan', description: '(admin) Create a DEMO recurring-buy plan: asset (non-USDT), amountUsdt per run, frequency daily/weekly/monthly; due immediately', inputSchema: { type: 'object', properties: { asset: { type: 'string' }, amountUsdt: { type: 'number' }, frequency: { type: 'string', enum: ['daily', 'weekly', 'monthly'] } }, required: ['asset', 'amountUsdt'] } },
   { name: 'update_dca_plan', description: '(admin) Pause/resume or change amount/frequency of a DEMO DCA plan by id or code', inputSchema: { type: 'object', properties: { id: { type: 'number' }, code: { type: 'string' }, status: { type: 'string', enum: ['active', 'paused'] }, amountUsdt: { type: 'number' }, frequency: { type: 'string' } } } },
-  { name: 'run_dca_plan', description: '(admin) Run one DEMO DCA buy now: spends fictional USDT at current public/seed price, credits asset, advances next run', inputSchema: { type: 'object', properties: { id: { type: 'number' }, code: { type: 'string' } } } }
+  { name: 'run_dca_plan', description: '(admin) Run one DEMO DCA buy now: spends fictional USDT at current public/seed price, credits asset, advances next run', inputSchema: { type: 'object', properties: { id: { type: 'number' }, code: { type: 'string' } } } },
+  { name: 'get_market_screener', description: 'DEMO market screener: rank listed pairs by momentum/volatility/volume/7d change, optional minChange24h/minVolume24h filters (public/seed prices, educational)', inputSchema: { type: 'object', properties: { sort: { type: 'string', enum: ['momentum', 'volatility', 'volume', 'change7d'] }, minChange24h: { type: 'number' }, minVolume24h: { type: 'number' }, limit: { type: 'number' } } } },
+  { name: 'get_correlation_matrix', description: 'DEMO correlation matrix of sparkline returns for up to 8 assets (default BTC,ETH,BNB,SOL,XRP); small public/seed sample, indicative only', inputSchema: { type: 'object', properties: { assets: { type: 'array', items: { type: 'string' } } } } },
+  { name: 'stress_test_portfolio', description: 'DEMO portfolio stress test: -10/-30/-50/+25% scenarios on non-stable holdings plus optional custom shocks object e.g. {"BTC":-30}; places no orders', inputSchema: { type: 'object', properties: { shocks: { type: 'object' } } } },
+  { name: 'get_algo_orders', description: 'List DEMO TWAP algo orders (slices, executed, avg price, due state)', inputSchema: { type: 'object', properties: {} } },
+  { name: 'create_algo_order', description: '(admin) Create a DEMO TWAP algo order: asset/symbol, side buy/sell, totalUsdt split into 2-50 slices every intervalMins; funds checked per slice, not locked', inputSchema: { type: 'object', properties: { asset: { type: 'string' }, symbol: { type: 'string' }, side: { type: 'string', enum: ['buy', 'sell'] }, totalUsdt: { type: 'number' }, slices: { type: 'number' }, intervalMins: { type: 'number' } }, required: ['totalUsdt'] } },
+  { name: 'run_algo_slice', description: '(admin) Run one slice of a DEMO TWAP algo order now at current public/seed price against fictional balances', inputSchema: { type: 'object', properties: { id: { type: 'number' }, code: { type: 'string' } } } },
+  { name: 'cancel_algo_order', description: '(admin) Cancel an active DEMO TWAP algo order by id or code; executed slices remain', inputSchema: { type: 'object', properties: { id: { type: 'number' }, code: { type: 'string' } } } }
 ];
 const ADMIN_TOOLS = new Set(['create_order', 'cancel_order', 'deposit_demo', 'withdraw_demo', 'update_site_content',
   'open_futures_position', 'close_futures_position', 'stake_earn', 'unstake_earn', 'place_p2p_order',
@@ -129,7 +136,8 @@ const ADMIN_TOOLS = new Set(['create_order', 'cancel_order', 'deposit_demo', 'wi
   'create_red_packet', 'claim_red_packet', 'create_square_post', 'like_square_post',
   'follow_square_user', 'mark_announcement_read', 'claim_airdrop', 'create_support_ticket',
   'update_support_ticket', 'add_address', 'remove_address', 'add_journal_entry',
-  'update_journal_entry', 'create_dca_plan', 'update_dca_plan', 'run_dca_plan']);
+  'update_journal_entry', 'create_dca_plan', 'update_dca_plan', 'run_dca_plan',
+  'create_algo_order', 'run_algo_slice', 'cancel_algo_order']);
 function send(res, obj) { res.statusCode = 200; res.setHeader('Content-Type', 'application/json'); res.end(JSON.stringify(obj)); }
 function rpcError(id, code, message) { return { jsonrpc: '2.0', id: id ?? null, error: { code, message } }; }
 function ok(res, id, result) {
@@ -741,6 +749,36 @@ module.exports = async (req, res) => {
         result = await withExtras(await B.runDcaPlan(db, idOrCode(), data.markets));
         break;
       }
+      case 'get_market_screener': {
+        const data = await B.getMarkets();
+        result = { demo: true, disclaimer: B.DISCLAIMER, screener: B.marketScreener(data.markets, args), source: data.source };
+        break;
+      }
+      case 'get_correlation_matrix': {
+        const data = await B.getMarkets();
+        result = { demo: true, disclaimer: B.DISCLAIMER, correlation: B.correlationMatrix(data.markets, args), source: data.source };
+        break;
+      }
+      case 'stress_test_portfolio': {
+        const data = await B.getMarkets();
+        result = { demo: true, disclaimer: B.DISCLAIMER, stressTest: await B.portfolioStressTest(db, data.markets, args) };
+        break;
+      }
+      case 'get_algo_orders':
+        result = { demo: true, disclaimer: B.DISCLAIMER, algoOrders: await B.listAlgoOrders(db) };
+        break;
+      case 'create_algo_order':
+        reqArg('totalUsdt');
+        result = await withExtras(await B.createAlgoOrder(db, args));
+        break;
+      case 'run_algo_slice': {
+        const data = await B.getMarkets();
+        result = await withExtras(await B.runAlgoSlice(db, idOrCode(), data.markets));
+        break;
+      }
+      case 'cancel_algo_order':
+        result = await withExtras(await B.cancelAlgoOrder(db, idOrCode()));
+        break;
     }
     await B.logApi(db, 'POST', '/api/mcp', name, 200, '');
     return ok(res, id, result);
