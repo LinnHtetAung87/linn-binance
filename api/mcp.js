@@ -106,7 +106,16 @@ const TOOLS = [
   { name: 'add_address', description: '(admin) Whitelist a DEMO address: label, asset, network, address (fictional; never send real crypto)', inputSchema: { type: 'object', properties: { label: { type: 'string' }, asset: { type: 'string' }, network: { type: 'string' }, address: { type: 'string' } }, required: ['label', 'address'] } },
   { name: 'remove_address', description: '(admin) Remove a DEMO whitelisted address by id or code', inputSchema: { type: 'object', properties: { id: { type: 'number' }, code: { type: 'string' } } } },
   { name: 'calculate_risk', description: 'DEMO position-size/risk calculator: entryPrice, stopPrice, optional targetPrice, accountSize, riskPct, leverage, side long/short; returns quantity, notional, margin, liquidation price, R:R, fee estimate. Educational only.', inputSchema: { type: 'object', properties: { entryPrice: { type: 'number' }, stopPrice: { type: 'number' }, targetPrice: { type: 'number' }, accountSize: { type: 'number' }, riskPct: { type: 'number' }, leverage: { type: 'number' }, feePct: { type: 'number' }, side: { type: 'string', enum: ['long', 'short'] } }, required: ['entryPrice', 'stopPrice'] } },
-  { name: 'get_market_overview', description: 'Market overview/heatmap from the same public/seed prices as Markets: gainers/losers breadth, average 24h change, total volume, top movers, per-pair volume share (not market-cap dominance). Trading is DEMO.', inputSchema: { type: 'object', properties: {} } }
+  { name: 'get_market_overview', description: 'Market overview/heatmap from the same public/seed prices as Markets: gainers/losers breadth, average 24h change, total volume, top movers, per-pair volume share (not market-cap dominance). Trading is DEMO.', inputSchema: { type: 'object', properties: {} } },
+  { name: 'get_portfolio_allocation', description: 'DEMO portfolio allocation: per-asset weight %, stablecoin %, largest holding, concentration (HHI) from fictional wallet at public/seed prices', inputSchema: { type: 'object', properties: {} } },
+  { name: 'plan_rebalance', description: 'DEMO rebalance PLAN only (no orders placed): targets object asset->percent summing to 100 (default BTC50/ETH30/USDT20); returns buy/sell/hold moves in USDT and quantity', inputSchema: { type: 'object', properties: { targets: { type: 'object' } } } },
+  { name: 'get_trade_journal', description: 'DEMO trade journal entries (setup/thesis/emotion/rating/PnL/lesson) with win-rate and total PnL stats', inputSchema: { type: 'object', properties: {} } },
+  { name: 'add_journal_entry', description: '(admin) Add a DEMO trade-journal entry: symbol, side long/short, setup, thesis, emotion, rating 1-5, pnlUsdt, status open/closed, lesson', inputSchema: { type: 'object', properties: { symbol: { type: 'string' }, side: { type: 'string', enum: ['long', 'short'] }, setup: { type: 'string' }, thesis: { type: 'string' }, emotion: { type: 'string' }, rating: { type: 'number' }, pnlUsdt: { type: 'number' }, status: { type: 'string', enum: ['open', 'closed'] }, lesson: { type: 'string' } } } },
+  { name: 'update_journal_entry', description: '(admin) Update a DEMO trade-journal entry by id or code (e.g. close it with pnlUsdt and lesson)', inputSchema: { type: 'object', properties: { id: { type: 'number' }, code: { type: 'string' }, symbol: { type: 'string' }, side: { type: 'string' }, setup: { type: 'string' }, thesis: { type: 'string' }, emotion: { type: 'string' }, rating: { type: 'number' }, pnlUsdt: { type: 'number' }, status: { type: 'string' }, lesson: { type: 'string' } } } },
+  { name: 'get_dca_plans', description: 'DEMO recurring-buy (DCA) plans: amount, frequency, next run/due, runs, invested, acquired, avg price, current value/PnL', inputSchema: { type: 'object', properties: {} } },
+  { name: 'create_dca_plan', description: '(admin) Create a DEMO recurring-buy plan: asset (non-USDT), amountUsdt per run, frequency daily/weekly/monthly; due immediately', inputSchema: { type: 'object', properties: { asset: { type: 'string' }, amountUsdt: { type: 'number' }, frequency: { type: 'string', enum: ['daily', 'weekly', 'monthly'] } }, required: ['asset', 'amountUsdt'] } },
+  { name: 'update_dca_plan', description: '(admin) Pause/resume or change amount/frequency of a DEMO DCA plan by id or code', inputSchema: { type: 'object', properties: { id: { type: 'number' }, code: { type: 'string' }, status: { type: 'string', enum: ['active', 'paused'] }, amountUsdt: { type: 'number' }, frequency: { type: 'string' } } } },
+  { name: 'run_dca_plan', description: '(admin) Run one DEMO DCA buy now: spends fictional USDT at current public/seed price, credits asset, advances next run', inputSchema: { type: 'object', properties: { id: { type: 'number' }, code: { type: 'string' } } } }
 ];
 const ADMIN_TOOLS = new Set(['create_order', 'cancel_order', 'deposit_demo', 'withdraw_demo', 'update_site_content',
   'open_futures_position', 'close_futures_position', 'stake_earn', 'unstake_earn', 'place_p2p_order',
@@ -119,7 +128,8 @@ const ADMIN_TOOLS = new Set(['create_order', 'cancel_order', 'deposit_demo', 'wi
   'claim_mining', 'request_otc_quote', 'accept_otc_quote', 'buy_gift_card', 'redeem_gift_card',
   'create_red_packet', 'claim_red_packet', 'create_square_post', 'like_square_post',
   'follow_square_user', 'mark_announcement_read', 'claim_airdrop', 'create_support_ticket',
-  'update_support_ticket', 'add_address', 'remove_address']);
+  'update_support_ticket', 'add_address', 'remove_address', 'add_journal_entry',
+  'update_journal_entry', 'create_dca_plan', 'update_dca_plan', 'run_dca_plan']);
 function send(res, obj) { res.statusCode = 200; res.setHeader('Content-Type', 'application/json'); res.end(JSON.stringify(obj)); }
 function rpcError(id, code, message) { return { jsonrpc: '2.0', id: id ?? null, error: { code, message } }; }
 function ok(res, id, result) {
@@ -692,6 +702,43 @@ module.exports = async (req, res) => {
       case 'get_market_overview': {
         const data = await B.getMarkets();
         result = { demo: true, disclaimer: B.DISCLAIMER, marketOverview: B.marketOverview(data.markets), source: data.source };
+        break;
+      }
+      case 'get_portfolio_allocation': {
+        const data = await B.getMarkets();
+        result = { demo: true, disclaimer: B.DISCLAIMER, allocation: await B.portfolioAllocation(db, data.markets) };
+        break;
+      }
+      case 'plan_rebalance': {
+        const data = await B.getMarkets();
+        result = { demo: true, disclaimer: B.DISCLAIMER, rebalance: await B.planRebalance(db, data.markets, args) };
+        break;
+      }
+      case 'get_trade_journal':
+        result = { demo: true, disclaimer: B.DISCLAIMER, journal: await B.listTradeJournal(db) };
+        break;
+      case 'add_journal_entry':
+        result = await withExtras(await B.addJournalEntry(db, args));
+        break;
+      case 'update_journal_entry':
+        result = await withExtras(await B.updateJournalEntry(db, args));
+        break;
+      case 'get_dca_plans': {
+        const data = await B.getMarkets();
+        result = { demo: true, disclaimer: B.DISCLAIMER, dcaPlans: await B.listDcaPlans(db, data.markets) };
+        break;
+      }
+      case 'create_dca_plan': {
+        reqArg('asset'); reqArg('amountUsdt');
+        result = await withExtras(await B.createDcaPlan(db, args));
+        break;
+      }
+      case 'update_dca_plan':
+        result = await withExtras(await B.updateDcaPlan(db, args));
+        break;
+      case 'run_dca_plan': {
+        const data = await B.getMarkets();
+        result = await withExtras(await B.runDcaPlan(db, idOrCode(), data.markets));
         break;
       }
     }

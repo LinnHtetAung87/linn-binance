@@ -1074,6 +1074,46 @@
         <div id="addressList" class="mini-list"></div>
       </form>
     </div>
+
+    <div class="two-grid">
+      <form class="panel" id="rebalanceForm"><h3 data-i18n="allocationTitle">Portfolio allocation / rebalance (DEMO)</h3>
+        <div id="allocationList" class="mini-list"></div>
+        <label class="field"><span data-i18n="targetWeights">Target weights % (BTC / ETH / USDT)</span>
+          <span style="display:flex;gap:6px"><input id="rbBtc" type="number" min="0" max="100" step="any" value="50"><input id="rbEth" type="number" min="0" max="100" step="any" value="30"><input id="rbUsdt" type="number" min="0" max="100" step="any" value="20"></span></label>
+        <button class="yellow-btn wide" type="submit" data-i18n="planRebalance">Plan rebalance (DEMO, no orders)</button>
+        <div id="rebalanceResult" class="mini-list"></div>
+      </form>
+      <form class="panel" id="dcaPlanForm"><h3 data-i18n="dcaPlansTitle">Recurring buy / DCA plans (DEMO)</h3>
+        <label class="field"><span data-i18n="asset">Asset</span>
+          <select id="dcaAsset"><option>BTC</option><option>ETH</option><option>BNB</option><option>SOL</option></select></label>
+        <label class="field"><span data-i18n="dcaAmount">Amount per buy (USDT)</span>
+          <input id="dcaAmount" type="number" min="0" step="any" value="100" required></label>
+        <label class="field"><span data-i18n="frequency">Frequency</span>
+          <select id="dcaFrequency"><option value="daily">Daily</option><option value="weekly" selected>Weekly</option><option value="monthly">Monthly</option></select></label>
+        <button class="yellow-btn wide" type="submit" data-i18n="createDcaPlan">Create DCA plan (DEMO)</button>
+        <div id="dcaPlanList" class="mini-list"></div>
+      </form>
+    </div>
+    <div class="panel">
+      <form id="journalForm"><h3 data-i18n="journalTitle">Trade journal (DEMO)</h3>
+        <div class="two-grid">
+          <label class="field"><span data-i18n="symbol">Symbol</span>
+            <select id="jrnSymbol"><option>BTCUSDT</option><option>ETHUSDT</option><option>BNBUSDT</option><option>SOLUSDT</option></select></label>
+          <label class="field"><span data-i18n="setup">Setup</span>
+            <input id="jrnSetup" type="text" maxlength="120" placeholder="Breakout retest (demo)"></label>
+          <label class="field"><span data-i18n="thesis">Thesis / plan</span>
+            <input id="jrnThesis" type="text" maxlength="1000"></label>
+          <label class="field"><span data-i18n="emotion">Emotion</span>
+            <input id="jrnEmotion" type="text" maxlength="40" value="calm"></label>
+          <label class="field"><span data-i18n="rating">Rating 1-5</span>
+            <input id="jrnRating" type="number" min="1" max="5" step="1" value="3"></label>
+          <label class="field"><span data-i18n="pnlUsdt">PnL (USDT, if closed)</span>
+            <input id="jrnPnl" type="number" step="any"></label>
+        </div>
+        <button class="yellow-btn wide" type="submit" data-i18n="addJournal">Add journal entry (DEMO)</button>
+      </form>
+      <div id="journalList" class="mini-list"></div>
+    </div>
   </section>
 
   <section id="view-admin" class="view">

@@ -3,7 +3,7 @@
    GET  /api/binance?action=status|site|bootstrap|markets|orderbook|klines|recentTrades|orders|trades|wallet|transactions|watchlist|alerts|news|
                        extras|futures|earn|p2p|convertQuote|convertHistory|nfts|launchpad|copyTrading|bots|referral|fearGreed|
                        options|margin|loans|pay|web3|academy|vip|apiKeys|subAccounts|taxReport|
-                       advBots|futuresGrid|dual|sharkFin|mining|otc|giftCards|redPackets|square|announcements|airdrops|support|addressBook|marketOverview|riskCalc
+                       advBots|futuresGrid|dual|sharkFin|mining|otc|giftCards|redPackets|square|announcements|airdrops|support|addressBook|marketOverview|riskCalc|allocation|tradeJournal|dcaPlans
    POST /api/binance  {action: createOrder|cancelOrder|updateOrder|deleteOrder|deposit|withdraw|
                        addWatchlist|removeWatchlist|toggleWatchlist|createAlert|updateAlert|deleteAlert|
                        updateSite|adminCheck|apiLogs|resetSeed|
@@ -15,7 +15,7 @@
                        createSubAccount|transferSubAccount|createAdvBot|stopAdvBot|backtestBot|createFuturesGrid|
                        stopFuturesGrid|subscribeDual|settleDual|subscribeSharkFin|settleSharkFin|addMiner|
                        claimMining|requestOtcQuote|acceptOtcQuote|buyGiftCard|redeemGiftCard|createRedPacket|
-                       claimRedPacket|createSquarePost|likeSquarePost|followSquareUser|markAnnouncementRead|claimAirdrop|createSupportTicket|updateSupportTicket|addAddress|removeAddress}
+                       claimRedPacket|createSquarePost|likeSquarePost|followSquareUser|markAnnouncementRead|claimAirdrop|createSupportTicket|updateSupportTicket|addAddress|removeAddress|addJournalEntry|updateJournalEntry|createDcaPlan|updateDcaPlan|runDcaPlan|planRebalance}
    Market data: Binance public data mirror data-api.binance.vision primary
    (Singapore route, public data only, read-only) -> api.binance.com ->
    CoinGecko -> seed. No VPN/proxy evasion, no keys/orders.
@@ -47,7 +47,8 @@ const WRITE_ACTIONS = new Set([
   'subscribeDual', 'settleDual', 'subscribeSharkFin', 'settleSharkFin', 'addMiner', 'claimMining',
   'requestOtcQuote', 'acceptOtcQuote', 'buyGiftCard', 'redeemGiftCard', 'createRedPacket',
   'claimRedPacket', 'createSquarePost', 'likeSquarePost', 'followSquareUser', 'markAnnouncementRead',
-  'claimAirdrop', 'createSupportTicket', 'updateSupportTicket', 'addAddress', 'removeAddress'
+  'claimAirdrop', 'createSupportTicket', 'updateSupportTicket', 'addAddress', 'removeAddress',
+  'addJournalEntry', 'updateJournalEntry', 'createDcaPlan', 'updateDcaPlan', 'runDcaPlan'
 ]);
 module.exports = async (req, res) => {
   const url = new URL(req.url, 'http://x');
@@ -522,7 +523,9 @@ module.exports = async (req, res) => {
       case 'giftCards':
       case 'redPackets':
       case 'square':
-      case 'announcements': {
+      case 'announcements':
+      case 'tradeJournal':
+      case 'dcaPlans': {
         const data = await marketsData();
         const extras = await B.getExtras(db, data.markets);
         out = { ok: true, demo: true, disclaimer: B.DISCLAIMER, [act]: extras[act],
@@ -638,6 +641,35 @@ module.exports = async (req, res) => {
         const data = await marketsData();
         out = { ok: true, demo: true, disclaimer: B.DISCLAIMER,
           marketOverview: B.marketOverview(data.markets), source: data.source };
+        break;
+      }
+      case 'allocation': {
+        const data = await marketsData();
+        out = { ok: true, demo: true, disclaimer: B.DISCLAIMER,
+          allocation: await B.portfolioAllocation(db, data.markets) };
+        break;
+      }
+      case 'planRebalance': { // calculator only: places no orders, so not admin-gated (like riskCalc)
+        const data = await marketsData();
+        out = { ok: true, demo: true, disclaimer: B.DISCLAIMER,
+          rebalance: await B.planRebalance(db, data.markets, input) };
+        break;
+      }
+      case 'addJournalEntry':
+        out = await extrasWrite(await B.addJournalEntry(db, input));
+        break;
+      case 'updateJournalEntry':
+        out = await extrasWrite(await B.updateJournalEntry(db, input));
+        break;
+      case 'createDcaPlan':
+        out = await extrasWrite(await B.createDcaPlan(db, input));
+        break;
+      case 'updateDcaPlan':
+        out = await extrasWrite(await B.updateDcaPlan(db, input));
+        break;
+      case 'runDcaPlan': {
+        const data = await marketsData();
+        out = await extrasWrite(await B.runDcaPlan(db, input.id != null ? input.id : input.code, data.markets));
         break;
       }
       default:

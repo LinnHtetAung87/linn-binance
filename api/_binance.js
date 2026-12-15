@@ -163,7 +163,7 @@ function seedState() {
     ],
     logs: [],
     ...seedExtrasState(now),
-    seq: { order: 4, trade: 2, transaction: 2, alert: 3, news: 7, log: 1, futures: 2, earn: 2, p2pOffer: 7, p2pOrder: 3, conversion: 2, nft: 10, launchpadProject: 5, launchpadSubscription: 2, copyTrader: 7, copyFollow: 1, bot: 2, referral: 4, option: 3, margin: 2, loan: 2, payCard: 2, payTx: 3, web3Wallet: 4, web3Tx: 3, academyLesson: 4, academyProgress: 2, apiKey: 3, subAccount: 3, advBot: 2, futuresGridBot: 2, dualProduct: 5, dualSubscription: 2, sharkFinProduct: 4, sharkFinSubscription: 2, miningWorker: 3, miningClaim: 2, otcQuote: 2, giftCard: 2, redPacket: 2, squarePost: 5, squareFollow: 2, announcement: 6, airdrop: 5, supportTicket: 3, addressBook: 3 }
+    seq: { order: 4, trade: 2, transaction: 2, alert: 3, news: 7, log: 1, futures: 2, earn: 2, p2pOffer: 7, p2pOrder: 3, conversion: 2, nft: 10, launchpadProject: 5, launchpadSubscription: 2, copyTrader: 7, copyFollow: 1, bot: 2, referral: 4, option: 3, margin: 2, loan: 2, payCard: 2, payTx: 3, web3Wallet: 4, web3Tx: 3, academyLesson: 4, academyProgress: 2, apiKey: 3, subAccount: 3, advBot: 2, futuresGridBot: 2, dualProduct: 5, dualSubscription: 2, sharkFinProduct: 4, sharkFinSubscription: 2, miningWorker: 3, miningClaim: 2, otcQuote: 2, giftCard: 2, redPacket: 2, squarePost: 5, squareFollow: 2, announcement: 6, airdrop: 5, supportTicket: 3, addressBook: 3, tradeJournal: 3, dcaPlan: 2 }
   };
 }
 let mem = seedState();
@@ -1003,7 +1003,13 @@ const EXTRA_ENTITIES = {
   supportTickets: { table: 'bin_support_tickets', seq: 'supportTicket', order: 'desc',
     cols: { code: 'code', category: 'category', subject: 'subject', message: 'message', status: 'status', reply: 'reply', created_at: 'created_at', updated_at: 'updated_at' } },
   addressBook: { table: 'bin_address_book', seq: 'addressBook', order: 'desc',
-    cols: { code: 'code', label: 'label', asset: 'asset', network: 'network', address: 'address', status: 'status', created_at: 'created_at' } }
+    cols: { code: 'code', label: 'label', asset: 'asset', network: 'network', address: 'address', status: 'status', created_at: 'created_at' } },
+  tradeJournal: { table: 'bin_trade_journal', seq: 'tradeJournal', order: 'desc',
+    cols: { code: 'code', symbol: 'symbol', side: 'side', setup: 'setup', thesis: 'thesis', emotion: 'emotion', rating: 'rating', pnlUsdt: 'pnl_usdt', status: 'status', lesson: 'lesson', created_at: 'created_at', updated_at: 'updated_at' },
+    numeric: ['rating', 'pnlUsdt'] },
+  dcaPlans: { table: 'bin_dca_plans', seq: 'dcaPlan', order: 'desc',
+    cols: { code: 'code', asset: 'asset', symbol: 'symbol', amountUsdt: 'amount_usdt', frequency: 'frequency', status: 'status', nextRunAt: 'next_run_at', lastRunAt: 'last_run_at', runs: 'runs', totalInvested: 'total_invested', totalAcquired: 'total_acquired', avgPrice: 'avg_price', created_at: 'created_at' },
+    numeric: ['amountUsdt', 'runs', 'totalInvested', 'totalAcquired', 'avgPrice'] }
 };
 const EXTRA_TABLES = Object.values(EXTRA_ENTITIES).map(e => e.table)
   .concat(['bin_earn_products', 'bin_referral_profile']);
@@ -1374,6 +1380,13 @@ function seedExtrasState(now) {
         address: 'DEMO-0x7a9f3c1e5b8d2046f1a9c3e5b7d902468ace1357', status: 'whitelisted', created_at: iso(now - 4 * 864e5) },
       { id: 2, code: 'ADDR-SEED0002', label: 'Demo savings', asset: 'BTC', network: 'DEMO',
         address: 'DEMO-bc1q7a9f3c1e5b8d2046f1a9c3e5b7d902468ace', status: 'whitelisted', created_at: iso(now - 3 * 864e5) }
+    ],
+    tradeJournal: [
+      { id: 1, code: 'JRN-SEED0001', symbol: 'BTCUSDT', side: 'long', setup: 'Breakout retest (demo)', thesis: 'DEMO journal: practising waiting for confirmation instead of chasing.', emotion: 'calm', rating: 4, pnlUsdt: 125.5, status: 'closed', lesson: 'DEMO lesson: plan worked; size was right.', created_at: iso(now - 2 * 864e5), updated_at: iso(now - 864e5) },
+      { id: 2, code: 'JRN-SEED0002', symbol: 'ETHUSDT', side: 'long', setup: 'Dip buy (demo)', thesis: 'DEMO journal: watching support, no real trade.', emotion: 'patient', rating: 3, pnlUsdt: null, status: 'open', lesson: '', created_at: iso(now - 36e5), updated_at: iso(now - 36e5) }
+    ],
+    dcaPlans: [
+      { id: 1, code: 'DCA-SEED0001', asset: 'BTC', symbol: 'BTCUSDT', amountUsdt: 100, frequency: 'weekly', status: 'active', nextRunAt: iso(now - 36e5), lastRunAt: iso(now - 8 * 864e5), runs: 2, totalInvested: 200, totalAcquired: round(200 / btc), avgPrice: btc, created_at: iso(now - 15 * 864e5) }
     ],
     referralProfile: { code: 'LINNDEMO2026', commissionRate: 20 }
   };
@@ -3603,6 +3616,171 @@ function marketOverview(markets) {
     heatmap: [...list].sort((a, b) => (Number(b.volume24h) || 0) - (Number(a.volume24h) || 0)).map(slim) };
 }
 
+
+// ---- Portfolio allocation / rebalance planner, trade journal, recurring DCA (DEMO) ----
+async function portfolioAllocation(db, markets) {
+  const wallet = await getWallet(db, markets);
+  const total = wallet.totalUsd || 0;
+  const holdings = wallet.assets.filter(a => a.valueUsd > 0).map(a => ({
+    asset: a.asset, total: a.total, available: a.available, locked: a.locked,
+    priceUsd: a.priceUsd, valueUsd: a.valueUsd,
+    weightPct: total ? round(a.valueUsd / total * 100, 2) : 0,
+    lockedPct: a.total ? round(a.locked / a.total * 100, 2) : 0
+  })).sort((a, b) => b.valueUsd - a.valueUsd);
+  const hhi = round(holdings.reduce((s, h) => s + (h.weightPct / 100) ** 2, 0), 4);
+  const stable = holdings.filter(h => h.asset === 'USDT').reduce((s, h) => s + h.weightPct, 0);
+  return { demo: true, note: 'DEMO allocation from fictional wallet balances at current public/seed prices. Educational only, not financial advice.',
+    totalUsd: total, availableUsd: wallet.availableUsd, lockedUsd: wallet.lockedUsd,
+    holdings, assetCount: holdings.length,
+    largest: holdings[0] || null, stablecoinPct: round(stable, 2),
+    concentrationHhi: hhi,
+    concentration: hhi >= 0.5 ? 'high' : hhi >= 0.25 ? 'medium' : 'low' };
+}
+async function planRebalance(db, markets, input) {
+  input = input || {};
+  let targets = input.targets;
+  if (typeof targets === 'string') { try { targets = JSON.parse(targets); } catch (e) { throw httpError('targets must be a JSON object like {"BTC":50,"ETH":30,"USDT":20}'); } }
+  if (!targets || typeof targets !== 'object' || Array.isArray(targets) || !Object.keys(targets).length)
+    targets = { BTC: 50, ETH: 30, USDT: 20 };
+  const clean = {};
+  for (const [k, v] of Object.entries(targets)) {
+    const asset = validAsset(k); const pct = Number(v);
+    if (!(pct >= 0) || pct > 100) throw httpError('Target for ' + asset + ' must be 0-100');
+    clean[asset] = pct;
+  }
+  const sum = Object.values(clean).reduce((a, b) => a + b, 0);
+  if (Math.abs(sum - 100) > 0.01) throw httpError('Targets must add up to 100% (got ' + round(sum, 2) + '%)');
+  const alloc = await portfolioAllocation(db, markets);
+  const byAsset = Object.fromEntries(alloc.holdings.map(h => [h.asset, h]));
+  const assets = [...new Set([...Object.keys(clean), ...alloc.holdings.map(h => h.asset)])];
+  const moves = assets.map(asset => {
+    const cur = byAsset[asset] || { valueUsd: 0, weightPct: 0, priceUsd: priceOf(markets, asset) };
+    const targetPct = clean[asset] || 0;
+    const targetUsd = round(alloc.totalUsd * targetPct / 100, 2);
+    const deltaUsd = round(targetUsd - cur.valueUsd, 2);
+    return { asset, currentPct: cur.weightPct, targetPct, currentUsd: cur.valueUsd, targetUsd,
+      deltaUsd, action: Math.abs(deltaUsd) < 1 ? 'hold' : deltaUsd > 0 ? 'buy' : 'sell',
+      quantity: cur.priceUsd ? round(Math.abs(deltaUsd) / cur.priceUsd, 8) : 0 };
+  }).sort((a, b) => Math.abs(b.deltaUsd) - Math.abs(a.deltaUsd));
+  return { demo: true, note: 'DEMO rebalance PLAN only — no orders are placed. Review before any demo trade; not financial advice.',
+    totalUsd: alloc.totalUsd, targets: clean, moves,
+    turnoverUsd: round(moves.filter(m => m.deltaUsd > 0).reduce((s, m) => s + m.deltaUsd, 0), 2),
+    allocation: alloc };
+}
+async function listTradeJournal(db) {
+  if (db) await ensureDb(db);
+  const entries = (await listEntity(db, 'tradeJournal')).map(x => ({ ...x, demo: true }));
+  const closed = entries.filter(e => e.status === 'closed' && e.pnlUsdt != null);
+  return { entries, items: entries,
+    stats: { total: entries.length, open: entries.filter(e => e.status === 'open').length,
+      closed: closed.length, wins: closed.filter(e => e.pnlUsdt > 0).length,
+      winRatePct: closed.length ? round(closed.filter(e => e.pnlUsdt > 0).length / closed.length * 100, 1) : null,
+      totalPnlUsdt: round(closed.reduce((s, e) => s + (Number(e.pnlUsdt) || 0), 0), 2),
+      avgRating: entries.length ? round(entries.reduce((s, e) => s + (Number(e.rating) || 0), 0) / entries.length, 2) : null },
+    demo: true, note: 'DEMO trade journal — paper-trading notes only, not financial advice.' };
+}
+function cleanJournal(input, base) {
+  input = input || {}; base = base || {};
+  const coin = coinBySymbol(input.symbol || base.symbol || 'BTCUSDT');
+  if (!coin) throw httpError('Unknown symbol: ' + input.symbol, 404);
+  const rating = input.rating != null ? Math.round(Number(input.rating)) : (base.rating || 3);
+  if (!(rating >= 1 && rating <= 5)) throw httpError('rating must be 1-5');
+  const status = String(input.status || base.status || 'open').toLowerCase();
+  if (!['open', 'closed'].includes(status)) throw httpError('status must be open or closed');
+  return { symbol: symbolOf(coin),
+    side: ['long', 'short'].includes(String(input.side || base.side || 'long').toLowerCase()) ? String(input.side || base.side || 'long').toLowerCase() : 'long',
+    setup: cleanText(input.setup != null ? input.setup : base.setup, 'Demo setup', 120),
+    thesis: cleanText(input.thesis != null ? input.thesis : base.thesis, '', 1000),
+    emotion: cleanText(input.emotion != null ? input.emotion : base.emotion, 'calm', 40),
+    rating, pnlUsdt: input.pnlUsdt != null && input.pnlUsdt !== '' ? round(Number(input.pnlUsdt), 2) : (base.pnlUsdt != null ? base.pnlUsdt : null),
+    status, lesson: cleanText(input.lesson != null ? input.lesson : base.lesson, '', 1000) };
+}
+async function addJournalEntry(db, input) {
+  if (db) await ensureDb(db);
+  const nowIso = new Date().toISOString();
+  const saved = await saveEntity(db, 'tradeJournal', { code: newCode('JRN'), ...cleanJournal(input), created_at: nowIso, updated_at: nowIso });
+  return { entry: { ...saved, demo: true }, journal: await listTradeJournal(db), demo: true, note: 'DEMO journal entry saved.' };
+}
+async function updateJournalEntry(db, input) {
+  if (db) await ensureDb(db); input = input || {};
+  const item = await findEntity(db, 'tradeJournal', input.id != null ? input.id : input.code);
+  if (!item) throw httpError('Journal entry not found', 404);
+  const saved = await saveEntity(db, 'tradeJournal', { ...item, ...cleanJournal(input, item), updated_at: new Date().toISOString() });
+  return { entry: { ...saved, demo: true }, journal: await listTradeJournal(db), demo: true, note: 'DEMO journal entry updated.' };
+}
+const DCA_DAYS = { daily: 1, weekly: 7, monthly: 30 };
+async function listDcaPlans(db, markets) {
+  if (db) await ensureDb(db);
+  const now = Date.now();
+  const plans = (await listEntity(db, 'dcaPlans')).map(p => {
+    const price = markets ? priceOf(markets, p.asset) : (p.avgPrice || 0);
+    const value = round((Number(p.totalAcquired) || 0) * price, 2);
+    return { ...p, demo: true, due: p.status === 'active' && p.nextRunAt && new Date(p.nextRunAt).getTime() <= now,
+      currentPrice: price, currentValueUsdt: value,
+      pnlUsdt: round(value - (Number(p.totalInvested) || 0), 2) };
+  });
+  return { plans, items: plans,
+    stats: { total: plans.length, active: plans.filter(p => p.status === 'active').length,
+      due: plans.filter(p => p.due).length,
+      totalInvested: round(plans.reduce((s, p) => s + (Number(p.totalInvested) || 0), 0), 2) },
+    demo: true, note: 'DEMO recurring-buy plans — runs spend fictional USDT only, no real orders.' };
+}
+async function createDcaPlan(db, input) {
+  if (db) await ensureDb(db); input = input || {};
+  const asset = validAsset(input.asset || 'BTC');
+  if (asset === 'USDT') throw httpError('Choose a non-USDT asset to accumulate');
+  const amountUsdt = posAmount(input.amountUsdt != null ? input.amountUsdt : input.amount, 'amountUsdt');
+  const frequency = String(input.frequency || 'weekly').toLowerCase();
+  if (!DCA_DAYS[frequency]) throw httpError('frequency must be daily, weekly or monthly');
+  const nowIso = new Date().toISOString();
+  const saved = await saveEntity(db, 'dcaPlans', { code: newCode('DCA'), asset, symbol: asset + 'USDT',
+    amountUsdt, frequency, status: 'active', nextRunAt: nowIso, lastRunAt: null,
+    runs: 0, totalInvested: 0, totalAcquired: 0, avgPrice: null, created_at: nowIso });
+  return { plan: { ...saved, demo: true, due: true }, demo: true, note: 'DEMO DCA plan created and due now — run it to simulate the first buy.' };
+}
+async function updateDcaPlan(db, input) {
+  if (db) await ensureDb(db); input = input || {};
+  const plan = await findEntity(db, 'dcaPlans', input.id != null ? input.id : input.code);
+  if (!plan) throw httpError('DCA plan not found', 404);
+  if (input.status != null) {
+    const st = String(input.status).toLowerCase();
+    if (!['active', 'paused'].includes(st)) throw httpError('status must be active or paused');
+    plan.status = st;
+  }
+  if (input.amountUsdt != null) plan.amountUsdt = posAmount(input.amountUsdt, 'amountUsdt');
+  if (input.frequency != null) {
+    const f = String(input.frequency).toLowerCase();
+    if (!DCA_DAYS[f]) throw httpError('frequency must be daily, weekly or monthly');
+    plan.frequency = f;
+  }
+  const saved = await saveEntity(db, 'dcaPlans', plan);
+  return { plan: { ...saved, demo: true }, demo: true, note: 'DEMO DCA plan updated.' };
+}
+async function runDcaPlan(db, idOrCode, markets) {
+  if (db) await ensureDb(db);
+  const plan = await findEntity(db, 'dcaPlans', idOrCode);
+  if (!plan) throw httpError('DCA plan not found', 404);
+  if (plan.status !== 'active') throw httpError('DCA plan is paused — resume it first', 409);
+  const price = priceOf(markets, plan.asset);
+  if (!(price > 0)) throw httpError('No demo price for ' + plan.asset, 409);
+  const amount = posAmount(plan.amountUsdt, 'amountUsdt');
+  const qty = round(amount / price, 8);
+  await debitAvailable(db, 'USDT', amount);
+  await creditAvailable(db, plan.asset, qty);
+  plan.runs = (Number(plan.runs) || 0) + 1;
+  plan.totalInvested = round((Number(plan.totalInvested) || 0) + amount, 2);
+  plan.totalAcquired = round((Number(plan.totalAcquired) || 0) + qty, 8);
+  plan.avgPrice = plan.totalAcquired ? round(plan.totalInvested / plan.totalAcquired, 6) : price;
+  plan.lastRunAt = new Date().toISOString();
+  plan.nextRunAt = new Date(Date.now() + DCA_DAYS[plan.frequency] * 864e5).toISOString();
+  const saved = await saveEntity(db, 'dcaPlans', plan);
+  await addTransaction(db, { kind: 'dca_buy', asset: plan.asset, amount: qty,
+    address: 'DEMO DCA plan ' + saved.code + ' (' + amount + ' USDT @ ' + round(price, 6) + ')',
+    network: 'DEMO', status: 'completed (demo)' });
+  return { plan: { ...saved, demo: true }, bought: { asset: plan.asset, quantity: qty, price, spentUsdt: amount },
+    demo: true, note: 'DEMO DCA run: fictional USDT spent, no real order placed.' };
+}
+
 // ---- Combined extras ----
 async function getExtras(db, markets) {
   if (db) await ensureDb(db);
@@ -3619,16 +3797,17 @@ async function getExtras(db, markets) {
     getVip(db), listApiKeys(db), listSubAccounts(db, markets), getTaxReport(db, markets)
   ]);
   const [advBots, futuresGrid, dual, sharkFin, mining, otc, giftCards, redPackets, square, announcements,
-    airdrops, support, addressBook] =
+    airdrops, support, addressBook, tradeJournal, dcaPlans, allocation] =
     await Promise.all([
       listAdvBots(db, markets), listFuturesGrid(db, markets), listDual(db),
       listSharkFin(db, markets), listMining(db, markets), listOtc(db),
       listGiftCards(db), listRedPackets(db), listSquare(db), listAnnouncements(db),
-      listAirdrops(db), listSupportTickets(db), listAddressBook(db)
+      listAirdrops(db), listSupportTickets(db), listAddressBook(db),
+      listTradeJournal(db), listDcaPlans(db, markets), portfolioAllocation(db, markets)
     ]);
   return {
     advBots, futuresGrid, dual, sharkFin, mining, otc, giftCards, redPackets, square, announcements,
-    airdrops, support, addressBook, marketOverview: marketOverview(markets),
+    airdrops, support, addressBook, tradeJournal, dcaPlans, allocation, marketOverview: marketOverview(markets),
     futures: { positions: futures.positions, stats: futures.stats },
     earn: { products: earn.products, positions: earn.positions },
     p2p: { offers: p2p.offers, orders: p2p.orders },
@@ -3691,5 +3870,7 @@ module.exports = {
   listSquare, createSquarePost, likeSquarePost, followSquareUser,
   listAnnouncements, markAnnouncementRead,
   listAirdrops, claimAirdrop, listSupportTickets, createSupportTicket, updateSupportTicket,
-  listAddressBook, addAddress, removeAddress, calculateRisk, marketOverview
+  listAddressBook, addAddress, removeAddress, calculateRisk, marketOverview,
+  portfolioAllocation, planRebalance, listTradeJournal, addJournalEntry, updateJournalEntry,
+  listDcaPlans, createDcaPlan, updateDcaPlan, runDcaPlan
 };
