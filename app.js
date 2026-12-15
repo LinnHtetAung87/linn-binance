@@ -96,7 +96,7 @@ en:{navMarkets:'Markets',navTrade:'Trade',navPortfolio:'Portfolio',navHistory:'H
  unfollowed:'Unfollowed (demo)',botCreated:'Demo bot created',botStopped:'Demo bot stopped',
  referralInvited:'Demo referral invited (+10 USDT)',codeSet:'Referral code updated',
  fearGreed:'Fear & Greed Index',unavailable:'Unavailable',binanceLive:'Binance live prices · trading DEMO',
- coinGeckoSource:'CoinGecko prices · trading DEMO',orderBookSource:'Order book source'},
+ coinGeckoSource:'CoinGecko prices · trading DEMO',orderBookSource:'Order book source',navOptions:"Options",navMargin:"Margin",navLoans:"Loans",navPay:"Pay",navWeb3:"Web3",navAcademy:"Academy",navVip:"VIP",navApikeys:"API Keys",navSubaccounts:"Sub-Accounts",navTax:"Tax",optionsTitle:"Options (DEMO)",marginTitle:"Margin (DEMO)",loansTitle:"Crypto Loans (DEMO)",payTitle:"Linn Pay (DEMO)",web3Title:"Web3 Wallet (DEMO)",academyTitle:"Academy (DEMO)",vipTitle:"VIP Program (DEMO)",apikeysTitle:"API Keys (DEMO)",subaccountsTitle:"Sub-Accounts (DEMO)",taxTitle:"Tax Report (DEMO)",call:"Call",put:"Put",strike:"Strike (USDT)",expiry:"Expiry",premium:"Premium (USDT)",contracts:"Contracts",buyOption:"Buy demo option",optionChain:"Option chain (DEMO)",optionPositions:"My option positions",noOptions:"No demo options yet.",settle:"Settle",breakeven:"Breakeven",maxLoss:"Max loss",payoff:"Payoff",spotPrice:"Spot price",expiryDays:"Expiry (days)",impliedVol:"IV",delta:"Delta",underlying:"Underlying",optionBought:"Demo option bought",optionSettled:"Demo option settled",totalPremium:"Total premium",optionsNote:"Demo options settle at intrinsic value against the current demo spot price. Pick a chain row to fill the form.",days:"days",settled:"SETTLED",repaid:"REPAID",revoked:"REVOKED",frozen:"FROZEN",marginBorrowed:"Borrowed (USDT)",openMargin:"Open demo margin position",closeMargin:"Close",marginPositions:"Margin positions",noMarginPositions:"No demo margin positions yet.",borrowAmount:"Borrow amount",interestRate:"Interest rate",marginOpened:"Demo margin position opened",marginClosed:"Demo margin position closed",marginNote:"Demo margin borrows USDT at a simulated rate. Closing repays the borrow plus simulated interest.",collateral:"Collateral",collateralAmount:"Collateral amount",borrowAsset:"Borrow asset",borrow:"Borrow",borrowLoan:"Borrow (demo)",repay:"Repay",loanTerm:"Term (days)",outstanding:"Outstanding",ltv:"LTV",maxBorrow:"Max borrow",liquidationLtv:"Liquidation LTV",apr:"APR",myLoans:"My loans",noLoans:"No demo loans yet.",loanBorrowed:"Demo loan borrowed",loanRepaid:"Demo loan repaid",healthFactor:"Health factor",ltvTooHigh:"LTV too high — maximum is",loanNote:"Demo loans: collateral is locked in this simulation and returned when the loan is fully repaid.",payMerchant:"Pay a merchant (demo)",merchantName:"Merchant name",merchantHint:"e.g. Linn Coffee (DEMO)",payNow:"Pay now (DEMO)",payCard:"Demo card",cardFrozen:"Card frozen",freezeCard:"Freeze card",unfreezeCard:"Unfreeze card",dailyLimit:"Daily limit (USDT)",onlineLimit:"Online limit (USDT)",saveCard:"Save card settings",cardUpdated:"Demo card updated",paymentSent:"Demo payment sent",payTransactions:"Pay transactions",noPayTx:"No demo Pay transactions yet.",cardHolder:"Card holder",note:"Note",noteHint:"Demo payment",spentToday:"Spent today",overDailyLimit:"Amount is over the daily card limit",web3Addresses:"Your demo addresses",web3Send:"Send (simulated)",web3Receive:"Receive (simulated)",recipientAddress:"Recipient address (demo)",send:"Send",receive:"Receive",dapps:"Demo dApps",connectDemo:"Connect (DEMO)",web3Tx:"Web3 transactions",noWeb3Tx:"No demo Web3 transactions yet.",receiveAmount:"Simulated receive amount",network:"Network",web3Sent:"Demo Web3 send done",web3Received:"Demo Web3 receive done",web3Note:"Demo addresses only — never send real crypto to them. Send and receive are simulated.",lessons:"Lessons",quiz:"Quiz",submitAnswer:"Submit answer",reward:"Reward",points:"Points",completedLessons:"Completed lessons",totalRewards:"Total rewards",quizCorrect:"Correct! Demo reward credited",quizWrong:"Wrong answer — try again",alreadyCompleted:"Lesson already completed",minutes:"min",level:"Level",chooseAnswer:"Choose an answer first",academyNote:"Learn, answer the quiz, earn demo USDT rewards. Education only, not financial advice.",vipTier:"Tier",currentTier:"Current tier",nextTier:"Next tier",volume30d:"30d volume (USDT)",feeDiscount:"Fee discount",makerFee:"Maker fee",takerFee:"Taker fee",benefits:"Benefits",progressToNext:"Progress to",highestTier:"You are at the highest demo VIP tier.",apiKeys:"Your API keys",createApiKey:"Create demo API key",keyName:"Key name",keyNameHint:"e.g. My dashboard",permissions:"Permissions",readPerm:"Read",tradePerm:"Trade (demo)",revoke:"Revoke",secretOnce:"Your new secret (shown once)",secretWarning:"Copy it now. For your safety it will not be shown again and is not stored in this browser.",apiKeyCreated:"Demo API key created",apiKeyRevoked:"Demo API key revoked",noApiKeys:"No demo API keys yet.",createdAt:"Created",lastUsed:"Last used",neverUsed:"Never",dismiss:"Dismiss",apiKeysNote:"Demo keys only — they cannot trade real funds. The secret is shown once when a key is created.",subAccounts:"Your sub-accounts",createSubAccount:"Create sub-account (demo)",subName:"Sub-account name",subEmail:"Email (optional, demo)",transfer:"Transfer (demo)",fromAccount:"From account",toAccount:"To account",mainAccount:"Main account",noSubAccounts:"No demo sub-accounts yet.",subCreated:"Demo sub-account created",transferDone:"Demo transfer done",sameAccount:"Choose two different accounts",taxSummary:"Tax summary",taxYear:"Tax year",totalProceeds:"Total proceeds (USDT)",totalCost:"Total cost (USDT)",realizedGain:"Realized gain / loss (USDT)",totalFees:"Total fees (USDT)",downloadCsv:"Download CSV report",taxRecords:"Tax records",noTaxRecords:"No demo tax records yet.",taxNote:"Demo summary from your paper trades. Not tax advice — check your local rules.",costBasis:"Cost basis (USDT)",gainLoss:"Gain / loss (USDT)",proceeds:"Proceeds (USDT)",binanceMirror:"Binance public mirror (data-api.binance.vision) · trading DEMO"},
 my:{navMarkets:'ဈေးကွက်များ',navTrade:'အရောင်းအဝယ်',navPortfolio:'ပိုက်ဆံအိတ်',navHistory:'မှတ်တမ်း',
  navWatchlist:'စောင့်ကြည့်စာရင်း',navAlerts:'သတိပေးချက်များ',navNews:'သတင်း',navAdmin:'အက်ဒမင်',
  demoBadge:'DEMO · စိတ်ကူးယဉ်',wallet:'ပိုက်ဆံအိတ်',
@@ -198,7 +198,7 @@ my:{navMarkets:'ဈေးကွက်များ',navTrade:'အရောင်�
  unfollowed:'Unfollow လုပ်ပြီး (demo)',botCreated:'Demo bot ဖန်တီးပြီး',botStopped:'Demo bot ရပ်ပြီး',
  referralInvited:'Demo referral ဖိတ်ပြီး (+10 USDT)',codeSet:'Referral code ပြင်ပြီး',
  fearGreed:'ကြောက်ရွံ့ / လောဘ Index',unavailable:'မရရှိနိုင်ပါ',binanceLive:'Binance live ဈေးနှုန်း · အရောင်းအဝယ် DEMO',
- coinGeckoSource:'CoinGecko ဈေးနှုန်း · အရောင်းအဝယ် DEMO',orderBookSource:'Order book အရင်းအမြစ်'}};
+ coinGeckoSource:'CoinGecko ဈေးနှုန်း · အရောင်းအဝယ် DEMO',orderBookSource:'Order book အရင်းအမြစ်',navOptions:"Options",navMargin:"Margin",navLoans:"ချေးငွေ",navPay:"Pay",navWeb3:"Web3",navAcademy:"Academy",navVip:"VIP",navApikeys:"API Key များ",navSubaccounts:"Sub-Account များ",navTax:"အခွန်",optionsTitle:"Options (DEMO)",marginTitle:"Margin (DEMO)",loansTitle:"Crypto ချေးငွေ (DEMO)",payTitle:"Linn Pay (DEMO)",web3Title:"Web3 ပိုက်ဆံအိတ် (DEMO)",academyTitle:"Academy (DEMO)",vipTitle:"VIP Program (DEMO)",apikeysTitle:"API Key များ (DEMO)",subaccountsTitle:"Sub-Account များ (DEMO)",taxTitle:"အခွန် အစီရင်ခံစာ (DEMO)",call:"Call (တက်မည်)",put:"Put (ကျမည်)",strike:"Strike ဈေး (USDT)",expiry:"သက်တမ်းကုန်ရက်",premium:"Premium (USDT)",contracts:"Contract အရေအတွက်",buyOption:"Demo option ဝယ်ရန်",optionChain:"Option chain (DEMO)",optionPositions:"ကျွန်ုပ် option position များ",noOptions:"Demo option မရှိသေးပါ။",settle:"Settle လုပ်ရန်",breakeven:"Breakeven ဈေး",maxLoss:"အများဆုံး အရှုံး",payoff:"ရရှိမည့် ပမာဏ",spotPrice:"လက်ရှိ ဈေး",expiryDays:"သက်တမ်း (ရက်)",impliedVol:"IV",delta:"Delta",underlying:"အခြေခံ coin",optionBought:"Demo option ဝယ်ပြီး",optionSettled:"Demo option settle ပြီးပြီး",totalPremium:"စုစုပေါင်း premium",days:"ရက်",settled:"SETTLE ပြီးပြီး",repaid:"ပြန်ဆပ်ပြီး",revoked:"ပယ်ဖျက်ပြီး",frozen:"ရပ်ထားသည်",optionsNote:"Demo option များကို လက်ရှိ demo spot ဈေးဖြင့် intrinsic value အတိုင်း settle လုပ်ပါသည်။ Chain row ကို နှိပ်ရင် form ပြည့်ပါမည်။",marginBorrowed:"ချေးယူထားသော (USDT)",openMargin:"Demo margin position ဖွင့်ရန်",closeMargin:"ပိတ်ရန်",marginPositions:"Margin position များ",noMarginPositions:"Demo margin position မရှိသေးပါ။",borrowAmount:"ချေးယူမည့် ပမာဏ",interestRate:"အတိုးနှုန်း",marginOpened:"Demo margin position ဖွင့်ပြီး",marginClosed:"Demo margin position ပိတ်ပြီး",marginNote:"Demo margin သည် တုပထားသော နှုန်းဖြင့် USDT ချေးယူပါသည်။ ပိတ်ရင် ချေးငွေနှင့် တုပအတိုးကို ပြန်ဆပ်ပါသည်။",collateral:"အပေါင်",collateralAmount:"အပေါင် ပမာဏ",borrowAsset:"ချေးယူမည့် coin",borrow:"ချေးယူရန်",borrowLoan:"ချေးယူရန် (demo)",repay:"ပြန်ဆပ်ရန်",loanTerm:"ကာလ (ရက်)",outstanding:"ကျန်ရှိသော ချေးငွေ",ltv:"LTV",maxBorrow:"အများဆုံး ချေးယူနိုင်",liquidationLtv:"Liquidation LTV",apr:"APR",myLoans:"ကျွန်ုပ် ချေးငွေများ",noLoans:"Demo ချေးငွေ မရှိသေးပါ။",loanBorrowed:"Demo ချေးငွေ ချေးယူပြီး",loanRepaid:"Demo ချေးငွေ ပြန်ဆပ်ပြီး",healthFactor:"Health factor",ltvTooHigh:"LTV မြင့်လွန်းပါသည် — အများဆုံးမှာ",loanNote:"Demo ချေးငွေ: အပေါင်ကို ဤ တုပမှုတွင် ပိတ်ထားပြီး ချေးငွေ အပြည့်ပြန်ဆပ်ရင် ပြန်ပေးပါသည်။",payMerchant:"Merchant သို့ ပေးချေရန် (demo)",merchantName:"Merchant အမည်",merchantHint:"ဥပမာ Linn Coffee (DEMO)",payNow:"ယခု ပေးချေရန် (DEMO)",payCard:"Demo card",cardFrozen:"Card ရပ်ထားသည်",freezeCard:"Card ရပ်ရန်",unfreezeCard:"Card ပြန်ဖွင့်ရန်",dailyLimit:"နေ့စဉ် ကန့်သတ် (USDT)",onlineLimit:"Online ကန့်သတ် (USDT)",saveCard:"Card ဆက်တင် သိမ်းရန်",cardUpdated:"Demo card ပြင်ပြီး",paymentSent:"Demo ပေးချေမှု ပို့ပြီး",payTransactions:"Pay မှတ်တမ်းများ",noPayTx:"Demo Pay မှတ်တမ်း မရှိသေးပါ။",cardHolder:"Card ပိုင်ရှင်",note:"မှတ်ချက်",noteHint:"Demo ပေးချေမှု",spentToday:"ယနေ့ သုံးပြီး",overDailyLimit:"ပမာဏသည် နေ့စဉ် card ကန့်သတ်ထက် ကျော်နေပါသည်",web3Addresses:"သင့် demo address များ",web3Send:"ပို့ရန် (တုပ)",web3Receive:"လက်ခံရန် (တုပ)",recipientAddress:"လက်ခံမည့်သူ address (demo)",send:"ပို့ရန်",receive:"လက်ခံရန်",dapps:"Demo dApp များ",connectDemo:"ချိတ်ဆက်ရန် (DEMO)",web3Tx:"Web3 မှတ်တမ်းများ",noWeb3Tx:"Demo Web3 မှတ်တမ်း မရှိသေးပါ။",receiveAmount:"တုပ လက်ခံမည့် ပမာဏ",network:"Network",web3Sent:"Demo Web3 ပို့ပြီး",web3Received:"Demo Web3 လက်ခံပြီး",web3Note:"Demo address များသာ — crypto အစစ် မပို့ပါနှင့်။ ပို့ခြင်းနှင့် လက်ခံခြင်းမှာ တုပထားပါသည်။",lessons:"သင်ခန်းစာများ",quiz:"Quiz",submitAnswer:"အဖြေ တင်ရန်",reward:"Reward",points:"အမှတ်များ",completedLessons:"ပြီးစီးသော သင်ခန်းစာ",totalRewards:"စုစုပေါင်း reward",quizCorrect:"မှန်ပါသည်! Demo reward ဝင်ပြီး",quizWrong:"အဖြေ မှားပါသည် — ထပ်ကြိုးစားပါ",alreadyCompleted:"သင်ခန်းစာ ပြီးစီးပြီးသားပါ",minutes:"မိနစ်",level:"အဆင့်",chooseAnswer:"အဖြေတစ်ခု အရင် ရွေးပါ",academyNote:"သင်ယူပါ၊ quiz ဖြေပါ၊ demo USDT reward ရယူပါ။ ပညာရေးအတွက်သာ၊ ငွေကြေး အကြံဉာဏ် မဟုတ်ပါ။",vipTier:"အဆင့်",currentTier:"လက်ရှိ အဆင့်",nextTier:"နောက် အဆင့်",volume30d:"၃၀ ရက် ပမာဏ (USDT)",feeDiscount:"Fee လျှော့စျေး",makerFee:"Maker fee",takerFee:"Taker fee",benefits:"အကျိုးခံစားခွင့်များ",progressToNext:"တိုးတက်မှု —",highestTier:"အမြင့်ဆုံး demo VIP အဆင့်မှာ ရှိနေပါပြီ။",apiKeys:"သင့် API key များ",createApiKey:"Demo API key ဖန်တီးရန်",keyName:"Key အမည်",keyNameHint:"ဥပမာ My dashboard",permissions:"ခွင့်ပြုချက်များ",readPerm:"ဖတ်ရန်",tradePerm:"အရောင်းအဝယ် (demo)",revoke:"ပယ်ဖျက်ရန်",secretOnce:"သင့် secret အသစ် (တစ်ကြိမ်သာ ပြပါသည်)",secretWarning:"ယခု ကူးယူထားပါ။ လုံခြုံရေးအတွက် ထပ်မပြတော့ပါ၊ ဤ browser တွင် မသိမ်းထားပါ။",apiKeyCreated:"Demo API key ဖန်တီးပြီး",apiKeyRevoked:"Demo API key ပယ်ဖျက်ပြီး",noApiKeys:"Demo API key မရှိသေးပါ။",createdAt:"ဖန်တီးခဲ့သည်",lastUsed:"နောက်ဆုံး သုံးခဲ့သည်",neverUsed:"မသုံးရသေးပါ",dismiss:"ပိတ်ရန်",apiKeysNote:"Demo key များသာ — ငွေအစစ် အရောင်းအဝယ် မလုပ်နိုင်ပါ။ Key ဖန်တီးချိန်မှာ secret ကို တစ်ကြိမ်သာ ပြပါသည်။",subAccounts:"သင့် sub-account များ",createSubAccount:"Sub-account ဖန်တီးရန် (demo)",subName:"Sub-account အမည်",subEmail:"Email (မထည့်လည်းရ၊ demo)",transfer:"လွှဲရန် (demo)",fromAccount:"မှ account",toAccount:"သို့ account",mainAccount:"အဓိက account",noSubAccounts:"Demo sub-account မရှိသေးပါ။",subCreated:"Demo sub-account ဖန်တီးပြီး",transferDone:"Demo လွှဲမှု ပြီးပြီး",sameAccount:"မတူသော account နှစ်ခု ရွေးပါ",taxSummary:"အခွန် အကျဉ်းချုပ်",taxYear:"အခွန် နှစ်",totalProceeds:"စုစုပေါင်း ရရှိငွေ (USDT)",totalCost:"စုစုပေါင်း ကုန်ကျငွေ (USDT)",realizedGain:"အမြတ် / အရှုံး (USDT)",totalFees:"စုစုပေါင်း fee (USDT)",downloadCsv:"CSV အစီရင်ခံစာ download လုပ်ရန်",taxRecords:"အခွန် မှတ်တမ်းများ",noTaxRecords:"Demo အခွန် မှတ်တမ်း မရှိသေးပါ။",taxNote:"Paper trade များမှ demo အကျဉ်းချုပ်။ အခွန် အကြံဉာဏ် မဟုတ်ပါ — ဒေသစည်းမျဉ်း စစ်ပါ။",costBasis:"ကုန်ကျအရင်း (USDT)",gainLoss:"အမြတ် / အရှုံး (USDT)",proceeds:"ရရှိငွေ (USDT)",binanceMirror:"Binance public mirror (data-api.binance.vision) · အရောင်းအဝယ် DEMO"}};
 let lang=localStorage.getItem('lbx_lang')||'en';
 const t=k=>(I18N[lang]&&I18N[lang][k])||I18N.en[k]||k;
 
@@ -227,7 +227,7 @@ const DEFAULT_SITE={siteName:'Linn Binance',logoText:'DEMO EXCHANGE',heroTitle:'
  heroSubtitle:'Live-ish market prices, candlestick charts, order book and a paper-trading wallet — practice with 10,000 demo USDT.',
  announcement:'⚠️ DEMO fictional exchange — no real money, no real crypto, not affiliated with Binance.',
  colors:{accent:'#f0b90b',header:'#181a20',button:'#f0b90b',background:'#0b0e11',bg:'#0b0e11'},
- sections:{hero:true,markets:true,trade:true,portfolio:true,history:true,watchlist:true,alerts:true,news:true,futures:true,earn:true,p2p:true,convert:true,nft:true,launchpad:true,copy:true,bots:true,referral:true},
+ sections:{hero:true,markets:true,trade:true,portfolio:true,history:true,watchlist:true,alerts:true,news:true,futures:true,earn:true,p2p:true,convert:true,nft:true,launchpad:true,copy:true,bots:true,referral:true,options:true,margin:true,loans:true,pay:true,web3:true,academy:true,vip:true,apikeys:true,subaccounts:true,tax:true},
  footerText:'© Linn Binance — DEMO fictional exchange for learning. Not affiliated with Binance. No real money, no real crypto, not financial advice.'};
 function mergeSite(stored){const out=JSON.parse(JSON.stringify(DEFAULT_SITE));if(!stored)return out;
  (function m(d,s){for(const k of Object.keys(s||{})){const v=s[k];
@@ -244,7 +244,7 @@ const state={
  watchlist:load('lbx_watchlist',['BTCUSDT','ETHUSDT','BNBUSDT']), alerts:load('lbx_alerts',[]),
  txns:load('lbx_txns',[]), news:SEED_NEWS, adminPw:sessionStorage.getItem('lbx_admin_pw')||'',
  adminUnlocked:!!sessionStorage.getItem('lbx_admin_pw'), view:'markets',
- extras:null, extrasLive:false, futSide:'long', fearGreed:null,
+ extras:null, extrasLive:false, futSide:'long', optType:'call', marginSide:'long', lastApiSecret:'', fearGreed:null,
  marketsSource:'', klinesSource:'', bookSource:''};
 state.extras=normalizeExtras(load('lbx_extras',null));
 if(!state.orders.length){state.orders=[
@@ -374,12 +374,12 @@ function renderMarkets(){const q=($('marketSearch').value||'').trim().toUpperCas
  document.querySelectorAll('[data-star]').forEach(b=>b.onclick=()=>toggleWatch(b.dataset.star));
  document.querySelectorAll('[data-trade]').forEach(b=>b.onclick=()=>{selectSymbol(b.dataset.trade);showView('trade');});}
 function syncSymbolOptions(){const opts=state.markets.map(m=>'<option value="'+esc(m.symbol)+'">'+esc(m.base)+'/'+esc(m.quote)+'</option>').join('');
- for(const id of['symbolSelect','alertSymbol','futSymbol','botSymbol']){const el=$(id);const cur=el.value||state.symbol;el.innerHTML=opts;el.value=market(cur).symbol;}
+ for(const id of['symbolSelect','alertSymbol','futSymbol','botSymbol','optSymbol','marginSymbol']){const el=$(id);const cur=el.value||state.symbol;el.innerHTML=opts;el.value=market(cur).symbol;}
  const assets=['USDT',...state.markets.map(m=>m.base)];
  const aopts=[...new Set(assets)].map(a=>'<option value="'+esc(a)+'">'+esc(a)+'</option>').join('');
- for(const id of['depositAsset','withdrawAsset','convFrom','convTo']){const el=$(id);
-  const cur=el.value||(id==='convTo'?'BTC':'USDT');el.innerHTML=aopts;
-  el.value=assets.includes(cur)?cur:(id==='convTo'?'BTC':'USDT');}
+ for(const id of['depositAsset','withdrawAsset','convFrom','convTo','loanCollateralAsset','loanBorrowAsset','payAsset','web3Asset','subTransferAsset']){const el=$(id);
+  const cur=el.value||(id==='convTo'||id==='loanCollateralAsset'?'BTC':'USDT');el.innerHTML=aopts;
+  el.value=assets.includes(cur)?cur:((id==='convTo'||id==='loanCollateralAsset')?'BTC':'USDT');}
  updateDemoAddress();}
 function selectSymbol(sym){state.symbol=sym;localStorage.setItem('lbx_symbol',sym);
  $('symbolSelect').value=sym;$('alertSymbol').value=sym;
@@ -682,7 +682,7 @@ function renderAll(){renderMarkets();renderTradeHead();renderOrderForm();renderP
  renderBook();renderFearGreed();if(state.extras)renderExtras();updateSourceLabels();}
 
 // ---------- extras: futures / earn / p2p / convert / nft / launchpad / copy / bots / referral (all DEMO) ----------
-const EXTRAS_VIEWS=['futures','earn','p2p','convert','nft','launchpad','copy','bots','referral'];
+const EXTRAS_VIEWS=['futures','earn','p2p','convert','nft','launchpad','copy','bots','referral','options','margin','loans','pay','web3','academy','vip','apikeys','subaccounts','tax'];
 function uid(p){return p+'-'+Date.now().toString(36)+Math.random().toString(36).slice(2,7);}
 function findBy(list,key){return (list||[]).find(x=>String(x.id)===String(key)||String(x.code)===String(key));}
 function debit(asset,amt){if(amt>(state.wallet[asset]||0)+1e-9)return false;
@@ -693,10 +693,10 @@ function statusLabel(s){s=String(s||'').toLowerCase();
  return (I18N[lang]&&I18N[lang][s])||I18N.en[s]||s.toUpperCase();}
 function refLinkFor(code){try{return location.origin+location.pathname+'?ref='+encodeURIComponent(code);}
  catch(e){return 'DEMO-REF-'+code;}}
-function sourceLabel(src,live){src=String(src||'');
- if(/binance/i.test(src))return t('binanceLive');
+function sourceLabel(src,live){src=String(src||'').trim();
+ if(/binance\.vision|data-api\.binance/i.test(src))return t('binanceMirror');
  if(/coingecko/i.test(src))return t('coinGeckoSource');
- if(live&&src)return src;
+ if(src)return src;
  return t('seedPrices');}
 function updateSourceLabels(){
  const cs=$('chartSource');if(cs)cs.textContent=(state.klinesLive?'● ':'○ ')+
@@ -773,6 +773,86 @@ function seedExtras(){const now=Date.now();
   follows:[]},
  bots:{bots:[{id:'bot-seed-1',code:'BOT-DEMO-1',type:'grid',symbol:'BTCUSDT',investment:1000,status:'running',
    params:{grids:20},profit:23.45,startPrice:96000,created_at:now-86400000*3}]},
+ options:{chain:[],positions:[{id:'opt-seed-1',code:'OPT-DEMO-1',symbol:'BTCUSDT',underlying:'BTCUSDT',
+   type:'call',strike:100000,expiry:now+86400000*14,expiryDays:14,premium:1850,quantity:0.1,
+   status:'open',created_at:now-86400000}]},
+ margin:{positions:[{id:'mgn-seed-1',code:'MGN-DEMO-1',symbol:'ETHUSDT',side:'long',leverage:3,
+   margin:300,borrowed:600,interestRate:10,entryPrice:3350,markPrice:3418,
+   quantity:+(900/3350).toFixed(6),liquidationPrice:2345,status:'open',created_at:now-86400000*2}]},
+ loans:{loans:[{id:'loan-seed-1',code:'LOAN-DEMO-1',collateralAsset:'ETH',collateralAmount:1,
+   borrowAsset:'USDT',borrowAmount:1500,outstanding:1500,apr:6.5,ltv:43.9,termDays:30,
+   status:'active',created_at:now-86400000*3}]},
+ pay:{card:{brand:'Linn Pay',holder:'LINN (DEMO)',last4:'4242',expiry:'12/28',frozen:false,
+   dailyLimit:5000,onlineLimit:2000,currency:'USDT'},
+  transactions:[{id:'pay-seed-1',code:'PAY-DEMO-1',merchant:'Linn Coffee (DEMO)',asset:'USDT',
+    amount:6.5,note:'Demo latte',status:'completed',created_at:now-86400000},
+   {id:'pay-seed-2',code:'PAY-DEMO-2',merchant:'Demo Books',asset:'USDT',amount:24,
+    note:'Demo ebook',status:'completed',created_at:now-86400000*2}]},
+ web3:{addresses:[
+   {network:'BNB Smart Chain (DEMO)',asset:'BNB',address:'DEMO-0x7a9f3c1e5b8d2046f1a9c3e5b7d902468ace1357'},
+   {network:'Ethereum (DEMO)',asset:'ETH',address:'DEMO-0x1b3d5f7a9c2e4a6b8d0f2a4c6e8b0d2f4a6c8e0b'},
+   {network:'Solana (DEMO)',asset:'SOL',address:'DEMO-SoL7a9f3c1e5b8d2046f1a9c3e5b7d902468ace'},
+   {network:'Bitcoin (DEMO)',asset:'BTC',address:'DEMO-bc1q7a9f3c1e5b8d2046f1a9c3e5b7d902468ace'}],
+  dapps:[
+   {name:'DemoSwap',category:'DEX (DEMO)',emoji:'🔀',description:'[DEMO] Fictional swap app for learning.'},
+   {name:'DemoLend',category:'Lending (DEMO)',emoji:'🏦',description:'[DEMO] Fictional lending app.'},
+   {name:'DemoNFT Market',category:'NFT (DEMO)',emoji:'🖼️',description:'[DEMO] Fictional NFT marketplace.'},
+   {name:'DemoBridge',category:'Bridge (DEMO)',emoji:'🌉',description:'[DEMO] Fictional cross-chain bridge.'}],
+  transactions:[{id:'w3-seed-1',code:'W3-DEMO-1',type:'receive',asset:'USDT',amount:50,
+    from:'Demo faucet',hash:'DEMO-0xseedreceive0001',status:'completed',created_at:now-86400000}]},
+ academy:{points:10,totalRewards:5,completedLessons:['ACAD-DEMO-1'],lessons:[
+   {id:'acad-seed-1',code:'ACAD-DEMO-1',title:'What is a blockchain?',titleMy:'Blockchain ဆိုတာ ဘာလဲ?',
+    level:'Beginner',levelMy:'အစပြုသူ',minutes:5,reward:5,points:10,completed:true,
+    description:'[DEMO] Blocks, chains and why records are hard to change.',
+    descriptionMy:'[DEMO] Block များ၊ chain နှင့် မှတ်တမ်း ပြင်ရန် ခက်ခဲရခြင်း။',
+    quiz:{question:'What links each new block to the previous one?',
+     questionMy:'Block အသစ်ကို အရင် block နှင့် ဘာက ချိတ်ဆက်သလဲ?',
+     options:['A password','The previous block hash','An email','A bank'],
+     optionsMy:['စကားဝှက်','အရင် block ၏ hash','Email','ဘဏ်'],correctIndex:1}},
+   {id:'acad-seed-2',code:'ACAD-DEMO-2',title:'Spot vs futures trading',titleMy:'Spot နှင့် futures ကွာခြားချက်',
+    level:'Beginner',levelMy:'အစပြုသူ',minutes:7,reward:8,points:15,completed:false,
+    description:'[DEMO] Owning the coin versus trading a contract with leverage.',
+    descriptionMy:'[DEMO] Coin ပိုင်ဆိုင်ခြင်းနှင့် leverage contract အရောင်းအဝယ် ကွာခြားချက်။',
+    quiz:{question:'What does leverage do in futures?',
+     questionMy:'Futures မှာ leverage က ဘာလုပ်သလဲ?',
+     options:['Removes all risk','Amplifies gains and losses','Guarantees profit','Stops price moves'],
+     optionsMy:['အန္တရာယ် အားလုံး ဖယ်ရှား','အမြတ်နှင့် အရှုံးကို ကြီးစေသည်','အမြတ် အာမခံ','ဈေးရွေ့မှု ရပ်စေသည်'],
+     correctIndex:1}},
+   {id:'acad-seed-3',code:'ACAD-DEMO-3',title:'Options basics: calls and puts',titleMy:'Options အခြေခံ: call နှင့် put',
+    level:'Intermediate',levelMy:'အလယ်အလတ်',minutes:9,reward:12,points:20,completed:false,
+    description:'[DEMO] Premium, strike, expiry and max loss explained simply.',
+    descriptionMy:'[DEMO] Premium၊ strike၊ သက်တမ်းနှင့် အများဆုံး အရှုံးကို ရှင်းပြထားပါသည်။',
+    quiz:{question:'A call option gains intrinsic value when spot is…',
+     questionMy:'Call option သည် spot ဈေး ဘယ်အချိန်မှာ intrinsic value ရသလဲ?',
+     options:['Below the strike','Above the strike','Exactly zero','Never'],
+     optionsMy:['Strike အောက်','Strike အထက်','သုည အတိအကျ','ဘယ်တော့မှ မရ'],correctIndex:1}},
+   {id:'acad-seed-4',code:'ACAD-DEMO-4',title:'Wallet safety and API keys',titleMy:'ပိုက်ဆံအိတ် လုံခြုံရေးနှင့် API key',
+    level:'Beginner',levelMy:'အစပြုသူ',minutes:6,reward:8,points:15,completed:false,
+    description:'[DEMO] Keep secrets secret, use read-only keys where possible.',
+    descriptionMy:'[DEMO] Secret များကို လျှို့ဝှက်ထားပါ၊ ဖြစ်နိုင်ရင် read-only key သုံးပါ။',
+    quiz:{question:'What should you do with an API secret?',
+     questionMy:'API secret ကို ဘာလုပ်သင့်သလဲ?',
+     options:['Post it publicly','Share it in chat','Keep it private','Email it to strangers'],
+     optionsMy:['အများမြင် တင်ရန်','Chat မှာ မျှဝေရန်','လျှို့ဝှက် ထားရန်','မသိသူထံ email ပို့ရန်'],
+     correctIndex:2}}]},
+ vip:{tier:2,volume30d:85000,points:1250,feeDiscount:15,tiers:[
+   {tier:0,name:'Regular',volumeRequired:0,makerFee:0.1,takerFee:0.1,feeDiscount:0,benefits:'[DEMO] Standard fees'},
+   {tier:1,name:'VIP 1',volumeRequired:10000,makerFee:0.09,takerFee:0.1,feeDiscount:10,benefits:'[DEMO] Lower maker fee'},
+   {tier:2,name:'VIP 2',volumeRequired:50000,makerFee:0.08,takerFee:0.09,feeDiscount:15,benefits:'[DEMO] Lower fees, priority demo support'},
+   {tier:3,name:'VIP 3',volumeRequired:250000,makerFee:0.06,takerFee:0.08,feeDiscount:25,benefits:'[DEMO] Lower fees, higher demo limits'},
+   {tier:4,name:'VIP 4',volumeRequired:1000000,makerFee:0.04,takerFee:0.06,feeDiscount:40,benefits:'[DEMO] Best demo fees'}]},
+ apiKeys:{keys:[{id:'key-seed-1',code:'KEY-DEMO-1',name:'My dashboard (DEMO)',
+   key:'lbx_demo_seedkey00004242',permissions:['read'],status:'active',
+   created_at:now-86400000*7,lastUsed:now-86400000}]},
+ subAccounts:{accounts:[
+   {id:'sub-seed-1',code:'SUB-DEMO-1',name:'Trading Bot 1',email:'bot1@example.com',
+    balances:{USDT:500},balanceUsdt:500,status:'active',created_at:now-86400000*4},
+   {id:'sub-seed-2',code:'SUB-DEMO-2',name:'Savings',email:'savings@example.com',
+    balances:{USDT:1200,ETH:0.5},balanceUsdt:1200,status:'active',created_at:now-86400000*2}]},
+ tax:{year:2026,summary:{taxYear:2026,totalProceeds:0,totalCost:9705,realizedGain:0,totalFees:9.71},
+  records:[
+   {time:now-86400000*2,symbol:'BTCUSDT',side:'buy',amount:0.05,price:95100,proceeds:0,costBasis:4755,gain:0,fee:4.76},
+   {time:now-86400000,symbol:'ETHUSDT',side:'buy',amount:1.5,price:3300,proceeds:0,costBasis:4950,gain:0,fee:4.95}]},
  referral:{code:'LINN-DEMO',link:refLinkFor('LINN-DEMO'),
   stats:{totalReferrals:1,totalBonusUsdt:10,commissionRate:20},
   referrals:[{id:'ref-seed-1',name:'Aung (demo)',status:'joined',bonus:10,joined_at:now-86400000*5}]}};}
@@ -782,9 +862,36 @@ function normalizeExtras(x){const s=seedExtras();if(!x||typeof x!=='object')retu
  const out={futures:sec('futures',['positions']),earn:sec('earn',['products','positions']),
   p2p:sec('p2p',['offers','orders']),convert:sec('convert',['history']),nfts:sec('nfts',['listings','owned']),
   launchpad:sec('launchpad',['projects','subscriptions']),copy:sec('copy',['traders','follows']),
-  bots:sec('bots',['bots']),referral:sec('referral',['referrals'])};
+  bots:sec('bots',['bots']),referral:sec('referral',['referrals']),
+  options:sec('options',['chain','positions']),margin:sec('margin',['positions']),
+  loans:sec('loans',['loans']),pay:sec('pay',['transactions']),
+  web3:sec('web3',['addresses','dapps','transactions']),academy:sec('academy',['lessons','completedLessons']),
+  vip:sec('vip',['tiers']),apiKeys:sec('apiKeys',['keys']),
+  subAccounts:sec('subAccounts',['accounts']),tax:sec('tax',['records'])};
  if(!out.referral.stats||typeof out.referral.stats!=='object')out.referral.stats=s.referral.stats;
  if(!out.futures.stats||typeof out.futures.stats!=='object')out.futures.stats={};
+ // Tolerate backend shapes: bare arrays, alternate list names, nested card/summary.
+ if(Array.isArray(x.apiKeys))out.apiKeys={keys:x.apiKeys};
+ if(Array.isArray(x.subAccounts))out.subAccounts={accounts:x.subAccounts};
+ if(Array.isArray(x.tax))out.tax={records:x.tax};
+ if(Array.isArray(x.loans))out.loans={loans:x.loans};
+ if(Array.isArray(x.options))out.options={chain:[],positions:x.options};
+ if(Array.isArray(x.margin))out.margin={positions:x.margin};
+ if(!Array.isArray(out.loans.loans)&&Array.isArray(out.loans.positions))out.loans.loans=out.loans.positions;
+ if(!Array.isArray(out.web3.dapps)&&Array.isArray(out.web3.dApps))out.web3.dapps=out.web3.dApps;
+ if(!Array.isArray(out.tax.records)){
+  const alt=out.tax.trades||out.tax.events||out.tax.rows;
+  out.tax.records=Array.isArray(alt)?alt:s.tax.records;}
+ out.pay.card={...s.pay.card,...((x.pay&&x.pay.card)||{})};
+ out.tax.summary={...s.tax.summary,...((x.tax&&x.tax.summary)||{})};
+ if(x.tax&&!x.tax.summary)out.tax.summary={};
+ if(!Array.isArray(out.vip.tiers)||!out.vip.tiers.length)out.vip.tiers=s.vip.tiers;
+ if(out.academy.points==null)out.academy.points=s.academy.points;
+ if(out.academy.totalRewards==null)out.academy.totalRewards=s.academy.totalRewards;
+ // API secrets are shown once and must never be persisted to localStorage.
+ out.apiKeys.keys=(out.apiKeys.keys||[]).map(k=>{
+  if(!k||typeof k!=='object')return k;
+  const c={...k};delete c.secret;delete c.apiSecret;delete c.secretKey;return c;});
  return out;}
 const persistExtras=()=>save('lbx_extras',state.extras);
 async function loadExtras(){
@@ -799,6 +906,8 @@ async function loadExtras(){
  renderExtras();return false;}
 async function extrasWrite(action,body,localFn,msg){
  try{const d=await api(action,body);
+  if(d&&(d.secret||d.apiSecret||(d.apiKey&&d.apiKey.secret)||(d.data&&d.data.secret)))
+   state.lastApiSecret=d.secret||d.apiSecret||(d.apiKey&&d.apiKey.secret)||(d.data&&d.data.secret);
   if(d&&d.extras){state.extras=normalizeExtras(d.extras);state.extrasLive=true;persistExtras();}
   else await loadExtras();
   if(d&&d.wallet)adoptWallet(d.wallet);
@@ -810,7 +919,9 @@ async function extrasWrite(action,body,localFn,msg){
  renderAll();return true;}
 function renderExtras(){if(!state.extras)return;
  renderFutures();renderEarn();renderP2p();renderConvert();renderNfts();
- renderLaunchpad();renderCopy();renderBots();renderReferral();}
+ renderLaunchpad();renderCopy();renderBots();renderReferral();
+ renderOptions();renderMargin();renderLoans();renderPay();renderWeb3();
+ renderAcademy();renderVip();renderApiKeys();renderSubAccounts();renderTax();}
 
 // ----- futures -----
 function futMark(p){const m=state.markets.find(x=>x.symbol===p.symbol);
@@ -1255,6 +1366,755 @@ function copyText(txt){if(navigator.clipboard&&navigator.clipboard.writeText)
   navigator.clipboard.writeText(txt).then(()=>toast(t('copied')),()=>toast(txt));
  else toast(txt);}
 
+
+// ----- options -----
+function optSpot(symbol){const m=state.markets.find(x=>x.symbol===symbol);return m?m.price:0;}
+function optIntrinsic(type,strike,spot){return type==='put'?Math.max(0,strike-spot):Math.max(0,spot-strike);}
+function optPremiumEstimate(type,strike,spot,days){
+ if(!spot||!strike)return 0;
+ const intrinsic=optIntrinsic(type,strike,spot);
+ const timeValue=spot*0.045*Math.sqrt(Math.max(days,1)/30);
+ const moneyness=Math.abs(Math.log(strike/spot));
+ return Math.max(spot*0.001,intrinsic+timeValue*Math.exp(-moneyness*2.2));}
+function generatedChain(symbol){
+ const spot=optSpot(symbol)||market().price;const days=+$('optExpiry').value||14;
+ const expiry=Date.now()+days*86400000;const rows=[];
+ [0.9,0.95,1,1.05,1.1].forEach(f=>{
+  const strike=+(spot*f).toPrecision(6);
+  ['call','put'].forEach(type=>{
+   rows.push({id:'chain-'+type+'-'+strike,code:'OPT-CHAIN',symbol,type,strike,expiry,expiryDays:days,
+    premium:+optPremiumEstimate(type,strike,spot,days).toPrecision(6),
+    impliedVolatility:52+Math.round(Math.abs(f-1)*120),
+    delta:type==='call'?Math.max(0.05,Math.min(0.95,0.5-(f-1)*4)):Math.max(-0.95,Math.min(-0.05,-0.5-(f-1)*4))});});});
+ return rows;}
+function updateOptionsPreview(){
+ if(!$('optPreview'))return;
+ const symbol=$('optSymbol').value||state.symbol;const spot=optSpot(symbol);
+ const strike=parseFloat($('optStrike').value)||0;
+ const days=+$('optExpiry').value||14;
+ const qty=parseFloat($('optQty').value)||0;
+ let premium=parseFloat($('optPremium').value);
+ if(!premium||premium<=0)premium=optPremiumEstimate(state.optType,strike||spot,spot,days);
+ $('optAvail').textContent=t('available')+': '+fmtNum(state.wallet.USDT||0,2)+' USDT · '+
+  t('spotPrice')+': '+fmtPrice(spot)+' USDT';
+ const cost=premium*qty;
+ const breakeven=state.optType==='put'?strike-premium:strike+premium;
+ const payoffUp=optIntrinsic(state.optType,strike,spot*1.1)*qty-cost;
+ const payoffDown=optIntrinsic(state.optType,strike,spot*0.9)*qty-cost;
+ $('optPreview').innerHTML=
+  '<div class="mini-row"><span>'+t('totalPremium')+'</span><strong>'+fmtNum(cost,2)+' USDT</strong></div>'+
+  '<div class="mini-row"><span>'+t('breakeven')+'</span><strong>'+fmtPrice(breakeven)+' USDT</strong></div>'+
+  '<div class="mini-row"><span>'+t('maxLoss')+'</span><strong class="down">-'+fmtNum(cost,2)+' USDT</strong></div>'+
+  '<div class="mini-row"><span>'+t('payoff')+' (+10%)</span><strong class="'+(payoffUp>=0?'up':'down')+'">'+signed(payoffUp)+' USDT</strong></div>'+
+  '<div class="mini-row"><span>'+t('payoff')+' (-10%)</span><strong class="'+(payoffDown>=0?'up':'down')+'">'+signed(payoffDown)+' USDT</strong></div>';}
+function renderOptions(){
+ if(!$('optChainBody'))return;
+ $('optCallTab').classList.toggle('active',state.optType==='call');
+ $('optPutTab').classList.toggle('active',state.optType==='put');
+ const o=state.extras.options||{};
+ const symbol=$('optSymbol').value||state.symbol;
+ if(!$('optStrike').value)$('optStrike').value=String(+optSpot(symbol).toPrecision(6)||'');
+ let chain=Array.isArray(o.chain)?o.chain:[];
+ if(!chain.length)chain=generatedChain(symbol);
+ $('optChainBody').innerHTML=chain.map((c,i)=>{
+  const type=String(c.type||c.optionType||'call').toLowerCase();
+  const expiry=c.expiry||c.expiryDate||c.expiresAt;
+  return '<tr><td><strong>'+esc(c.symbol||c.underlying||symbol)+'</strong></td>'+
+  '<td class="'+(type==='put'?'down':'up')+'"><strong>'+t(type==='put'?'put':'call')+'</strong></td>'+
+  '<td class="num">'+fmtPrice(c.strike)+'</td>'+
+  '<td>'+(expiry?fmtTime(+expiry<1e12&&+expiry>1e9?+expiry*1000:expiry):((c.expiryDays||'')+' '+t('days')))+'</td>'+
+  '<td class="num">'+fmtPrice(c.premium)+'</td>'+
+  '<td class="num">'+fmtNum(c.impliedVolatility!=null?c.impliedVolatility:c.iv,0)+'%</td>'+
+  '<td class="num">'+fmtNum(c.delta,2)+'</td>'+
+  '<td><button type="button" class="ghost-btn small-btn" data-opt-chain="'+i+'">'+t('buy')+'</button></td></tr>';}).join('');
+ document.querySelectorAll('[data-opt-chain]').forEach(b=>b.onclick=()=>{
+  const c=chain[+b.dataset.optChain];if(!c)return;
+  state.optType=String(c.type||c.optionType||'call').toLowerCase()==='put'?'put':'call';
+  if(c.symbol||c.underlying)$('optSymbol').value=c.symbol||c.underlying;
+  $('optStrike').value=c.strike||'';$('optPremium').value=c.premium||'';
+  if(c.expiryDays)$('optExpiry').value=String(c.expiryDays);
+  renderOptions();window.scrollTo({top:0,behavior:'smooth'});});
+ const rows=Array.isArray(o.positions)?o.positions:[];
+ const open=rows.filter(p=>String(p.status||'open').toLowerCase()==='open');
+ $('optStats').innerHTML=
+  '<div class="stat"><span>'+t('openPositionsCount')+'</span><strong>'+open.length+'</strong></div>'+
+  '<div class="stat"><span>'+t('totalPremium')+'</span><strong>'+
+   fmtNum(open.reduce((a,p)=>a+(+p.premium||0)*(+p.quantity||+p.contracts||1),0),2)+' USDT</strong></div>';
+ $('optPositionsBody').innerHTML=rows.map(p=>{
+  const type=String(p.type||p.optionType||'call').toLowerCase();
+  const sym=p.symbol||p.underlying||symbol;const spot=optSpot(sym);
+  const qty=+p.quantity||+p.contracts||+p.amount||1;
+  const payoff=optIntrinsic(type,+p.strike||0,spot)*qty;
+  const isOpen=String(p.status||'open').toLowerCase()==='open';
+  const expiry=p.expiry||p.expiryDate||p.expiresAt;
+  return '<tr><td><strong>'+esc(sym)+'</strong><br><small class="muted">'+esc(p.code||p.id||'')+'</small></td>'+
+  '<td class="'+(type==='put'?'down':'up')+'"><strong>'+t(type==='put'?'put':'call')+'</strong></td>'+
+  '<td class="num">'+fmtPrice(p.strike)+'</td><td class="num">'+fmtPrice(spot)+'</td>'+
+  '<td class="num">'+fmtPrice(p.premium)+'</td><td class="num">'+fmtQty(qty)+'</td>'+
+  '<td class="num"><strong>'+fmtNum(isOpen?payoff:(+p.payout||0),2)+' USDT</strong></td>'+
+  '<td>'+(expiry?fmtTime(+expiry<1e12&&+expiry>1e9?+expiry*1000:expiry):'—')+'</td>'+
+  '<td>'+esc(statusLabel(p.status||'open'))+'</td>'+
+  '<td>'+(isOpen?'<button type="button" class="yellow-btn small-btn" data-settle-opt="'+
+   esc(p.code||p.id)+'">'+t('settle')+'</button>':'')+'</td></tr>';}).join('');
+ $('optEmpty').classList.toggle('hidden',rows.length>0);
+ document.querySelectorAll('[data-settle-opt]').forEach(b=>b.onclick=()=>settleOption(b.dataset.settleOpt));
+ updateOptionsPreview();}
+async function buyOption(){
+ const symbol=$('optSymbol').value||state.symbol;const spot=optSpot(symbol);
+ const strike=parseFloat($('optStrike').value);
+ const expiryDays=+$('optExpiry').value||14;
+ const expiry=Date.now()+expiryDays*86400000;
+ const quantity=parseFloat($('optQty').value);
+ let premium=parseFloat($('optPremium').value);
+ if(!strike||strike<=0)return toast(t('enterPrice'));
+ if(!quantity||quantity<=0)return toast(t('enterAmount'));
+ if(!premium||premium<=0)premium=optPremiumEstimate(state.optType,strike,spot,expiryDays);
+ const cost=premium*quantity;
+ if(cost>(state.wallet.USDT||0)+1e-9)return toast(t('insufficient')+' (USDT)');
+ await extrasWrite('buyOption',{symbol,underlying:symbol,type:state.optType,optionType:state.optType,
+  strike,expiry,expiryDays,premium,quantity,contracts:quantity,amount:cost,demo:true},()=>{
+  if(!debit('USDT',cost))return false;
+  if(!Array.isArray(state.extras.options.positions))state.extras.options.positions=[];
+  state.extras.options.positions.unshift({id:uid('opt'),code:'OPT-'+Date.now().toString(36).toUpperCase(),
+   symbol,underlying:symbol,type:state.optType,strike,expiry,expiryDays,premium,quantity,
+   status:'open',created_at:Date.now()});return true;},t('optionBought'));}
+async function settleOption(key){
+ const p=findBy((state.extras.options||{}).positions,key);if(!p)return;
+ const type=String(p.type||p.optionType||'call').toLowerCase();
+ const qty=+p.quantity||+p.contracts||+p.amount||1;
+ const spot=optSpot(p.symbol||p.underlying);
+ const payout=optIntrinsic(type,+p.strike||0,spot)*qty;
+ await extrasWrite('settleOption',{id:p.id,code:p.code,demo:true},()=>{
+  credit('USDT',payout);p.status='settled';p.payout=payout;
+  p.pnl=payout-(+p.premium||0)*qty;p.settled_at=Date.now();return true;},t('optionSettled'));}
+
+// ----- margin -----
+const MARGIN_APR=10;
+function marginPnl(p){
+ const m=state.markets.find(x=>x.symbol===p.symbol);
+ const mark=m?m.price:(+p.markPrice||+p.entryPrice||0);
+ const margin=+p.margin||+p.amount||0;const lev=+p.leverage||1;
+ const qty=+p.quantity||(margin*lev/Math.max(+p.entryPrice||mark,1e-12));
+ const pnl=p.side==='short'?qty*((+p.entryPrice||mark)-mark):qty*(mark-(+p.entryPrice||mark));
+ const borrowed=+p.borrowed||+p.borrowAmount||margin*(lev-1);
+ const days=Math.max(0,(Date.now()-(p.created_at||Date.now()))/86400000);
+ const interest=borrowed*(+p.interestRate||MARGIN_APR)/100*days/365;
+ return{mark,qty,pnl,borrowed,interest,margin,lev};}
+function updateMarginPreview(){
+ if(!$('marginPreview'))return;
+ const m=market($('marginSymbol').value||state.symbol);
+ const lev=+$('marginLeverage').value||1;
+ const margin=parseFloat($('marginAmount').value)||0;
+ $('marginLevVal').textContent=lev+'x';
+ $('marginAvail').textContent=t('available')+': '+fmtNum(state.wallet.USDT||0,2)+' USDT';
+ $('marginPreview').innerHTML=
+  '<div class="mini-row"><span>'+t('markPrice')+'</span><strong>'+fmtPrice(m.price)+' USDT</strong></div>'+
+  '<div class="mini-row"><span>'+t('marginBorrowed')+'</span><strong>'+fmtNum(margin*(lev-1),2)+' USDT</strong></div>'+
+  '<div class="mini-row"><span>'+t('estQuantity')+'</span><strong>'+fmtQty(m.price?margin*lev/m.price:0)+' '+esc(m.base)+'</strong></div>'+
+  '<div class="mini-row"><span>'+t('interestRate')+'</span><strong>'+MARGIN_APR+'% APR</strong></div>'+
+  '<div class="mini-row"><span>'+t('estLiquidation')+'</span><strong>'+fmtPrice(liqPrice(m.price,lev,state.marginSide))+' USDT</strong></div>';}
+function renderMargin(){
+ if(!$('marginPositionsBody'))return;
+ $('marginLongTab').classList.toggle('active',state.marginSide==='long');
+ $('marginShortTab').classList.toggle('active',state.marginSide==='short');
+ const rows=((state.extras.margin||{}).positions)||[];
+ const open=rows.filter(p=>String(p.status||'open').toLowerCase()==='open');
+ $('marginStats').innerHTML=
+  '<div class="stat"><span>'+t('openPositionsCount')+'</span><strong>'+open.length+'</strong></div>'+
+  '<div class="stat"><span>'+t('totalMargin')+'</span><strong>'+fmtNum(open.reduce((a,p)=>a+(+p.margin||+p.amount||0),0),2)+' USDT</strong></div>'+
+  '<div class="stat"><span>'+t('marginBorrowed')+'</span><strong>'+fmtNum(open.reduce((a,p)=>a+marginPnl(p).borrowed,0),2)+' USDT</strong></div>'+
+  '<div class="stat"><span>'+t('totalPnl')+'</span><strong>'+signed(open.reduce((a,p)=>a+marginPnl(p).pnl,0))+' USDT</strong></div>';
+ $('marginPositionsBody').innerHTML=rows.map(p=>{
+  const r=marginPnl(p);const isOpen=String(p.status||'open').toLowerCase()==='open';
+  const pnl=isOpen?r.pnl:(+p.realizedPnl||0);
+  return '<tr><td><strong>'+esc(p.symbol)+'</strong><br><small class="muted">'+esc(p.code||p.id||'')+'</small></td>'+
+  '<td class="'+(p.side==='short'?'down':'up')+'"><strong>'+esc(String(p.side||'long').toUpperCase())+' '+esc(p.leverage||1)+'x</strong></td>'+
+  '<td class="num">'+fmtPrice(p.entryPrice)+'</td><td class="num">'+fmtPrice(r.mark)+'</td>'+
+  '<td class="num">'+fmtNum(r.margin,2)+'</td><td class="num">'+fmtNum(r.borrowed,2)+'</td>'+
+  '<td class="num">'+fmtPrice(p.liquidationPrice||liqPrice(+p.entryPrice||r.mark,r.lev,p.side))+'</td>'+
+  '<td class="num '+(pnl>=0?'up':'down')+'"><strong>'+signed(pnl)+' USDT</strong></td>'+
+  '<td>'+esc(statusLabel(p.status||'open'))+'</td>'+
+  '<td>'+(isOpen?'<button type="button" class="ghost-btn small-btn" data-close-margin="'+
+   esc(p.code||p.id)+'">'+t('closeMargin')+'</button>':'')+'</td></tr>';}).join('');
+ $('marginEmpty').classList.toggle('hidden',rows.length>0);
+ document.querySelectorAll('[data-close-margin]').forEach(b=>b.onclick=()=>closeMargin(b.dataset.closeMargin));
+ updateMarginPreview();}
+async function openMargin(){
+ const symbol=$('marginSymbol').value||state.symbol;
+ const leverage=Math.max(1,Math.min(10,+$('marginLeverage').value||1));
+ const margin=parseFloat($('marginAmount').value);
+ if(!margin||margin<=0)return toast(t('enterAmount'));
+ if(margin>(state.wallet.USDT||0)+1e-9)return toast(t('insufficient')+' (USDT)');
+ const m=market(symbol);const borrowAmount=margin*(leverage-1);
+ await extrasWrite('openMargin',{symbol,side:state.marginSide,leverage,margin,amount:margin,
+  borrowAmount,borrowed:borrowAmount,demo:true},()=>{
+  if(!debit('USDT',margin))return false;
+  if(!Array.isArray(state.extras.margin.positions))state.extras.margin.positions=[];
+  state.extras.margin.positions.unshift({id:uid('mgn'),code:'MGN-'+Date.now().toString(36).toUpperCase(),
+   symbol,side:state.marginSide,leverage,margin,borrowed:borrowAmount,interestRate:MARGIN_APR,
+   entryPrice:m.price,markPrice:m.price,quantity:margin*leverage/m.price,
+   liquidationPrice:liqPrice(m.price,leverage,state.marginSide),status:'open',created_at:Date.now()});
+  return true;},t('marginOpened'));}
+async function closeMargin(key){
+ const p=findBy((state.extras.margin||{}).positions,key);if(!p)return;
+ await extrasWrite('closeMargin',{id:p.id,code:p.code,demo:true},()=>{
+  const r=marginPnl(p);
+  credit('USDT',Math.max(0,r.margin+r.pnl-r.interest));
+  p.status='closed';p.realizedPnl=r.pnl-r.interest;p.markPrice=r.mark;return true;},t('marginClosed'));}
+
+// ----- loans -----
+const LOAN_APR=6.5,LOAN_MAX_LTV=65,LOAN_LIQ_LTV=85;
+function loanValues(collateralAsset,collateralAmount,borrowAsset,borrowAmount){
+ const collateralValue=(+collateralAmount||0)*priceOf(collateralAsset);
+ const borrowValue=(+borrowAmount||0)*priceOf(borrowAsset);
+ const ltv=collateralValue?borrowValue/collateralValue*100:0;
+ const maxBorrowValue=collateralValue*LOAN_MAX_LTV/100;
+ const bp=priceOf(borrowAsset);
+ return{collateralValue,borrowValue,ltv,maxBorrow:bp?maxBorrowValue/bp:0};}
+function updateLoanPreview(){
+ if(!$('loanPreview'))return;
+ const ca=$('loanCollateralAsset').value||'ETH',ba=$('loanBorrowAsset').value||'USDT';
+ const camt=parseFloat($('loanCollateralAmount').value)||0;
+ const bamt=parseFloat($('loanBorrowAmount').value)||0;
+ const v=loanValues(ca,camt,ba,bamt);
+ $('loanAvail').textContent=t('available')+': '+fmtQty(state.wallet[ca]||0)+' '+ca;
+ $('loanPreview').innerHTML=
+  '<div class="mini-row"><span>'+t('collateral')+' ('+t('valueUsdt')+')</span><strong>'+fmtNum(v.collateralValue,2)+' USDT</strong></div>'+
+  '<div class="mini-row"><span>'+t('ltv')+'</span><strong class="'+(v.ltv>LOAN_MAX_LTV?'down':'up')+'">'+fmtNum(v.ltv,1)+'%</strong></div>'+
+  '<div class="mini-row"><span>'+t('maxBorrow')+' ('+LOAN_MAX_LTV+'% '+t('ltv')+')</span><strong>'+fmtQty(v.maxBorrow)+' '+esc(ba)+'</strong></div>'+
+  '<div class="mini-row"><span>'+t('apr')+' / '+t('liquidationLtv')+'</span><strong>'+LOAN_APR+'% / '+LOAN_LIQ_LTV+'%</strong></div>';}
+function renderLoans(){
+ if(!$('loansList'))return;
+ const rows=((state.extras.loans||{}).loans)||((state.extras.loans||{}).positions)||[];
+ const active=rows.filter(l=>String(l.status||'active').toLowerCase()==='active');
+ $('loanStats').innerHTML=
+  '<div class="stat"><span>'+t('myLoans')+'</span><strong>'+active.length+'</strong></div>'+
+  '<div class="stat"><span>'+t('outstanding')+'</span><strong>'+
+   fmtNum(active.reduce((a,l)=>a+(+l.outstanding!=null?+l.outstanding:+l.borrowAmount||+l.amount||0)*priceOf(l.borrowAsset||'USDT'),0),2)+' USDT</strong></div>';
+ $('loansList').innerHTML=rows.length?rows.map(l=>{
+  const ca=l.collateralAsset||'ETH',ba=l.borrowAsset||'USDT';
+  const camt=+l.collateralAmount||0;
+  const outstanding=+l.outstanding!=null?+l.outstanding:(+l.borrowAmount||+l.amount||0);
+  const v=loanValues(ca,camt,ba,outstanding);
+  const isActive=String(l.status||'active').toLowerCase()==='active';
+  return '<div class="mini-row"><span><strong>'+fmtQty(l.borrowAmount||l.amount)+' '+esc(ba)+'</strong> · '+
+   t('collateral')+': '+fmtQty(camt)+' '+esc(ca)+'<br><small class="muted">'+esc(l.code||l.id||'')+' · '+
+   esc(statusLabel(l.status||'active'))+' · '+fmtNum(l.apr||LOAN_APR,1)+'% '+t('apr')+'</small></span>'+
+   '<span>'+t('outstanding')+': <strong>'+fmtQty(outstanding)+' '+esc(ba)+'</strong><br>'+
+   '<small class="muted">'+t('ltv')+': '+fmtNum(l.ltv!=null?l.ltv:v.ltv,1)+'% · '+t('healthFactor')+': '+
+   (v.ltv?fmtNum(LOAN_LIQ_LTV/v.ltv,2):'—')+'</small></span>'+
+   (isActive?'<span class="inline-form"><input class="inline-input" type="number" min="0" step="any" placeholder="'+
+    esc(fmtQty(outstanding))+'" aria-label="'+t('repay')+'">'+
+    '<button type="button" class="yellow-btn small-btn" data-repay-loan="'+esc(l.code||l.id)+'">'+
+    t('repay')+'</button></span>':'')+'</div>';}).join('')
+  :'<p class="muted small">'+t('noLoans')+'</p>';
+ document.querySelectorAll('[data-repay-loan]').forEach(b=>b.onclick=()=>{
+  const input=b.closest('.mini-row').querySelector('input');
+  repayLoan(b.dataset.repayLoan,parseFloat(input.value));});
+ updateLoanPreview();}
+async function borrowLoan(){
+ const collateralAsset=$('loanCollateralAsset').value;
+ const borrowAsset=$('loanBorrowAsset').value;
+ const collateralAmount=parseFloat($('loanCollateralAmount').value);
+ const borrowAmount=parseFloat($('loanBorrowAmount').value);
+ const termDays=+$('loanTerm').value||30;
+ if(!collateralAmount||collateralAmount<=0||!borrowAmount||borrowAmount<=0)return toast(t('enterAmount'));
+ if(collateralAmount>(state.wallet[collateralAsset]||0)+1e-12)
+  return toast(t('insufficient')+' ('+collateralAsset+')');
+ const v=loanValues(collateralAsset,collateralAmount,borrowAsset,borrowAmount);
+ if(v.ltv>LOAN_MAX_LTV)return toast(t('ltvTooHigh')+' '+LOAN_MAX_LTV+'%');
+ const ok=await extrasWrite('borrowLoan',{collateralAsset,collateralAmount,borrowAsset,
+  borrowAmount,amount:borrowAmount,termDays,apr:LOAN_APR,ltv:v.ltv,demo:true},()=>{
+  if(!debit(collateralAsset,collateralAmount))return false;
+  credit(borrowAsset,borrowAmount);
+  if(!Array.isArray(state.extras.loans.loans))state.extras.loans.loans=[];
+  state.extras.loans.loans.unshift({id:uid('loan'),code:'LOAN-'+Date.now().toString(36).toUpperCase(),
+   collateralAsset,collateralAmount,borrowAsset,borrowAmount,outstanding:borrowAmount,
+   apr:LOAN_APR,ltv:v.ltv,termDays,status:'active',created_at:Date.now()});return true;},t('loanBorrowed'));
+ if(ok){$('loanCollateralAmount').value='';$('loanBorrowAmount').value='';}}
+async function repayLoan(key,amount){
+ const l=findBy(((state.extras.loans||{}).loans)||[],key)||findBy(((state.extras.loans||{}).positions)||[],key);if(!l)return;
+ const ba=l.borrowAsset||'USDT';
+ const outstanding=+l.outstanding!=null?+l.outstanding:(+l.borrowAmount||+l.amount||0);
+ const repay=Math.min(amount&&amount>0?amount:outstanding,outstanding);
+ if(repay<=0)return toast(t('enterAmount'));
+ if(repay>(state.wallet[ba]||0)+1e-12)return toast(t('insufficient')+' ('+ba+')');
+ await extrasWrite('repayLoan',{id:l.id,code:l.code,amount:repay,demo:true},()=>{
+  if(!debit(ba,repay))return false;
+  l.outstanding=Math.max(0,outstanding-repay);
+  if(l.outstanding<=1e-12){l.status='repaid';
+   credit(l.collateralAsset||'ETH',+l.collateralAmount||0);}
+  return true;},t('loanRepaid'));}
+
+// ----- pay -----
+function payCard(){const p=state.extras.pay||{};return p.card||{};}
+function cardFrozen(card){return !!(card.frozen||card.isFrozen);}
+function cardLimit(card,key){const lim=card.limits||{};
+ if(card[key]!=null)return +card[key]||0;
+ return +lim[key.replace('Limit','')]||0;}
+function renderPay(){
+ if(!$('payCardVisual'))return;
+ const p=state.extras.pay||{};const card=payCard();
+ const frozen=cardFrozen(card);
+ const last4=card.last4||String(card.cardNumber||card.number||'4242').slice(-4);
+ $('payCardVisual').className='pay-card'+(frozen?' frozen':'');
+ $('payCardVisual').innerHTML=
+  '<div class="pay-card-top"><strong>'+esc(card.brand||'Linn Pay')+'</strong><span class="demo-badge">DEMO</span></div>'+
+  '<div class="pay-card-chip" aria-hidden="true"></div>'+
+  '<div class="pay-card-number">•••• •••• •••• '+esc(last4)+'</div>'+
+  '<div class="pay-card-bottom"><span><small>'+t('cardHolder')+'</small><br>'+esc(card.holder||card.holderName||'LINN (DEMO)')+'</span>'+
+  '<span><small>'+t('expiry')+'</small><br>'+esc(card.expiry||'12/28')+'</span>'+
+  (frozen?'<span class="pay-frozen-badge">❄ '+t('cardFrozen')+'</span>':'')+'</div>';
+ $('payFreezeBtn').textContent=t(frozen?'unfreezeCard':'freezeCard');
+ const daily=cardLimit(card,'dailyLimit'),online=cardLimit(card,'onlineLimit');
+ if(document.activeElement!==$('payDailyLimit'))$('payDailyLimit').value=daily||'';
+ if(document.activeElement!==$('payOnlineLimit'))$('payOnlineLimit').value=online||'';
+ const txs=Array.isArray(p.transactions)?p.transactions:[];
+ const today=new Date().toDateString();
+ const spent=txs.filter(x=>new Date(x.created_at||x.time||0).toDateString()===today)
+  .reduce((a,x)=>a+(+x.amount||0)*priceOf(x.asset||'USDT'),0);
+ $('payStats').innerHTML=
+  '<div class="stat"><span>'+t('spentToday')+'</span><strong>'+fmtNum(spent,2)+' USDT</strong></div>'+
+  '<div class="stat"><span>'+t('dailyLimit')+'</span><strong>'+fmtNum(daily,2)+' USDT</strong></div>'+
+  '<div class="stat"><span>'+t('status')+'</span><strong>'+t(frozen?'cardFrozen':'active')+'</strong></div>';
+ const asset=$('payAsset').value||'USDT';
+ $('payAvail').textContent=t('available')+': '+fmtQty(state.wallet[asset]||0)+' '+asset;
+ $('payTxList').innerHTML=txs.length?txs.map(x=>
+  '<div class="mini-row"><span><strong>'+esc(x.merchant||x.merchantName||'Merchant (DEMO)')+'</strong>'+
+  (x.note?'<br><small class="muted">'+esc(x.note)+'</small>':'')+
+  '<br><small class="muted">'+esc(x.code||x.id||'')+' · '+esc(statusLabel(x.status||'completed'))+'</small></span>'+
+  '<span class="down"><strong>-'+fmtQty(x.amount)+' '+esc(x.asset||'USDT')+'</strong></span>'+
+  '<span class="muted">'+((x.created_at||x.time)?fmtTime(x.created_at||x.time):'')+'</span></div>').join('')
+  :'<p class="muted small">'+t('noPayTx')+'</p>';}
+async function payMerchant(){
+ const merchant=$('payMerchantName').value.trim();
+ const asset=$('payAsset').value||'USDT';
+ const amount=parseFloat($('payAmount').value);
+ const note=$('payNote').value.trim();
+ if(!merchant)return toast(t('merchantName'));
+ if(!amount||amount<=0)return toast(t('enterAmount'));
+ if(cardFrozen(payCard()))return toast(t('cardFrozen'));
+ const daily=cardLimit(payCard(),'dailyLimit');
+ if(daily&&amount*priceOf(asset)>daily)return toast(t('overDailyLimit'));
+ if(amount>(state.wallet[asset]||0)+1e-12)return toast(t('insufficient')+' ('+asset+')');
+ const ok=await extrasWrite('payMerchant',{merchant,merchantName:merchant,asset,amount,note,demo:true},()=>{
+  if(!debit(asset,amount))return false;
+  if(!Array.isArray(state.extras.pay.transactions))state.extras.pay.transactions=[];
+  state.extras.pay.transactions.unshift({id:uid('pay'),code:'PAY-'+Date.now().toString(36).toUpperCase(),
+   merchant,asset,amount,note,status:'completed',created_at:Date.now()});return true;},t('paymentSent'));
+ if(ok){$('payAmount').value='';$('payNote').value='';}}
+async function updateCard(frozen){
+ const dailyLimit=parseFloat($('payDailyLimit').value)||0;
+ const onlineLimit=parseFloat($('payOnlineLimit').value)||0;
+ await extrasWrite('updateCard',{frozen,isFrozen:frozen,dailyLimit,onlineLimit,
+  limits:{daily:dailyLimit,online:onlineLimit},demo:true},()=>{
+  if(!state.extras.pay.card)state.extras.pay.card={};
+  state.extras.pay.card.frozen=frozen;state.extras.pay.card.isFrozen=frozen;
+  state.extras.pay.card.dailyLimit=dailyLimit;state.extras.pay.card.onlineLimit=onlineLimit;
+  return true;},t('cardUpdated'));}
+
+// ----- web3 -----
+function web3Addresses(){const w=state.extras.web3||{};
+ return Array.isArray(w.addresses)?w.addresses:[];}
+function renderWeb3(){
+ if(!$('web3Addresses'))return;
+ const w=state.extras.web3||{};
+ const addrs=web3Addresses();
+ $('web3Addresses').innerHTML=addrs.length?addrs.map(a=>{
+  const address=a.address||a.value||'';
+  return '<div class="mini-row"><span><strong>'+esc(a.network||a.chain||'Demo Chain')+'</strong>'+
+  (a.asset?' · '+esc(a.asset):'')+'<br><code class="mono">'+esc(address)+'</code></span>'+
+  '<button type="button" class="ghost-btn small-btn" data-copy-addr="'+esc(address)+'">'+t('copy')+'</button></div>';}).join('')
+  :'<p class="muted small">—</p>';
+ document.querySelectorAll('[data-copy-addr]').forEach(b=>b.onclick=()=>copyText(b.dataset.copyAddr));
+ const first=addrs[0]||{};
+ $('web3ReceiveBox').innerHTML='<span>'+t('demoAddress')+' ('+esc(first.network||'Demo')+')</span>'+
+  '<code>'+esc(first.address||'DEMO-0x0000')+'</code>'+
+  '<button type="button" class="ghost-btn small-btn" id="web3ReceiveCopy">'+t('copy')+'</button>';
+ const rc=$('web3ReceiveCopy');if(rc)rc.onclick=()=>copyText(first.address||'');
+ const asset=$('web3Asset').value||'USDT';
+ $('web3Avail').textContent=t('available')+': '+fmtQty(state.wallet[asset]||0)+' '+asset;
+ const dapps=Array.isArray(w.dapps)?w.dapps:(Array.isArray(w.dApps)?w.dApps:[]);
+ $('web3Dapps').innerHTML=dapps.length?dapps.map(d=>
+  '<div class="card"><span class="tag">DEMO</span><div class="dapp-icon">'+esc(d.emoji||'🧩')+'</div>'+
+  '<h3>'+esc(d.name)+'</h3><p class="muted small">'+esc(d.category||'')+'</p>'+
+  '<p>'+esc(d.description||'')+'</p>'+
+  '<button type="button" class="yellow-btn wide" data-dapp="'+esc(d.name)+'">'+t('connectDemo')+'</button></div>').join('')
+  :'<p class="empty">—</p>';
+ document.querySelectorAll('[data-dapp]').forEach(b=>b.onclick=()=>toast(b.dataset.dapp+' · DEMO'));
+ const txs=Array.isArray(w.transactions)?w.transactions:[];
+ $('web3TxList').innerHTML=txs.length?txs.map(x=>{
+  const isSend=String(x.type||x.direction||'send').toLowerCase()==='send';
+  return '<div class="mini-row"><span><strong class="'+(isSend?'down':'up')+'">'+
+   t(isSend?'send':'receive')+'</strong> '+fmtQty(x.amount)+' '+esc(x.asset||'USDT')+
+   '<br><small class="muted mono">'+esc(x.hash||x.txHash||x.code||x.id||'')+'</small></span>'+
+   '<span class="muted">'+esc(x.to||x.from||x.address||'')+'</span>'+
+   '<span>'+esc(statusLabel(x.status||'completed'))+'</span>'+
+   '<span class="muted">'+((x.created_at||x.time)?fmtTime(x.created_at||x.time):'')+'</span></div>';}).join('')
+  :'<p class="muted small">'+t('noWeb3Tx')+'</p>';}
+async function web3Send(){
+ const asset=$('web3Asset').value||'USDT';
+ const to=$('web3To').value.trim();
+ const amount=parseFloat($('web3Amount').value);
+ if(!to)return toast(t('recipientAddress'));
+ if(!amount||amount<=0)return toast(t('enterAmount'));
+ if(amount>(state.wallet[asset]||0)+1e-12)return toast(t('insufficient')+' ('+asset+')');
+ const ok=await extrasWrite('web3Send',{asset,to,address:to,amount,demo:true},()=>{
+  if(!debit(asset,amount))return false;
+  if(!Array.isArray(state.extras.web3.transactions))state.extras.web3.transactions=[];
+  state.extras.web3.transactions.unshift({id:uid('w3'),code:'W3-'+Date.now().toString(36).toUpperCase(),
+   type:'send',asset,amount,to,hash:'DEMO-0x'+Math.random().toString(16).slice(2,14),
+   status:'completed',created_at:Date.now()});return true;},t('web3Sent'));
+ if(ok)$('web3Amount').value='';}
+async function web3Receive(){
+ const asset=$('web3Asset').value||'USDT';
+ const amount=parseFloat($('web3ReceiveAmount').value);
+ const first=web3Addresses()[0]||{};
+ const address=first.address||'DEMO-0x0000';
+ if(!amount||amount<=0)return toast(t('enterAmount'));
+ const ok=await extrasWrite('web3Receive',{asset,address,amount,demo:true},()=>{
+  credit(asset,amount);
+  if(!Array.isArray(state.extras.web3.transactions))state.extras.web3.transactions=[];
+  state.extras.web3.transactions.unshift({id:uid('w3'),code:'W3-'+Date.now().toString(36).toUpperCase(),
+   type:'receive',asset,amount,from:'Demo faucet',address,
+   hash:'DEMO-0x'+Math.random().toString(16).slice(2,14),status:'completed',created_at:Date.now()});
+  return true;},t('web3Received'));
+ if(ok)$('web3ReceiveAmount').value='';}
+
+
+// ----- academy -----
+function lessonText(l,field){
+ if(lang==='my'&&l[field+'My'])return l[field+'My'];
+ return l[field]||'';}
+function lessonQuiz(l){return l.quiz||{question:l.question,questionMy:l.questionMy,
+ options:l.options,optionsMy:l.optionsMy,correctIndex:l.correctIndex};}
+function lessonDone(l){
+ const a=state.extras.academy||{};
+ if(l.completed||l.status==='completed')return true;
+ const done=a.completedLessons||a.completed||[];
+ return Array.isArray(done)&&done.some(x=>String(x)===String(l.id)||String(x)===String(l.code));}
+function renderAcademy(){
+ if(!$('academyGrid'))return;
+ const a=state.extras.academy||{};
+ const lessons=Array.isArray(a.lessons)?a.lessons:[];
+ const doneCount=lessons.filter(lessonDone).length;
+ const points=a.points!=null?a.points:lessons.filter(lessonDone).reduce((s,l)=>s+(+l.points||10),0);
+ const rewards=a.totalRewards!=null?a.totalRewards:
+  lessons.filter(lessonDone).reduce((s,l)=>s+(+l.reward||0),0);
+ $('academyStats').innerHTML=
+  '<div class="stat"><span>'+t('completedLessons')+'</span><strong>'+doneCount+' / '+lessons.length+'</strong></div>'+
+  '<div class="stat"><span>'+t('points')+'</span><strong>'+fmtNum(points,0)+'</strong></div>'+
+  '<div class="stat"><span>'+t('totalRewards')+'</span><strong>'+fmtNum(rewards,2)+' USDT</strong></div>';
+ $('academyGrid').innerHTML=lessons.length?lessons.map(l=>{
+  const q=lessonQuiz(l);
+  const options=(lang==='my'&&q.optionsMy)?q.optionsMy:(q.options||[]);
+  const done=lessonDone(l);
+  const key=esc(l.code||l.id||'');
+  return '<div class="card"><span class="tag">'+esc(lessonText(l,'level')||'DEMO')+'</span> '+
+  (done?'<span class="tag">✓ '+t('completed')+'</span>':'')+
+  '<h3>'+esc(lessonText(l,'title'))+'</h3>'+
+  '<p class="muted small">'+fmtNum(l.minutes||l.durationMinutes||5,0)+' '+t('minutes')+
+  ' · '+t('reward')+': <strong class="up">'+fmtNum(l.reward||0,2)+' USDT</strong></p>'+
+  '<p>'+esc(lessonText(l,'description'))+'</p>'+
+  '<p><strong>'+t('quiz')+':</strong> '+esc((lang==='my'&&q.questionMy)?q.questionMy:(q.question||''))+'</p>'+
+  '<div class="quiz-options" data-quiz="'+key+'">'+
+  options.map((opt,i)=>'<label class="quiz-option"><input type="radio" name="quiz-'+key+'" value="'+i+'"'+
+   (done?' disabled':'')+'> '+esc(opt)+'</label>').join('')+'</div>'+
+  '<button type="button" class="yellow-btn wide" data-quiz-submit="'+key+'"'+(done?' disabled':'')+'>'+
+  t(done?'completed':'submitAnswer')+'</button></div>';}).join('')
+  :'<p class="empty">—</p>';
+ document.querySelectorAll('[data-quiz-submit]').forEach(b=>b.onclick=()=>{
+  const key=b.dataset.quizSubmit;
+  const picked=document.querySelector('input[name="quiz-'+CSS.escape(key)+'"]:checked');
+  completeQuiz(key,picked?+picked.value:-1);});}
+async function completeQuiz(key,answerIndex){
+ const lessons=((state.extras.academy||{}).lessons)||[];
+ const l=findBy(lessons,key);if(!l)return;
+ if(lessonDone(l))return toast(t('alreadyCompleted'));
+ if(answerIndex==null||answerIndex<0)return toast(t('chooseAnswer'));
+ const q=lessonQuiz(l);
+ const options=q.options||[];
+ const answer=options[answerIndex];
+ await extrasWrite('completeQuiz',{lessonId:l.id,lessonCode:l.code,id:l.id,code:l.code,
+  answer,answerIndex,demo:true},()=>{
+  if(q.correctIndex!=null&&+q.correctIndex!==answerIndex){toast(t('quizWrong'));return false;}
+  l.completed=true;l.status='completed';
+  const a=state.extras.academy;
+  a.points=(+a.points||0)+(+l.points||10);
+  a.totalRewards=(+a.totalRewards||0)+(+l.reward||0);
+  if(!Array.isArray(a.completedLessons))a.completedLessons=[];
+  a.completedLessons.push(l.code||l.id);
+  credit('USDT',+l.reward||0);return true;},t('quizCorrect'));}
+
+// ----- vip -----
+function vipTiers(){const v=state.extras.vip||{};
+ return Array.isArray(v.tiers)&&v.tiers.length?v.tiers:seedExtras().vip.tiers;}
+function renderVip(){
+ if(!$('vipTiersBody'))return;
+ const v=state.extras.vip||{};
+ const tiers=[...vipTiers()].sort((a,b)=>(+a.volumeRequired||+a.minVolume||0)-(+b.volumeRequired||+b.minVolume||0));
+ const volume=+v.volume30d||+v.volume||0;
+ let current=tiers[0]||{};
+ tiers.forEach(tr=>{if(volume>=(+tr.volumeRequired||+tr.minVolume||0))current=tr;});
+ if(v.tier!=null){const match=tiers.find(tr=>String(tr.tier)===String(v.tier)||
+   String(tr.name)===String(v.tier));if(match&&volume===0)current=match;}
+ const idx=tiers.indexOf(current);
+ const next=tiers[idx+1]||null;
+ const curReq=+current.volumeRequired||+current.minVolume||0;
+ const nextReq=next?(+next.volumeRequired||+next.minVolume||0):curReq;
+ const pct=next&&nextReq>curReq?Math.max(0,Math.min(100,(volume-curReq)/(nextReq-curReq)*100)):100;
+ $('vipStats').innerHTML=
+  '<div class="stat"><span>'+t('currentTier')+'</span><strong>'+esc(current.name||('VIP '+(current.tier!=null?current.tier:0)))+'</strong></div>'+
+  '<div class="stat"><span>'+t('volume30d')+'</span><strong>'+fmtNum(volume,2)+' USDT</strong></div>'+
+  '<div class="stat"><span>'+t('feeDiscount')+'</span><strong>'+fmtNum(v.feeDiscount!=null?v.feeDiscount:(current.feeDiscount||current.discount||0),0)+'%</strong></div>'+
+  '<div class="stat"><span>'+t('points')+'</span><strong>'+fmtNum(v.points||0,0)+'</strong></div>';
+ $('vipProgressLabel').textContent=next?
+  t('progressToNext')+' '+esc(next.name||('VIP '+next.tier))+': '+fmtNum(volume,0)+' / '+fmtNum(nextReq,0)+' USDT':
+  t('highestTier');
+ $('vipProgressFill').style.width=pct.toFixed(1)+'%';
+ $('vipTiersBody').innerHTML=tiers.map(tr=>{
+  const isCur=tr===current;
+  const benefits=Array.isArray(tr.benefits)?tr.benefits.join(', '):String(tr.benefits||'');
+  return '<tr'+(isCur?' class="vip-current"':'')+'><td><strong>'+esc(tr.name||('VIP '+(tr.tier!=null?tr.tier:'')))+
+  '</strong>'+(isCur?' <span class="tag">'+t('currentTier')+'</span>':'')+'</td>'+
+  '<td class="num">'+fmtNum(tr.volumeRequired!=null?tr.volumeRequired:tr.minVolume,0)+'</td>'+
+  '<td class="num">'+fmtNum(tr.makerFee,3)+'%</td><td class="num">'+fmtNum(tr.takerFee,3)+'%</td>'+
+  '<td class="num">'+fmtNum(tr.feeDiscount!=null?tr.feeDiscount:tr.discount,0)+'%</td>'+
+  '<td>'+esc(benefits)+'</td></tr>';}).join('');}
+
+// ----- api keys -----
+function maskedKey(k){
+ const raw=k.key||k.apiKey||k.maskedKey||k.prefix||'';
+ const s=String(raw);
+ if(s.includes('•')||s.includes('...')||s.includes('…'))return s;
+ if(s.length<=12)return s?('••••'+s.slice(-4)):'••••';
+ return s.slice(0,8)+'••••••••'+s.slice(-4);}
+function showApiSecret(secret){
+ if(!secret)return;
+ $('apiSecretValue').textContent=secret;
+ $('apiSecretBox').classList.remove('hidden');
+ window.scrollTo({top:0,behavior:'smooth'});}
+function renderApiKeys(){
+ if(!$('apiKeysList'))return;
+ const box=state.extras.apiKeys||{};
+ const keys=Array.isArray(box)?box:(Array.isArray(box.keys)?box.keys:[]);
+ $('apiKeysList').innerHTML=keys.length?keys.map(k=>{
+  const perms=Array.isArray(k.permissions)?k.permissions.join(', '):String(k.permissions||'read');
+  const revoked=String(k.status||'active').toLowerCase()==='revoked';
+  return '<div class="mini-row"><span><strong>'+esc(k.name||'API key')+'</strong><br>'+
+   '<code class="mono">'+esc(maskedKey(k))+'</code><br><small class="muted">'+
+   t('permissions')+': '+esc(perms)+' · '+esc(statusLabel(k.status||'active'))+'</small></span>'+
+   '<span class="muted">'+t('createdAt')+': '+((k.created_at||k.createdAt)?fmtTime(k.created_at||k.createdAt):'—')+
+   '<br>'+t('lastUsed')+': '+((k.lastUsed||k.last_used)?fmtTime(k.lastUsed||k.last_used):t('neverUsed'))+'</span>'+
+   (revoked?'':'<button type="button" class="ghost-btn small-btn" data-revoke-key="'+
+    esc(k.code||k.id)+'">'+t('revoke')+'</button>')+'</div>';}).join('')
+  :'<p class="muted small">'+t('noApiKeys')+'</p>';
+ document.querySelectorAll('[data-revoke-key]').forEach(b=>b.onclick=()=>revokeApiKey(b.dataset.revokeKey));}
+function randomDemoToken(prefix){
+ let s='';const chars='ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnpqrstuvwxyz23456789';
+ for(let i=0;i<28;i++)s+=chars[Math.floor(Math.random()*chars.length)];
+ return prefix+s;}
+async function createApiKey(){
+ const name=$('apiKeyName').value.trim();if(!name)return toast(t('keyName'));
+ const permissions=[];
+ if($('apiPermRead').checked)permissions.push('read');
+ if($('apiPermTrade').checked)permissions.push('trade');
+ if(!permissions.length)permissions.push('read');
+ state.lastApiSecret='';
+ let localSecret='';
+ const ok=await extrasWrite('createApiKey',{name,permissions,demo:true},()=>{
+  const key=randomDemoToken('lbx_demo_');
+  localSecret=randomDemoToken('lbx_secret_demo_');
+  if(!state.extras.apiKeys||Array.isArray(state.extras.apiKeys))state.extras.apiKeys={keys:[]};
+  if(!Array.isArray(state.extras.apiKeys.keys))state.extras.apiKeys.keys=[];
+  state.extras.apiKeys.keys.unshift({id:uid('key'),code:'KEY-'+Date.now().toString(36).toUpperCase(),
+   name,key,permissions,status:'active',created_at:Date.now(),lastUsed:null});
+  return true;},t('apiKeyCreated'));
+ if(ok){$('apiKeyName').value='';
+  showApiSecret(state.lastApiSecret||localSecret);
+  state.lastApiSecret='';}}
+async function revokeApiKey(key){
+ const box=state.extras.apiKeys||{};
+ const keys=Array.isArray(box)?box:(box.keys||[]);
+ const k=findBy(keys,key);if(!k)return;
+ await extrasWrite('revokeApiKey',{id:k.id,code:k.code,demo:true},()=>{
+  k.status='revoked';return true;},t('apiKeyRevoked'));}
+
+// ----- sub-accounts -----
+function subAccountsList(){const s=state.extras.subAccounts||{};
+ return Array.isArray(s)?s:(Array.isArray(s.accounts)?s.accounts:[]);}
+function subBalance(acc,asset){
+ if(acc.balances&&acc.balances[asset]!=null)return +acc.balances[asset]||0;
+ if(asset==='USDT')return +acc.balanceUsdt||+acc.balance||0;
+ return 0;}
+function setSubBalance(acc,asset,value){
+ if(!acc.balances||typeof acc.balances!=='object')acc.balances={};
+ acc.balances[asset]=value;
+ if(asset==='USDT')acc.balanceUsdt=value;}
+function renderSubAccounts(){
+ if(!$('subAccountsList'))return;
+ const accounts=subAccountsList();
+ const totalUsdt=accounts.reduce((a,acc)=>a+subBalance(acc,'USDT'),0);
+ $('subStats').innerHTML=
+  '<div class="stat"><span>'+t('subAccounts')+'</span><strong>'+accounts.length+'</strong></div>'+
+  '<div class="stat"><span>'+t('balance')+' (USDT)</span><strong>'+fmtNum(totalUsdt,2)+' USDT</strong></div>'+
+  '<div class="stat"><span>'+t('mainAccount')+'</span><strong>'+fmtNum(state.wallet.USDT||0,2)+' USDT</strong></div>';
+ const options='<option value="main">'+t('mainAccount')+'</option>'+
+  accounts.map(acc=>'<option value="'+esc(acc.code||acc.id)+'">'+esc(acc.name||acc.code||acc.id)+'</option>').join('');
+ for(const id of['subFrom','subTo']){const el=$(id);const cur=el.value;
+  el.innerHTML=options;
+  if([...el.options].some(o=>o.value===cur))el.value=cur;
+  else el.value=id==='subTo'&&accounts.length?String(accounts[0].code||accounts[0].id):'main';}
+ $('subAccountsList').innerHTML=accounts.length?accounts.map(acc=>{
+  const bals=acc.balances&&typeof acc.balances==='object'?
+   Object.entries(acc.balances).filter(([,v])=>+v>0)
+    .map(([a,v])=>fmtQty(v)+' '+esc(a)).join(' · '):'';
+  return '<div class="mini-row"><span><strong>'+esc(acc.name||'Sub-account')+'</strong>'+
+   (acc.email?'<br><small class="muted">'+esc(acc.email)+'</small>':'')+
+   '<br><small class="muted">'+esc(acc.code||acc.id||'')+' · '+esc(statusLabel(acc.status||'active'))+'</small></span>'+
+   '<span><strong>'+fmtNum(subBalance(acc,'USDT'),2)+' USDT</strong>'+
+   (bals?'<br><small class="muted">'+bals+'</small>':'')+'</span></div>';}).join('')
+  :'<p class="muted small">'+t('noSubAccounts')+'</p>';}
+async function createSubAccount(){
+ const name=$('subName').value.trim();if(!name)return toast(t('subName'));
+ const email=$('subEmail').value.trim();
+ const ok=await extrasWrite('createSubAccount',{name,email,demo:true},()=>{
+  if(!state.extras.subAccounts||Array.isArray(state.extras.subAccounts))
+   state.extras.subAccounts={accounts:[]};
+  if(!Array.isArray(state.extras.subAccounts.accounts))state.extras.subAccounts.accounts=[];
+  state.extras.subAccounts.accounts.unshift({id:uid('sub'),
+   code:'SUB-'+Date.now().toString(36).toUpperCase(),name,email,
+   balances:{USDT:0},balanceUsdt:0,status:'active',created_at:Date.now()});return true;},
+  t('subCreated'));
+ if(ok){$('subName').value='';$('subEmail').value='';}}
+async function transferSubAccount(){
+ const from=$('subFrom').value,to=$('subTo').value;
+ const asset=$('subTransferAsset').value||'USDT';
+ const amount=parseFloat($('subTransferAmount').value);
+ if(from===to)return toast(t('sameAccount'));
+ if(!amount||amount<=0)return toast(t('enterAmount'));
+ const accounts=subAccountsList();
+ const fromAcc=from==='main'?null:findBy(accounts,from);
+ const toAcc=to==='main'?null:findBy(accounts,to);
+ if(from!=='main'&&!fromAcc)return;
+ if(to!=='main'&&!toAcc)return;
+ const fromBal=from==='main'?(state.wallet[asset]||0):subBalance(fromAcc,asset);
+ if(amount>fromBal+1e-12)return toast(t('insufficient')+' ('+asset+')');
+ const ok=await extrasWrite('transferSubAccount',{fromAccountId:from,from,toAccountId:to,to,
+  subAccountId:to==='main'?from:to,asset,amount,demo:true},()=>{
+  if(from==='main'){if(!debit(asset,amount))return false;}
+  else setSubBalance(fromAcc,asset,subBalance(fromAcc,asset)-amount);
+  if(to==='main')credit(asset,amount);
+  else setSubBalance(toAcc,asset,subBalance(toAcc,asset)+amount);
+  return true;},t('transferDone'));
+ if(ok)$('subTransferAmount').value='';}
+
+// ----- tax -----
+function taxRecords(){
+ const tx=state.extras.tax||{};
+ let rows=Array.isArray(tx)?tx:(tx.records||tx.trades||tx.events||tx.rows||[]);
+ if(!Array.isArray(rows))rows=[];
+ if(rows.length)return rows;
+ return (state.orders||[]).filter(o=>o.status==='FILLED').map(o=>({
+  time:o.time,symbol:o.symbol,side:o.side,amount:o.amount,price:o.price,
+  proceeds:o.side==='sell'?o.total:0,costBasis:o.side==='buy'?o.total:0,
+  gain:0,fee:o.total*0.001}));}
+function taxRowValues(r){
+ const side=String(r.side||r.type||'').toLowerCase();
+ const amount=+r.amount||+r.quantity||0;
+ const price=+r.price||0;
+ const total=+r.total||amount*price;
+ const proceeds=r.proceeds!=null?+r.proceeds:(side==='sell'?total:0);
+ const costBasis=r.costBasis!=null?+r.costBasis:(r.cost!=null?+r.cost:(side==='buy'?total:0));
+ const fee=r.fee!=null?+r.fee:(r.feeUsdt!=null?+r.feeUsdt:0);
+ const gain=r.gain!=null?+r.gain:(r.pnl!=null?+r.pnl:(side==='sell'?proceeds-costBasis-fee:0));
+ return{side,amount,price,proceeds,costBasis,fee,gain};}
+function renderTax(){
+ if(!$('taxBody'))return;
+ const tx=state.extras.tax||{};
+ const summary=(tx&&tx.summary)||{};
+ const rows=taxRecords();
+ const computed=rows.reduce((a,r)=>{const v=taxRowValues(r);
+  a.proceeds+=v.proceeds;a.cost+=v.costBasis;a.gain+=v.gain;a.fees+=v.fee;return a;},
+  {proceeds:0,cost:0,gain:0,fees:0});
+ const proceeds=summary.totalProceeds!=null?+summary.totalProceeds:computed.proceeds;
+ const cost=summary.totalCost!=null?+summary.totalCost:(summary.totalCostBasis!=null?+summary.totalCostBasis:computed.cost);
+ const gain=summary.realizedGain!=null?+summary.realizedGain:(summary.totalGain!=null?+summary.totalGain:computed.gain);
+ const fees=summary.totalFees!=null?+summary.totalFees:computed.fees;
+ const year=summary.taxYear||summary.year||tx.year||tx.taxYear||new Date().getFullYear();
+ $('taxStats').innerHTML=
+  '<div class="stat"><span>'+t('taxYear')+'</span><strong>'+esc(year)+' (DEMO)</strong></div>'+
+  '<div class="stat"><span>'+t('totalProceeds')+'</span><strong>'+fmtNum(proceeds,2)+' USDT</strong></div>'+
+  '<div class="stat"><span>'+t('totalCost')+'</span><strong>'+fmtNum(cost,2)+' USDT</strong></div>'+
+  '<div class="stat"><span>'+t('realizedGain')+'</span><strong class="'+(gain>=0?'up':'down')+'">'+signed(gain)+' USDT</strong></div>'+
+  '<div class="stat"><span>'+t('totalFees')+'</span><strong>'+fmtNum(fees,2)+' USDT</strong></div>'+
+  '<div class="stat"><span>'+t('taxRecords')+'</span><strong>'+rows.length+'</strong></div>';
+ $('taxBody').innerHTML=rows.map(r=>{
+  const v=taxRowValues(r);const when=r.time||r.date||r.created_at;
+  return '<tr><td>'+(when?fmtTime(+when<1e12&&+when>1e9?+when*1000:when):'—')+'</td>'+
+  '<td><strong>'+esc(r.symbol||r.asset||'')+'</strong></td>'+
+  '<td class="'+(v.side==='sell'?'down':'up')+'"><strong>'+esc(v.side.toUpperCase())+'</strong></td>'+
+  '<td class="num">'+fmtQty(v.amount)+'</td><td class="num">'+fmtPrice(v.price)+'</td>'+
+  '<td class="num">'+fmtNum(v.proceeds,2)+'</td><td class="num">'+fmtNum(v.costBasis,2)+'</td>'+
+  '<td class="num '+(v.gain>=0?'up':'down')+'">'+signed(v.gain)+'</td>'+
+  '<td class="num">'+fmtNum(v.fee,2)+'</td></tr>';}).join('');
+ $('taxEmpty').classList.toggle('hidden',rows.length>0);}
+function buildTaxCsv(){
+ const rows=[['date','symbol','side','amount','price','proceeds_usdt','cost_basis_usdt','gain_loss_usdt','fee_usdt','demo']];
+ taxRecords().forEach(r=>{const v=taxRowValues(r);
+  const when=r.time||r.date||r.created_at;
+  rows.push([when?new Date(+when<1e12&&+when>1e9?+when*1000:when).toISOString():'',
+   r.symbol||r.asset||'',v.side,v.amount,v.price,v.proceeds.toFixed(2),
+   v.costBasis.toFixed(2),v.gain.toFixed(2),v.fee.toFixed(2),'DEMO']);});
+ return rows.map(r=>r.map(c=>'"'+String(c).replace(/"/g,'""')+'"').join(',')).join('\n');}
+async function downloadTaxCsv(){
+ let csv='';
+ try{const d=await api('taxReport');
+  if(d&&typeof d.csv==='string'&&d.csv.trim())csv=d.csv;
+  else if(d&&typeof d.raw==='string'&&d.raw.includes(',')&&d.raw.includes('\n'))csv=d.raw;
+  else if(d&&d.tax){state.extras.tax=d.tax;renderTax();}}
+ catch(e){/* generate client-side below */}
+ if(!csv)csv=buildTaxCsv();
+ const blob=new Blob([csv],{type:'text/csv'});
+ const a=document.createElement('a');a.href=URL.createObjectURL(blob);
+ a.download='linn-binance-demo-tax-report.csv';a.click();
+ setTimeout(()=>URL.revokeObjectURL(a.href),1000);
+ toast(t('downloadCsv'));}
+
+// ----- new extras events -----
+function bindNewExtras(){
+ const on=(id,ev,fn)=>{const el=$(id);if(el)el[ev]=fn;};
+ on('optCallTab','onclick',()=>{state.optType='call';renderOptions();});
+ on('optPutTab','onclick',()=>{state.optType='put';renderOptions();});
+ on('optSymbol','onchange',()=>{const s=optSpot($('optSymbol').value);
+  $('optStrike').value=String(+s.toPrecision(6)||'');$('optPremium').value='';renderOptions();});
+ on('optExpiry','onchange',()=>{$('optPremium').value='';renderOptions();});
+ ['optStrike','optPremium','optQty'].forEach(id=>on(id,'oninput',updateOptionsPreview));
+ on('optBuyBtn','onclick',buyOption);
+ on('marginLongTab','onclick',()=>{state.marginSide='long';renderMargin();});
+ on('marginShortTab','onclick',()=>{state.marginSide='short';renderMargin();});
+ on('marginLeverage','oninput',updateMarginPreview);
+ on('marginAmount','oninput',updateMarginPreview);
+ on('marginSymbol','onchange',updateMarginPreview);
+ on('marginOpenBtn','onclick',openMargin);
+ on('loanForm','onsubmit',e=>{e.preventDefault();borrowLoan();});
+ ['loanCollateralAsset','loanBorrowAsset'].forEach(id=>on(id,'onchange',updateLoanPreview));
+ ['loanCollateralAmount','loanBorrowAmount'].forEach(id=>on(id,'oninput',updateLoanPreview));
+ on('payForm','onsubmit',e=>{e.preventDefault();payMerchant();});
+ on('payAsset','onchange',renderPay);
+ on('payFreezeBtn','onclick',()=>updateCard(!cardFrozen(payCard())));
+ on('paySaveCardBtn','onclick',()=>updateCard(cardFrozen(payCard())));
+ on('web3SendForm','onsubmit',e=>{e.preventDefault();web3Send();});
+ on('web3ReceiveForm','onsubmit',e=>{e.preventDefault();web3Receive();});
+ on('web3Asset','onchange',renderWeb3);
+ on('apiKeyForm','onsubmit',e=>{e.preventDefault();createApiKey();});
+ on('apiSecretCopy','onclick',()=>copyText($('apiSecretValue').textContent));
+ on('apiSecretDismiss','onclick',()=>{$('apiSecretBox').classList.add('hidden');
+  $('apiSecretValue').textContent='—';});
+ on('subCreateForm','onsubmit',e=>{e.preventDefault();createSubAccount();});
+ on('subTransferForm','onsubmit',e=>{e.preventDefault();transferSubAccount();});
+ on('taxDownloadBtn','onclick',downloadTaxCsv);}
+
 // ----- extras events -----
 function bindExtras(){
  $('futLongTab').onclick=()=>{state.futSide='long';renderFutures();};
@@ -1280,11 +2140,12 @@ function bindExtras(){
  $('inviteForm').onsubmit=e=>{e.preventDefault();inviteReferral();};
  $('refCodeForm').onsubmit=e=>{e.preventDefault();setReferralCode();};
  $('refCopyCode').onclick=()=>copyText($('refCode').textContent);
- $('refCopyLink').onclick=()=>copyText($('refLink').textContent);}
+ $('refCopyLink').onclick=()=>copyText($('refLink').textContent);
+ bindNewExtras();}
 
 
 // ---------- admin ----------
-const SECTION_KEYS=['hero','markets','trade','portfolio','history','watchlist','alerts','news','futures','earn','p2p','convert','nft','launchpad','copy','bots','referral'];
+const SECTION_KEYS=['hero','markets','trade','portfolio','history','watchlist','alerts','news','futures','earn','p2p','convert','nft','launchpad','copy','bots','referral','options','margin','loans','pay','web3','academy','vip','apikeys','subaccounts','tax'];
 function fillAdminForm(){const s=state.site;
  $('admSiteName').value=s.siteName;$('admLogoText').value=s.logoText;
  $('admHeroTitle').value=s.heroTitle;$('admHeroSubtitle').value=s.heroSubtitle;
@@ -1305,7 +2166,8 @@ async function adminLogin(pw){state.adminPw=pw;sessionStorage.setItem('lbx_admin
  renderApiLog();}
 async function saveSiteFromForm(){const sections={hero:true,markets:true,trade:true,portfolio:true,
   history:true,watchlist:true,alerts:true,news:true,futures:true,earn:true,p2p:true,convert:true,
-  nft:true,launchpad:true,copy:true,bots:true,referral:true,...state.site.sections};
+  nft:true,launchpad:true,copy:true,bots:true,referral:true,options:true,margin:true,loans:true,
+  pay:true,web3:true,academy:true,vip:true,apikeys:true,subaccounts:true,tax:true,...state.site.sections};
  document.querySelectorAll('[data-section]').forEach(c=>{sections[c.dataset.section]=c.checked;});
  const site=mergeSite({...state.site,siteName:$('admSiteName').value.trim()||DEFAULT_SITE.siteName,
   logoText:$('admLogoText').value.trim(),heroTitle:$('admHeroTitle').value.trim(),
@@ -1419,6 +2281,8 @@ function tick(){if(state.marketsLive)return;
  if(state.view==='trade'){renderTradeHead();drawChart();
   if(Math.random()>0.5){state.book=genBook(m);renderBook();}}
  if(state.view==='futures'){renderFuturesPositions();updateFuturesPreview();}
+ if(state.view==='options')renderOptions();
+ if(state.view==='margin')renderMargin();
  checkAlerts();checkLimitOrders();
  $('statBalance').textContent=fmtNum(walletValue(),2)+' USDT';}
 

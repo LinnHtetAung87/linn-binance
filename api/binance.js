@@ -1,15 +1,22 @@
 'use strict';
 /* Linn Binance (DEMO) API — fictional exchange, simulated orders, no real trading.
    GET  /api/binance?action=status|site|bootstrap|markets|orderbook|klines|recentTrades|orders|trades|wallet|transactions|watchlist|alerts|news|
-                       extras|futures|earn|p2p|convertQuote|convertHistory|nfts|launchpad|copyTrading|bots|referral|fearGreed
+                       extras|futures|earn|p2p|convertQuote|convertHistory|nfts|launchpad|copyTrading|bots|referral|fearGreed|
+                       options|margin|loans|pay|web3|academy|vip|apiKeys|subAccounts|taxReport
    POST /api/binance  {action: createOrder|cancelOrder|updateOrder|deleteOrder|deposit|withdraw|
                        addWatchlist|removeWatchlist|toggleWatchlist|createAlert|updateAlert|deleteAlert|
                        updateSite|adminCheck|apiLogs|resetSeed|
                        openPosition|closePosition|stake|unstake|claimEarn|createP2POffer|placeP2POrder|
                        completeP2POrder|cancelP2POrder|convert|buyNft|sellNft|mintNft|subscribeLaunchpad|
-                       followTrader|unfollowTrader|createBot|stopBot|inviteReferral|setReferralCode, ...}
-   Market data: Binance public API primary (read-only) -> CoinGecko -> seed.
-   Futures/earn/P2P/convert/NFT/launchpad/copy/bots/referral are all DEMO/simulated.
+                       followTrader|unfollowTrader|createBot|stopBot|inviteReferral|setReferralCode|
+                       buyOption|settleOption|openMargin|closeMargin|borrowLoan|repayLoan|payMerchant|
+                       updateCard|web3Send|web3Receive|completeQuiz|createApiKey|revokeApiKey|
+                       createSubAccount|transferSubAccount, ...}
+   Market data: Binance public data mirror data-api.binance.vision primary
+   (Singapore route, public data only, read-only) -> api.binance.com ->
+   CoinGecko -> seed. No VPN/proxy evasion, no keys/orders.
+   Futures/earn/P2P/convert/NFT/launchpad/copy/bots/referral/options/margin/
+   loans/pay/web3/academy/VIP/API keys/sub-accounts/tax are all DEMO/simulated.
    All writes require the admin password (x-admin-password header or adminPassword
    body field) and fail closed when ADMIN_PASSWORD is not set. */
 const B = require('./_binance');
@@ -28,7 +35,10 @@ const WRITE_ACTIONS = new Set([
   'createP2POffer', 'placeP2POrder', 'completeP2POrder', 'cancelP2POrder',
   'convert', 'buyNft', 'sellNft', 'mintNft', 'subscribeLaunchpad',
   'followTrader', 'unfollowTrader', 'createBot', 'stopBot',
-  'inviteReferral', 'setReferralCode'
+  'inviteReferral', 'setReferralCode',
+  'buyOption', 'settleOption', 'openMargin', 'closeMargin', 'borrowLoan', 'repayLoan',
+  'payMerchant', 'updateCard', 'web3Send', 'web3Receive', 'completeQuiz',
+  'createApiKey', 'revokeApiKey', 'createSubAccount', 'transferSubAccount'
 ]);
 module.exports = async (req, res) => {
   const url = new URL(req.url, 'http://x');
@@ -276,6 +286,149 @@ module.exports = async (req, res) => {
         const r = await B.getReferral(db);
         out = { ok: true, demo: true, disclaimer: B.DISCLAIMER, referral: r.referral,
           code: r.referral.code, link: r.referral.link, stats: r.referral.stats, referrals: r.referral.referrals };
+        break;
+      }
+      case 'options': {
+        const data = await marketsData();
+        const r = await B.listOptions(db, data.markets);
+        out = { ok: true, demo: true, disclaimer: B.DISCLAIMER,
+          options: { positions: r.positions, stats: r.stats }, positions: r.positions, stats: r.stats, note: r.note };
+        break;
+      }
+      case 'margin': {
+        const data = await marketsData();
+        const r = await B.listMargin(db, data.markets);
+        out = { ok: true, demo: true, disclaimer: B.DISCLAIMER,
+          margin: { positions: r.positions, stats: r.stats, interestRateDaily: r.interestRateDaily },
+          positions: r.positions, stats: r.stats, interestRateDaily: r.interestRateDaily, note: r.note };
+        break;
+      }
+      case 'loans': {
+        const data = await marketsData();
+        const r = await B.listLoans(db, data.markets);
+        out = { ok: true, demo: true, disclaimer: B.DISCLAIMER,
+          loans: { loans: r.loans, products: r.products, stats: r.stats },
+          loanList: r.loans, products: r.products, stats: r.stats, note: r.note };
+        break;
+      }
+      case 'pay': {
+        const r = await B.listPay(db);
+        out = { ok: true, demo: true, disclaimer: B.DISCLAIMER,
+          pay: { card: r.card, transactions: r.transactions, merchants: r.merchants, stats: r.stats },
+          card: r.card, transactions: r.transactions, merchants: r.merchants, stats: r.stats, note: r.note };
+        break;
+      }
+      case 'web3': {
+        const data = await marketsData();
+        const r = await B.listWeb3(db, data.markets);
+        out = { ok: true, demo: true, disclaimer: B.DISCLAIMER,
+          web3: { wallets: r.wallets, transactions: r.transactions, dapps: r.dapps, totalBalanceUsd: r.totalBalanceUsd },
+          wallets: r.wallets, transactions: r.transactions, dapps: r.dapps, totalBalanceUsd: r.totalBalanceUsd, note: r.note };
+        break;
+      }
+      case 'academy': {
+        const r = await B.listAcademy(db);
+        out = { ok: true, demo: true, disclaimer: B.DISCLAIMER,
+          academy: { lessons: r.lessons, progress: r.progress, stats: r.stats },
+          lessons: r.lessons, progress: r.progress, stats: r.stats, note: r.note };
+        break;
+      }
+      case 'vip': {
+        const r = await B.getVip(db);
+        out = { ok: true, demo: true, disclaimer: B.DISCLAIMER, vip: r,
+          currentTier: r.currentTier, nextTier: r.nextTier, tiers: r.tiers,
+          totalVolumeUsd: r.totalVolumeUsd, volumeBreakdown: r.volumeBreakdown,
+          progressPercent: r.progressPercent, volumeToNextTierUsd: r.volumeToNextTierUsd, note: r.note };
+        break;
+      }
+      case 'apiKeys': {
+        const r = await B.listApiKeys(db);
+        out = { ok: true, demo: true, disclaimer: B.DISCLAIMER,
+          apiKeys: { keys: r.keys, stats: r.stats }, keys: r.keys, stats: r.stats, note: r.note };
+        break;
+      }
+      case 'subAccounts': {
+        const data = await marketsData();
+        const r = await B.listSubAccounts(db, data.markets);
+        out = { ok: true, demo: true, disclaimer: B.DISCLAIMER,
+          subAccounts: { accounts: r.accounts, stats: r.stats },
+          accounts: r.accounts, stats: r.stats, note: r.note };
+        break;
+      }
+      case 'taxReport':
+      case 'tax': {
+        const data = await marketsData();
+        const r = await B.getTaxReport(db, data.markets, input);
+        const tax = { summary: r.summary, byAsset: r.byAsset, rows: r.rows, csv: r.csv };
+        out = { ok: true, demo: true, disclaimer: B.DISCLAIMER, tax, report: tax,
+          summary: r.summary, byAsset: r.byAsset, rows: r.rows, csv: r.csv, note: r.note };
+        break;
+      }
+      case 'buyOption': {
+        const data = await marketsData();
+        out = await extrasWrite(await B.buyOption(db, input, data.markets));
+        break;
+      }
+      case 'settleOption': {
+        const data = await marketsData();
+        out = await extrasWrite(await B.settleOption(db, input.id != null ? input.id : input.code, data.markets));
+        break;
+      }
+      case 'openMargin': {
+        const data = await marketsData();
+        out = await extrasWrite(await B.openMargin(db, input, data.markets));
+        break;
+      }
+      case 'closeMargin': {
+        const data = await marketsData();
+        out = await extrasWrite(await B.closeMargin(db, input.id != null ? input.id : input.code, data.markets));
+        break;
+      }
+      case 'borrowLoan': {
+        const data = await marketsData();
+        out = await extrasWrite(await B.borrowLoan(db, input, data.markets));
+        break;
+      }
+      case 'repayLoan': {
+        const data = await marketsData();
+        out = await extrasWrite(await B.repayLoan(db, input, data.markets));
+        break;
+      }
+      case 'payMerchant': {
+        const data = await marketsData();
+        out = await extrasWrite(await B.payMerchant(db, input, data.markets));
+        break;
+      }
+      case 'updateCard':
+        out = await extrasWrite(await B.updateCard(db, input));
+        break;
+      case 'web3Send': {
+        const data = await marketsData();
+        out = await extrasWrite(await B.web3Send(db, input, data.markets));
+        break;
+      }
+      case 'web3Receive': {
+        const data = await marketsData();
+        out = await extrasWrite(await B.web3Receive(db, input, data.markets));
+        break;
+      }
+      case 'completeQuiz':
+        out = await extrasWrite(await B.completeQuiz(db, input));
+        break;
+      case 'createApiKey':
+        out = await extrasWrite(await B.createApiKey(db, input));
+        break;
+      case 'revokeApiKey':
+        out = await extrasWrite(await B.revokeApiKey(db, input.id != null ? input.id : input.code));
+        break;
+      case 'createSubAccount': {
+        const data = await marketsData();
+        out = await extrasWrite(await B.createSubAccount(db, input, data.markets));
+        break;
+      }
+      case 'transferSubAccount': {
+        const data = await marketsData();
+        out = await extrasWrite(await B.transferSubAccount(db, input, data.markets));
         break;
       }
       case 'openPosition': {

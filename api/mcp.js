@@ -40,11 +40,39 @@ const TOOLS = [
   { name: 'create_bot', description: '(admin) Create a DEMO grid or DCA trading bot (type, symbol, investment USDT locked, optional params); no real orders placed', inputSchema: { type: 'object', properties: { type: { type: 'string', enum: ['grid', 'dca'] }, symbol: { type: 'string' }, investment: { type: 'number' }, params: { type: 'object' } }, required: ['type', 'symbol', 'investment'] } },
   { name: 'stop_bot', description: '(admin) Stop a running DEMO bot by id or code; investment + simulated profit returned to demo wallet', inputSchema: { type: 'object', properties: { id: { type: 'number' }, code: { type: 'string' } } } },
   { name: 'get_referral', description: 'DEMO referral profile: code, link, stats (total referrals, bonus USDT, commission rate) and referral entries', inputSchema: { type: 'object', properties: {} } },
-  { name: 'get_fear_greed', description: 'Crypto Fear & Greed Index from alternative.me (live, cached 1h); null with note if unreachable, never fabricated', inputSchema: { type: 'object', properties: {} } }
+  { name: 'get_fear_greed', description: 'Crypto Fear & Greed Index from alternative.me (live, cached 1h); null with note if unreachable, never fabricated', inputSchema: { type: 'object', properties: {} } },
+  { name: 'get_options', description: 'DEMO options positions (call/put, strike, expiry, premium, payoff if settled now, unrealized PnL) and stats; expired options auto-settle at spot', inputSchema: { type: 'object', properties: {} } },
+  { name: 'buy_option', description: '(admin) Buy a DEMO call/put option: symbol, optionType, strike (default spot), quantity of underlying, expiryDays or expiresAt; premium debited from demo USDT', inputSchema: { type: 'object', properties: { symbol: { type: 'string' }, optionType: { type: 'string', enum: ['call', 'put'] }, strike: { type: 'number' }, quantity: { type: 'number' }, expiryDays: { type: 'number' }, expiresAt: { type: 'string' } }, required: ['symbol', 'optionType', 'quantity'] } },
+  { name: 'settle_option', description: '(admin) Settle/exercise an open DEMO option by id or code at current spot; payoff credited to demo USDT', inputSchema: { type: 'object', properties: { id: { type: 'number' }, code: { type: 'string' } } } },
+  { name: 'get_margin', description: 'DEMO margin positions (long/short, leverage, collateral, borrowed asset/amount, interest accrued, equity, margin level) and stats', inputSchema: { type: 'object', properties: {} } },
+  { name: 'open_margin_position', description: '(admin) Open a DEMO margin position: symbol, side long/short, collateral USDT locked, leverage 1-10; borrowed funds fictional, interest 0.05%/day', inputSchema: { type: 'object', properties: { symbol: { type: 'string' }, side: { type: 'string', enum: ['long', 'short'] }, collateral: { type: 'number' }, leverage: { type: 'number' } }, required: ['symbol', 'side', 'collateral'] } },
+  { name: 'close_margin_position', description: '(admin) Close an open DEMO margin position by id or code; borrowed funds + interest repaid (simulated), equity returned', inputSchema: { type: 'object', properties: { id: { type: 'number' }, code: { type: 'string' } } } },
+  { name: 'get_loans', description: 'DEMO crypto loans (borrow/collateral assets, outstanding, accrued interest, LTV, health factor), loan products (APR, max/liquidation LTV) and stats', inputSchema: { type: 'object', properties: {} } },
+  { name: 'borrow_loan', description: '(admin) Borrow demo funds against locked collateral: borrowAsset, borrowAmount, collateralAsset, collateralAmount; LTV must be within product maximum', inputSchema: { type: 'object', properties: { borrowAsset: { type: 'string' }, borrowAmount: { type: 'number' }, collateralAsset: { type: 'string' }, collateralAmount: { type: 'number' } }, required: ['borrowAmount', 'collateralAmount'] } },
+  { name: 'repay_loan', description: '(admin) Repay a DEMO loan by id or code, optional amount (default full principal + interest); full repayment unlocks collateral', inputSchema: { type: 'object', properties: { id: { type: 'number' }, code: { type: 'string' }, amount: { type: 'number' } } } },
+  { name: 'get_pay', description: 'DEMO Binance Pay/Card: fictional card (last4, status, daily/monthly limits, spent today/month), pay/card transactions and demo merchants', inputSchema: { type: 'object', properties: {} } },
+  { name: 'pay_merchant', description: '(admin) Pay a demo merchant from demo wallet: merchant, amount, asset (default USDT), method pay or card (card checks frozen status and limits)', inputSchema: { type: 'object', properties: { merchant: { type: 'string' }, amount: { type: 'number' }, asset: { type: 'string' }, method: { type: 'string', enum: ['pay', 'card'] } }, required: ['amount'] } },
+  { name: 'update_card', description: '(admin) Freeze/unfreeze the DEMO card and/or set dailyLimit/monthlyLimit (USDT)', inputSchema: { type: 'object', properties: { action: { type: 'string', enum: ['freeze', 'unfreeze'] }, status: { type: 'string', enum: ['active', 'frozen'] }, frozen: { type: 'boolean' }, dailyLimit: { type: 'number' }, monthlyLimit: { type: 'number' } } } },
+  { name: 'get_web3', description: 'DEMO Web3 wallet: per-network fictional addresses/balances (USD valued), simulated send/receive transactions and demo dApps list', inputSchema: { type: 'object', properties: {} } },
+  { name: 'web3_send', description: '(admin) Simulated DEMO Web3 send: network or asset, amount, toAddress (fictional); debits the demo Web3 balance only', inputSchema: { type: 'object', properties: { network: { type: 'string' }, asset: { type: 'string' }, amount: { type: 'number' }, toAddress: { type: 'string' } }, required: ['amount', 'toAddress'] } },
+  { name: 'web3_receive', description: '(admin) Simulated DEMO Web3 receive/faucet: network or asset, amount, optional fromAddress; credits the demo Web3 balance only', inputSchema: { type: 'object', properties: { network: { type: 'string' }, asset: { type: 'string' }, amount: { type: 'number' }, fromAddress: { type: 'string' } }, required: ['amount'] } },
+  { name: 'get_academy', description: 'DEMO Academy Learn & Earn lessons with quiz questions (answers not exposed), completion/reward state, progress and stats', inputSchema: { type: 'object', properties: {} } },
+  { name: 'complete_quiz', description: '(admin) Submit Academy quiz answers (option index per question) for lessonId/lessonCode; passing (>=2/3) credits the demo reward once per lesson', inputSchema: { type: 'object', properties: { lessonId: { type: 'number' }, lessonCode: { type: 'string' }, answers: { type: 'array', items: { type: 'number' } } }, required: ['answers'] } },
+  { name: 'get_vip', description: 'DEMO VIP tier computed from demo trading volume: current/next tier, tier table with fee rates, volume breakdown and progress to next tier', inputSchema: { type: 'object', properties: {} } },
+  { name: 'get_api_keys', description: 'DEMO API keys list (masked secrets only, permissions, status) and stats; fictional keys cannot access any real account', inputSchema: { type: 'object', properties: {} } },
+  { name: 'create_api_key', description: '(admin) Create a DEMO API key: name, permissions subset of read/trade/withdraw; secret shown once in this response, masked thereafter', inputSchema: { type: 'object', properties: { name: { type: 'string' }, permissions: { type: 'array', items: { type: 'string' } } } } },
+  { name: 'revoke_api_key', description: '(admin) Revoke a DEMO API key by id or code', inputSchema: { type: 'object', properties: { id: { type: 'number' }, code: { type: 'string' } } } },
+  { name: 'get_sub_accounts', description: 'DEMO sub-accounts with per-asset balances and USD totals, plus stats', inputSchema: { type: 'object', properties: {} } },
+  { name: 'create_sub_account', description: '(admin) Create a DEMO sub-account: name, optional fictional email; starts with zero balance', inputSchema: { type: 'object', properties: { name: { type: 'string' }, email: { type: 'string' } }, required: ['name'] } },
+  { name: 'transfer_sub_account', description: '(admin) Transfer demo funds main wallet <-> sub-account: subAccountId or subAccountCode, direction main_to_sub/sub_to_main, asset, amount', inputSchema: { type: 'object', properties: { subAccountId: { type: 'number' }, subAccountCode: { type: 'string' }, direction: { type: 'string', enum: ['main_to_sub', 'sub_to_main'] }, asset: { type: 'string' }, amount: { type: 'number' } }, required: ['amount'] } },
+  { name: 'get_tax_report', description: 'DEMO tax report: realized PnL summary (FIFO spot sells + closed futures/margin/options + demo income), by-asset totals, event rows and CSV string; optional year filter. Not tax advice.', inputSchema: { type: 'object', properties: { year: { type: 'number' } } } }
 ];
 const ADMIN_TOOLS = new Set(['create_order', 'cancel_order', 'deposit_demo', 'withdraw_demo', 'update_site_content',
   'open_futures_position', 'close_futures_position', 'stake_earn', 'unstake_earn', 'place_p2p_order',
-  'convert', 'buy_nft', 'subscribe_launchpad', 'follow_trader', 'create_bot', 'stop_bot']);
+  'convert', 'buy_nft', 'subscribe_launchpad', 'follow_trader', 'create_bot', 'stop_bot',
+  'buy_option', 'settle_option', 'open_margin_position', 'close_margin_position',
+  'borrow_loan', 'repay_loan', 'pay_merchant', 'update_card', 'web3_send', 'web3_receive',
+  'complete_quiz', 'create_api_key', 'revoke_api_key', 'create_sub_account', 'transfer_sub_account']);
 function send(res, obj) { res.statusCode = 200; res.setHeader('Content-Type', 'application/json'); res.end(JSON.stringify(obj)); }
 function rpcError(id, code, message) { return { jsonrpc: '2.0', id: id ?? null, error: { code, message } }; }
 function ok(res, id, result) {
@@ -277,6 +305,171 @@ module.exports = async (req, res) => {
       case 'get_fear_greed': {
         const fg = await B.getFearGreed();
         result = { demo: true, disclaimer: B.DISCLAIMER, fearGreed: fg.fearGreed, note: fg.note || null, cached: !!fg.cached };
+        break;
+      }
+      case 'get_options': {
+        const data = await B.getMarkets();
+        const r = await B.listOptions(db, data.markets);
+        result = { demo: true, disclaimer: B.DISCLAIMER, options: { positions: r.positions, stats: r.stats }, positions: r.positions, stats: r.stats, note: r.note };
+        break;
+      }
+      case 'buy_option': {
+        reqArg('symbol'); reqArg('optionType'); reqArg('quantity');
+        const data = await B.getMarkets();
+        result = { ...await B.buyOption(db, args, data.markets),
+          extras: await B.getExtras(db, data.markets), wallet: await B.getWallet(db, data.markets) };
+        break;
+      }
+      case 'settle_option': {
+        if (args.id == null && !args.code) throw Object.assign(new Error('id or code required'), { rpc: -32602 });
+        const data = await B.getMarkets();
+        result = { ...await B.settleOption(db, args.id != null ? args.id : args.code, data.markets),
+          extras: await B.getExtras(db, data.markets), wallet: await B.getWallet(db, data.markets) };
+        break;
+      }
+      case 'get_margin': {
+        const data = await B.getMarkets();
+        const r = await B.listMargin(db, data.markets);
+        result = { demo: true, disclaimer: B.DISCLAIMER, margin: { positions: r.positions, stats: r.stats, interestRateDaily: r.interestRateDaily }, positions: r.positions, stats: r.stats, note: r.note };
+        break;
+      }
+      case 'open_margin_position': {
+        reqArg('symbol'); reqArg('side'); reqArg('collateral');
+        const data = await B.getMarkets();
+        result = { ...await B.openMargin(db, args, data.markets),
+          extras: await B.getExtras(db, data.markets), wallet: await B.getWallet(db, data.markets) };
+        break;
+      }
+      case 'close_margin_position': {
+        if (args.id == null && !args.code) throw Object.assign(new Error('id or code required'), { rpc: -32602 });
+        const data = await B.getMarkets();
+        result = { ...await B.closeMargin(db, args.id != null ? args.id : args.code, data.markets),
+          extras: await B.getExtras(db, data.markets), wallet: await B.getWallet(db, data.markets) };
+        break;
+      }
+      case 'get_loans': {
+        const data = await B.getMarkets();
+        const r = await B.listLoans(db, data.markets);
+        result = { demo: true, disclaimer: B.DISCLAIMER, loans: { loans: r.loans, products: r.products, stats: r.stats }, loanList: r.loans, products: r.products, stats: r.stats, note: r.note };
+        break;
+      }
+      case 'borrow_loan': {
+        reqArg('borrowAmount'); reqArg('collateralAmount');
+        const data = await B.getMarkets();
+        result = { ...await B.borrowLoan(db, args, data.markets),
+          extras: await B.getExtras(db, data.markets), wallet: await B.getWallet(db, data.markets) };
+        break;
+      }
+      case 'repay_loan': {
+        if (args.id == null && !args.code) throw Object.assign(new Error('id or code required'), { rpc: -32602 });
+        const data = await B.getMarkets();
+        result = { ...await B.repayLoan(db, args, data.markets),
+          extras: await B.getExtras(db, data.markets), wallet: await B.getWallet(db, data.markets) };
+        break;
+      }
+      case 'get_pay': {
+        const r = await B.listPay(db);
+        result = { demo: true, disclaimer: B.DISCLAIMER, pay: { card: r.card, transactions: r.transactions, merchants: r.merchants, stats: r.stats }, card: r.card, transactions: r.transactions, merchants: r.merchants, stats: r.stats, note: r.note };
+        break;
+      }
+      case 'pay_merchant': {
+        reqArg('amount');
+        const data = await B.getMarkets();
+        result = { ...await B.payMerchant(db, args, data.markets),
+          extras: await B.getExtras(db, data.markets), wallet: await B.getWallet(db, data.markets) };
+        break;
+      }
+      case 'update_card': {
+        const data = await B.getMarkets();
+        result = { ...await B.updateCard(db, args),
+          extras: await B.getExtras(db, data.markets), wallet: await B.getWallet(db, data.markets) };
+        break;
+      }
+      case 'get_web3': {
+        const data = await B.getMarkets();
+        const r = await B.listWeb3(db, data.markets);
+        result = { demo: true, disclaimer: B.DISCLAIMER, web3: { wallets: r.wallets, transactions: r.transactions, dapps: r.dapps, totalBalanceUsd: r.totalBalanceUsd }, wallets: r.wallets, transactions: r.transactions, dapps: r.dapps, totalBalanceUsd: r.totalBalanceUsd, note: r.note };
+        break;
+      }
+      case 'web3_send': {
+        reqArg('amount'); reqArg('toAddress');
+        const data = await B.getMarkets();
+        result = { ...await B.web3Send(db, args, data.markets),
+          extras: await B.getExtras(db, data.markets), wallet: await B.getWallet(db, data.markets) };
+        break;
+      }
+      case 'web3_receive': {
+        reqArg('amount');
+        const data = await B.getMarkets();
+        result = { ...await B.web3Receive(db, args, data.markets),
+          extras: await B.getExtras(db, data.markets), wallet: await B.getWallet(db, data.markets) };
+        break;
+      }
+      case 'get_academy': {
+        const r = await B.listAcademy(db);
+        result = { demo: true, disclaimer: B.DISCLAIMER, academy: { lessons: r.lessons, progress: r.progress, stats: r.stats }, lessons: r.lessons, progress: r.progress, stats: r.stats, note: r.note };
+        break;
+      }
+      case 'complete_quiz': {
+        reqArg('answers');
+        if (args.lessonId == null && !args.lessonCode) throw Object.assign(new Error('lessonId or lessonCode required'), { rpc: -32602 });
+        const data = await B.getMarkets();
+        result = { ...await B.completeQuiz(db, args),
+          extras: await B.getExtras(db, data.markets), wallet: await B.getWallet(db, data.markets) };
+        break;
+      }
+      case 'get_vip': {
+        const r = await B.getVip(db);
+        result = { demo: true, disclaimer: B.DISCLAIMER, vip: r, currentTier: r.currentTier, nextTier: r.nextTier,
+          tiers: r.tiers, totalVolumeUsd: r.totalVolumeUsd, volumeBreakdown: r.volumeBreakdown,
+          progressPercent: r.progressPercent, volumeToNextTierUsd: r.volumeToNextTierUsd, note: r.note };
+        break;
+      }
+      case 'get_api_keys': {
+        const r = await B.listApiKeys(db);
+        result = { demo: true, disclaimer: B.DISCLAIMER, apiKeys: { keys: r.keys, stats: r.stats }, keys: r.keys, stats: r.stats, note: r.note };
+        break;
+      }
+      case 'create_api_key': {
+        const data = await B.getMarkets();
+        result = { ...await B.createApiKey(db, args),
+          extras: await B.getExtras(db, data.markets), wallet: await B.getWallet(db, data.markets) };
+        break;
+      }
+      case 'revoke_api_key': {
+        if (args.id == null && !args.code) throw Object.assign(new Error('id or code required'), { rpc: -32602 });
+        const data = await B.getMarkets();
+        result = { ...await B.revokeApiKey(db, args.id != null ? args.id : args.code),
+          extras: await B.getExtras(db, data.markets), wallet: await B.getWallet(db, data.markets) };
+        break;
+      }
+      case 'get_sub_accounts': {
+        const data = await B.getMarkets();
+        const r = await B.listSubAccounts(db, data.markets);
+        result = { demo: true, disclaimer: B.DISCLAIMER, subAccounts: { accounts: r.accounts, stats: r.stats }, accounts: r.accounts, stats: r.stats, note: r.note };
+        break;
+      }
+      case 'create_sub_account': {
+        reqArg('name');
+        const data = await B.getMarkets();
+        result = { ...await B.createSubAccount(db, args, data.markets),
+          extras: await B.getExtras(db, data.markets), wallet: await B.getWallet(db, data.markets) };
+        break;
+      }
+      case 'transfer_sub_account': {
+        reqArg('amount');
+        if (args.subAccountId == null && !args.subAccountCode) throw Object.assign(new Error('subAccountId or subAccountCode required'), { rpc: -32602 });
+        const data = await B.getMarkets();
+        result = { ...await B.transferSubAccount(db, args, data.markets),
+          extras: await B.getExtras(db, data.markets), wallet: await B.getWallet(db, data.markets) };
+        break;
+      }
+      case 'get_tax_report': {
+        const data = await B.getMarkets();
+        const r = await B.getTaxReport(db, data.markets, args);
+        const tax = { summary: r.summary, byAsset: r.byAsset, rows: r.rows, csv: r.csv };
+        result = { demo: true, disclaimer: B.DISCLAIMER, tax, report: tax,
+          summary: r.summary, byAsset: r.byAsset, rows: r.rows, csv: r.csv, note: r.note };
         break;
       }
     }

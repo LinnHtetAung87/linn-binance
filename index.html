@@ -31,6 +31,16 @@
       <button type="button" data-nav="copy" data-i18n="navCopy">Copy Trading</button>
       <button type="button" data-nav="bots" data-i18n="navBots">Bots</button>
       <button type="button" data-nav="referral" data-i18n="navReferral">Referral</button>
+      <button type="button" data-nav="options" data-i18n="navOptions">Options</button>
+      <button type="button" data-nav="margin" data-i18n="navMargin">Margin</button>
+      <button type="button" data-nav="loans" data-i18n="navLoans">Loans</button>
+      <button type="button" data-nav="pay" data-i18n="navPay">Pay</button>
+      <button type="button" data-nav="web3" data-i18n="navWeb3">Web3</button>
+      <button type="button" data-nav="academy" data-i18n="navAcademy">Academy</button>
+      <button type="button" data-nav="vip" data-i18n="navVip">VIP</button>
+      <button type="button" data-nav="apikeys" data-i18n="navApikeys">API Keys</button>
+      <button type="button" data-nav="subaccounts" data-i18n="navSubaccounts">Sub-Accounts</button>
+      <button type="button" data-nav="tax" data-i18n="navTax">Tax</button>
       <button type="button" data-nav="admin" data-i18n="navAdmin">Admin</button>
     </nav>
     <div class="header-actions">
@@ -486,6 +496,286 @@
       </div>
     </div>
     <div class="panel"><h3 data-i18n="referralsList">Your referrals</h3><div id="refList" class="mini-list"></div></div>
+  </section>
+
+  <section id="view-options" class="view">
+    <div class="section-head"><h2 data-i18n="optionsTitle">Options (DEMO)</h2><span class="demo-badge" data-i18n="demoBadge">DEMO · FICTIONAL</span></div>
+    <p class="muted small" data-i18n="demoOnlyNote">DEMO only</p>
+    <div class="two-grid">
+      <div class="panel">
+        <h3 data-i18n="buyOption">Buy demo option</h3>
+        <div class="side-tabs">
+          <button type="button" id="optCallTab" class="side-tab buy active" data-i18n="call">Call</button>
+          <button type="button" id="optPutTab" class="side-tab sell" data-i18n="put">Put</button>
+        </div>
+        <label class="field"><span data-i18n="underlying">Underlying</span><select id="optSymbol"></select></label>
+        <label class="field"><span data-i18n="strike">Strike (USDT)</span>
+          <input id="optStrike" type="number" min="0" step="any" inputmode="decimal"></label>
+        <label class="field"><span data-i18n="expiry">Expiry</span>
+          <select id="optExpiry">
+            <option value="7">7</option><option value="14" selected>14</option>
+            <option value="30">30</option><option value="60">60</option>
+          </select></label>
+        <label class="field"><span data-i18n="premium">Premium per contract (USDT)</span>
+          <input id="optPremium" type="number" min="0" step="any" inputmode="decimal"></label>
+        <label class="field"><span data-i18n="contracts">Contracts</span>
+          <input id="optQty" type="number" min="0" step="any" inputmode="decimal" value="1"></label>
+        <p class="small muted" id="optAvail"></p>
+        <div id="optPreview" class="mini-list"></div>
+        <button type="button" id="optBuyBtn" class="yellow-btn wide" data-i18n="buyOption">Buy demo option</button>
+      </div>
+      <div class="panel">
+        <h3 data-i18n="optionPositions">My option positions</h3>
+        <div id="optStats" class="mini-stats"></div>
+        <p class="small muted" data-i18n="optionsNote">Demo options settle at intrinsic value against the current demo spot price.</p>
+      </div>
+    </div>
+    <h3 data-i18n="optionChain">Option chain (DEMO)</h3>
+    <div class="panel table-wrap">
+      <table class="data-table">
+        <thead><tr><th data-i18n="underlying">Underlying</th><th data-i18n="type">Type</th>
+        <th class="num" data-i18n="strike">Strike</th><th data-i18n="expiry">Expiry</th>
+        <th class="num" data-i18n="premium">Premium</th><th class="num" data-i18n="impliedVol">IV</th>
+        <th class="num" data-i18n="delta">Delta</th><th></th></tr></thead>
+        <tbody id="optChainBody"></tbody>
+      </table>
+    </div>
+    <h3 data-i18n="optionPositions">My option positions</h3>
+    <div class="panel table-wrap">
+      <table class="data-table">
+        <thead><tr><th data-i18n="underlying">Underlying</th><th data-i18n="type">Type</th>
+        <th class="num" data-i18n="strike">Strike</th><th class="num" data-i18n="spotPrice">Spot</th>
+        <th class="num" data-i18n="premium">Premium</th><th class="num" data-i18n="contracts">Contracts</th>
+        <th class="num" data-i18n="payoff">Payoff now</th><th data-i18n="expiry">Expiry</th>
+        <th data-i18n="status">Status</th><th></th></tr></thead>
+        <tbody id="optPositionsBody"></tbody>
+      </table>
+      <p id="optEmpty" class="empty hidden" data-i18n="noOptions">No demo options yet.</p>
+    </div>
+  </section>
+
+  <section id="view-margin" class="view">
+    <div class="section-head"><h2 data-i18n="marginTitle">Margin (DEMO)</h2><span class="demo-badge" data-i18n="demoBadge">DEMO · FICTIONAL</span></div>
+    <p class="muted small" data-i18n="demoOnlyNote">DEMO only</p>
+    <div class="two-grid">
+      <div class="panel">
+        <h3 data-i18n="openMargin">Open demo margin position</h3>
+        <div class="side-tabs">
+          <button type="button" id="marginLongTab" class="side-tab buy active" data-i18n="long">Long</button>
+          <button type="button" id="marginShortTab" class="side-tab sell" data-i18n="short">Short</button>
+        </div>
+        <label class="field"><span data-i18n="symbol">Symbol</span><select id="marginSymbol"></select></label>
+        <label class="field"><span><span data-i18n="leverage">Leverage</span>: <strong id="marginLevVal">3x</strong></span>
+          <input id="marginLeverage" type="range" min="1" max="10" step="1" value="3"></label>
+        <label class="field"><span data-i18n="marginUsdt">Margin (USDT)</span>
+          <input id="marginAmount" type="number" min="0" step="any" inputmode="decimal" placeholder="300"></label>
+        <p class="small muted" id="marginAvail"></p>
+        <div id="marginPreview" class="mini-list"></div>
+        <button type="button" id="marginOpenBtn" class="yellow-btn wide" data-i18n="openMargin">Open demo margin position</button>
+      </div>
+      <div class="panel">
+        <h3 data-i18n="marginPositions">Margin positions</h3>
+        <div id="marginStats" class="mini-stats"></div>
+        <p class="small muted" data-i18n="marginNote">Demo margin borrows USDT at a simulated rate. Closing repays the borrow plus simulated interest.</p>
+      </div>
+    </div>
+    <div class="panel table-wrap">
+      <table class="data-table">
+        <thead><tr><th data-i18n="symbol">Symbol</th><th data-i18n="side">Side</th>
+        <th class="num" data-i18n="entryPrice">Entry</th><th class="num" data-i18n="markPrice">Mark</th>
+        <th class="num" data-i18n="marginUsdt">Margin</th><th class="num" data-i18n="marginBorrowed">Borrowed</th>
+        <th class="num" data-i18n="liquidationPrice">Liquidation</th><th class="num" data-i18n="unrealizedPnl">uPnL</th>
+        <th data-i18n="status">Status</th><th></th></tr></thead>
+        <tbody id="marginPositionsBody"></tbody>
+      </table>
+      <p id="marginEmpty" class="empty hidden" data-i18n="noMarginPositions">No demo margin positions yet.</p>
+    </div>
+  </section>
+
+  <section id="view-loans" class="view">
+    <div class="section-head"><h2 data-i18n="loansTitle">Crypto Loans (DEMO)</h2><span class="demo-badge" data-i18n="demoBadge">DEMO · FICTIONAL</span></div>
+    <p class="muted small" data-i18n="demoOnlyNote">DEMO only</p>
+    <div class="two-grid">
+      <form class="panel" id="loanForm">
+        <h3 data-i18n="borrowLoan">Borrow (demo)</h3>
+        <label class="field"><span data-i18n="collateral">Collateral asset</span><select id="loanCollateralAsset"></select></label>
+        <label class="field"><span data-i18n="collateralAmount">Collateral amount</span>
+          <input id="loanCollateralAmount" type="number" min="0" step="any" inputmode="decimal" placeholder="1"></label>
+        <label class="field"><span data-i18n="borrowAsset">Borrow asset</span><select id="loanBorrowAsset"></select></label>
+        <label class="field"><span data-i18n="borrowAmount">Borrow amount</span>
+          <input id="loanBorrowAmount" type="number" min="0" step="any" inputmode="decimal" placeholder="1000"></label>
+        <label class="field"><span data-i18n="loanTerm">Term (days)</span>
+          <select id="loanTerm"><option value="7">7</option><option value="30" selected>30</option><option value="90">90</option></select></label>
+        <p class="small muted" id="loanAvail"></p>
+        <div id="loanPreview" class="mini-list"></div>
+        <button class="yellow-btn wide" type="submit" data-i18n="borrowLoan">Borrow (demo)</button>
+      </form>
+      <div class="panel">
+        <h3 data-i18n="myLoans">My loans</h3>
+        <div id="loanStats" class="mini-stats"></div>
+        <p class="small muted" data-i18n="loanNote">Demo loans: collateral is locked in this browser simulation and returned when the loan is fully repaid.</p>
+      </div>
+    </div>
+    <div class="panel"><h3 data-i18n="myLoans">My loans</h3><div id="loansList" class="mini-list"></div></div>
+  </section>
+
+  <section id="view-pay" class="view">
+    <div class="section-head"><h2 data-i18n="payTitle">Linn Pay (DEMO)</h2><span class="demo-badge" data-i18n="demoBadge">DEMO · FICTIONAL</span></div>
+    <p class="muted small" data-i18n="demoOnlyNote">DEMO only</p>
+    <div class="two-grid">
+      <div class="panel">
+        <h3 data-i18n="payCard">Demo card</h3>
+        <div id="payCardVisual" class="pay-card"></div>
+        <div class="inline-form" style="margin:12px 0">
+          <button type="button" id="payFreezeBtn" class="ghost-btn" data-i18n="freezeCard">Freeze card</button>
+        </div>
+        <label class="field"><span data-i18n="dailyLimit">Daily limit (USDT)</span>
+          <input id="payDailyLimit" type="number" min="0" step="any" inputmode="decimal"></label>
+        <label class="field"><span data-i18n="onlineLimit">Online limit (USDT)</span>
+          <input id="payOnlineLimit" type="number" min="0" step="any" inputmode="decimal"></label>
+        <button type="button" id="paySaveCardBtn" class="yellow-btn wide" data-i18n="saveCard">Save card settings</button>
+        <div id="payStats" class="mini-stats" style="margin-top:14px"></div>
+      </div>
+      <form class="panel" id="payForm">
+        <h3 data-i18n="payMerchant">Pay a merchant (demo)</h3>
+        <label class="field"><span data-i18n="merchantName">Merchant name</span>
+          <input id="payMerchantName" type="text" required data-i18n-ph="merchantHint" placeholder="e.g. Linn Coffee (DEMO)"></label>
+        <label class="field"><span data-i18n="asset">Asset</span><select id="payAsset"></select></label>
+        <label class="field"><span data-i18n="amount">Amount</span>
+          <input id="payAmount" type="number" min="0" step="any" inputmode="decimal" required placeholder="25"></label>
+        <label class="field"><span data-i18n="note">Note</span>
+          <input id="payNote" type="text" data-i18n-ph="noteHint" placeholder="Demo payment"></label>
+        <p class="small muted" id="payAvail"></p>
+        <button class="yellow-btn wide" type="submit" data-i18n="payNow">Pay now (DEMO)</button>
+      </form>
+    </div>
+    <div class="panel"><h3 data-i18n="payTransactions">Pay transactions</h3><div id="payTxList" class="mini-list"></div></div>
+  </section>
+
+  <section id="view-web3" class="view">
+    <div class="section-head"><h2 data-i18n="web3Title">Web3 Wallet (DEMO)</h2><span class="demo-badge" data-i18n="demoBadge">DEMO · FICTIONAL</span></div>
+    <p class="muted small" data-i18n="web3Note">Demo addresses only — never send real crypto to them. Send and receive are simulated.</p>
+    <div class="panel"><h3 data-i18n="web3Addresses">Your demo addresses</h3><div id="web3Addresses" class="mini-list"></div></div>
+    <div class="two-grid">
+      <form class="panel" id="web3SendForm">
+        <h3 data-i18n="web3Send">Send (simulated)</h3>
+        <label class="field"><span data-i18n="asset">Asset</span><select id="web3Asset"></select></label>
+        <label class="field"><span data-i18n="recipientAddress">Recipient address (demo)</span>
+          <input id="web3To" type="text" required placeholder="DEMO-0x..."></label>
+        <label class="field"><span data-i18n="amount">Amount</span>
+          <input id="web3Amount" type="number" min="0" step="any" inputmode="decimal" required placeholder="10"></label>
+        <p class="small muted" id="web3Avail"></p>
+        <button class="yellow-btn wide" type="submit" data-i18n="send">Send (DEMO)</button>
+      </form>
+      <form class="panel" id="web3ReceiveForm">
+        <h3 data-i18n="web3Receive">Receive (simulated)</h3>
+        <div id="web3ReceiveBox" class="demo-address"></div>
+        <label class="field"><span data-i18n="receiveAmount">Simulated receive amount</span>
+          <input id="web3ReceiveAmount" type="number" min="0" step="any" inputmode="decimal" placeholder="50"></label>
+        <button class="ghost-btn wide" type="submit" data-i18n="receive">Simulate receive (DEMO)</button>
+      </form>
+    </div>
+    <h3 data-i18n="dapps">Demo dApps</h3>
+    <div id="web3Dapps" class="card-grid"></div>
+    <div class="panel" style="margin-top:16px"><h3 data-i18n="web3Tx">Web3 transactions</h3><div id="web3TxList" class="mini-list"></div></div>
+  </section>
+
+  <section id="view-academy" class="view">
+    <div class="section-head"><h2 data-i18n="academyTitle">Academy (DEMO)</h2><span class="demo-badge" data-i18n="demoBadge">DEMO · FICTIONAL</span></div>
+    <p class="muted small" data-i18n="academyNote">Learn, answer the quiz, earn demo USDT rewards. Education only, not financial advice.</p>
+    <div id="academyStats" class="mini-stats"></div>
+    <h3 data-i18n="lessons">Lessons</h3>
+    <div id="academyGrid" class="card-grid"></div>
+  </section>
+
+  <section id="view-vip" class="view">
+    <div class="section-head"><h2 data-i18n="vipTitle">VIP Program (DEMO)</h2><span class="demo-badge" data-i18n="demoBadge">DEMO · FICTIONAL</span></div>
+    <p class="muted small" data-i18n="demoOnlyNote">DEMO only</p>
+    <div class="panel">
+      <div id="vipStats" class="mini-stats"></div>
+      <p class="muted small" id="vipProgressLabel"></p>
+      <div class="progress vip-progress"><div class="progress-fill" id="vipProgressFill" style="width:0%"></div></div>
+    </div>
+    <div class="panel table-wrap">
+      <table class="data-table">
+        <thead><tr><th data-i18n="vipTier">Tier</th><th class="num" data-i18n="volume30d">30d volume (USDT)</th>
+        <th class="num" data-i18n="makerFee">Maker fee</th><th class="num" data-i18n="takerFee">Taker fee</th>
+        <th class="num" data-i18n="feeDiscount">Fee discount</th><th data-i18n="benefits">Benefits</th></tr></thead>
+        <tbody id="vipTiersBody"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="view-apikeys" class="view">
+    <div class="section-head"><h2 data-i18n="apikeysTitle">API Keys (DEMO)</h2><span class="demo-badge" data-i18n="demoBadge">DEMO · FICTIONAL</span></div>
+    <p class="muted small" data-i18n="apiKeysNote">Demo keys only — they cannot trade real funds. The secret is shown once when a key is created.</p>
+    <div class="panel hidden" id="apiSecretBox">
+      <h3 data-i18n="secretOnce">Your new secret (shown once)</h3>
+      <div class="demo-address"><code id="apiSecretValue">—</code>
+        <button type="button" id="apiSecretCopy" class="ghost-btn small-btn" data-i18n="copy">Copy</button>
+        <button type="button" id="apiSecretDismiss" class="ghost-btn small-btn" data-i18n="dismiss">Dismiss</button></div>
+      <p class="small muted" data-i18n="secretWarning">Copy it now. For your safety it will not be shown again and is not stored in this browser.</p>
+    </div>
+    <div class="two-grid">
+      <form class="panel" id="apiKeyForm">
+        <h3 data-i18n="createApiKey">Create demo API key</h3>
+        <label class="field"><span data-i18n="keyName">Key name</span>
+          <input id="apiKeyName" type="text" required data-i18n-ph="keyNameHint" placeholder="e.g. My dashboard"></label>
+        <h4 data-i18n="permissions">Permissions</h4>
+        <div class="check-grid">
+          <label><input type="checkbox" id="apiPermRead" checked> <span data-i18n="readPerm">Read</span></label>
+          <label><input type="checkbox" id="apiPermTrade"> <span data-i18n="tradePerm">Trade (demo)</span></label>
+        </div>
+        <button class="yellow-btn wide" type="submit" data-i18n="createApiKey">Create demo API key</button>
+      </form>
+      <div class="panel"><h3 data-i18n="apiKeys">Your API keys</h3><div id="apiKeysList" class="mini-list"></div></div>
+    </div>
+  </section>
+
+  <section id="view-subaccounts" class="view">
+    <div class="section-head"><h2 data-i18n="subaccountsTitle">Sub-Accounts (DEMO)</h2><span class="demo-badge" data-i18n="demoBadge">DEMO · FICTIONAL</span></div>
+    <p class="muted small" data-i18n="demoOnlyNote">DEMO only</p>
+    <div id="subStats" class="mini-stats"></div>
+    <div class="two-grid">
+      <form class="panel" id="subCreateForm">
+        <h3 data-i18n="createSubAccount">Create sub-account (demo)</h3>
+        <label class="field"><span data-i18n="subName">Sub-account name</span>
+          <input id="subName" type="text" required placeholder="Trading Bot 1"></label>
+        <label class="field"><span data-i18n="subEmail">Email (optional, demo)</span>
+          <input id="subEmail" type="email" placeholder="sub@example.com"></label>
+        <button class="yellow-btn wide" type="submit" data-i18n="createSubAccount">Create sub-account (demo)</button>
+      </form>
+      <form class="panel" id="subTransferForm">
+        <h3 data-i18n="transfer">Transfer (demo)</h3>
+        <label class="field"><span data-i18n="fromAccount">From account</span><select id="subFrom"></select></label>
+        <label class="field"><span data-i18n="toAccount">To account</span><select id="subTo"></select></label>
+        <label class="field"><span data-i18n="asset">Asset</span><select id="subTransferAsset"></select></label>
+        <label class="field"><span data-i18n="amount">Amount</span>
+          <input id="subTransferAmount" type="number" min="0" step="any" inputmode="decimal" required placeholder="100"></label>
+        <button class="yellow-btn wide" type="submit" data-i18n="transfer">Transfer (demo)</button>
+      </form>
+    </div>
+    <div class="panel"><h3 data-i18n="subAccounts">Your sub-accounts</h3><div id="subAccountsList" class="mini-list"></div></div>
+  </section>
+
+  <section id="view-tax" class="view">
+    <div class="section-head"><h2 data-i18n="taxTitle">Tax Report (DEMO)</h2><span class="demo-badge" data-i18n="demoBadge">DEMO · FICTIONAL</span></div>
+    <p class="muted small" data-i18n="taxNote">Demo summary from your paper trades. Not tax advice — check your local rules.</p>
+    <div class="panel">
+      <div id="taxStats" class="mini-stats"></div>
+      <button type="button" id="taxDownloadBtn" class="yellow-btn">⬇ <span data-i18n="downloadCsv">Download CSV report</span></button>
+    </div>
+    <h3 data-i18n="taxRecords">Tax records</h3>
+    <div class="panel table-wrap">
+      <table class="data-table">
+        <thead><tr><th data-i18n="time">Time</th><th data-i18n="symbol">Symbol</th><th data-i18n="side">Side</th>
+        <th class="num" data-i18n="amount">Amount</th><th class="num" data-i18n="price">Price</th>
+        <th class="num" data-i18n="proceeds">Proceeds (USDT)</th><th class="num" data-i18n="costBasis">Cost basis (USDT)</th>
+        <th class="num" data-i18n="gainLoss">Gain / loss (USDT)</th><th class="num" data-i18n="feeUsdt">Fee (USDT)</th></tr></thead>
+        <tbody id="taxBody"></tbody>
+      </table>
+      <p id="taxEmpty" class="empty hidden" data-i18n="noTaxRecords">No demo tax records yet.</p>
+    </div>
   </section>
 
   <section id="view-admin" class="view">
