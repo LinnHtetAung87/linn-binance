@@ -83,7 +83,7 @@ function symbolOf(coin) { return coin.base + 'USDT'; }
 const DEFAULT_SITE = {
   siteName: 'Linn Binance', logoText: '◆ Linn Binance',
   demoLabel: 'DEMO — fictional exchange, no real trading',
-  heroTitle: 'Trade crypto (demo) like a pro', heroSubtitle: 'Live public prices from CoinGecko, simulated orders and a fictional 100,000 USDT demo balance. No real money, ever.',
+  heroTitle: 'Trade crypto (demo) like a pro', heroSubtitle: 'Live Binance public data (data-api.binance.vision mirror; CoinGecko fallback), simulated orders and a fictional 100,000 USDT demo balance. No real money, ever.',
   announcement: 'DEMO MODE: all balances, orders, deposits and withdrawals are fictional. Nothing here is real trading.',
   promoBanners: [
     { id: 'p1', title: '100,000 USDT demo balance', text: 'Practice spot trading risk-free with fictional funds (demo).', image: '', active: true },
@@ -109,6 +109,8 @@ function mergeSite(stored) {
       else if (v !== undefined) dst[k] = v;
     }
   })(out, stored);
+  // Migrate the stale pre-mirror subtitle stored in DB site content.
+  if (/^Live public prices from CoinGecko\b/.test(String(out.heroSubtitle || ''))) out.heroSubtitle = DEFAULT_SITE.heroSubtitle;
   out.disclaimer = DISCLAIMER; // demo labelling cannot be edited away
   if (!/demo/i.test(String(out.demoLabel || ''))) out.demoLabel = DEFAULT_SITE.demoLabel;
   return out;

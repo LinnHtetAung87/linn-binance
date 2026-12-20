@@ -224,7 +224,7 @@ const SEED_NEWS=[
  {title:'[DEMO] Risk basics: position size beats prediction',source:'Linn Learn',summary:'Demo education only, not financial advice. Never trade money you cannot afford to lose.'},
  {title:'[DEMO] Solana, XRP and PEPE lead the demo gainers board',source:'Linn Demo Wire',summary:'Fictional market colour generated for the demo news section.'}];
 const DEFAULT_SITE={siteName:'Linn Binance',logoText:'DEMO EXCHANGE',heroTitle:'Trade crypto, demo style.',
- heroSubtitle:'Live-ish market prices, candlestick charts, order book and a paper-trading wallet — practice with 10,000 demo USDT.',
+ heroSubtitle:'Live Binance public data (data-api.binance.vision mirror; CoinGecko fallback), simulated orders and a fictional 100,000 USDT demo balance. No real money, ever.',
  announcement:'⚠️ DEMO fictional exchange — no real money, no real crypto, not affiliated with Binance.',
  colors:{accent:'#f0b90b',header:'#181a20',button:'#f0b90b',background:'#0b0e11',bg:'#0b0e11'},
  sections:{hero:true,markets:true,trade:true,portfolio:true,history:true,watchlist:true,alerts:true,news:true,futures:true,earn:true,p2p:true,convert:true,nft:true,launchpad:true,copy:true,bots:true,referral:true,options:true,margin:true,loans:true,pay:true,web3:true,academy:true,vip:true,apikeys:true,subaccounts:true,tax:true,advbots:true,futuresgrid:true,dual:true,sharkfin:true,mining:true,otc:true,giftcards:true,redpackets:true,square:true,announcements:true},
